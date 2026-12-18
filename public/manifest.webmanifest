@@ -1,0 +1,13 @@
+{
+  "name": "مشاهیرنامه | موزهٔ زندهٔ تاریخ",
+  "short_name": "مشاهیرنامه",
+  "description": "دانشنامه و موزهٔ تعاملی شخصیت‌ها، رویدادها و تمدن‌های تاریخ ایران و جهان",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#10110f",
+  "theme_color": "#10110f",
+  "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}
