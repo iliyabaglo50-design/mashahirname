@@ -308,7 +308,7 @@ body{background:#ededed;color:#1d1d1d;font-family:Vazirmatn,Arial,sans-serif}
 <a class="topic" href="#explore" onclick="setFilter('اکتشاف')"><b>✦ سفر و اکتشاف</b><small>کاوشگران و ماجراجویان</small></a>
 </div></div></section>
 <section class="section explore" id="explore"><div class="wrap"><div class="section-head"><div><div class="eyebrow">THE ENCYCLOPEDIA</div><h2>در گنجینه مشاهیر جست‌وجو کنید</h2></div><p id="resultCount">چهره‌ها را بر اساس نام، دوره و حوزهٔ فعالیت پیدا کنید.</p></div>
-<div class="tools"><input class="search" id="searchBox" placeholder="نام شخص، حوزه یا کلیدواژه را بنویسید..." oninput="renderPeople()"><button class="filter active" data-filter="همه" onclick="setFilter('همه')">همه</button><button class="filter" data-filter="علم" onclick="setFilter('علم')">علم</button><button class="filter" data-filter="سیاست" onclick="setFilter('سیاست')">سیاست</button><button class="filter" data-filter="هنر" onclick="setFilter('هنر')">هنر</button><button class="filter" data-filter="اندیشه" onclick="setFilter('اندیشه')">اندیشه</button></div>
+<div class="tools"><input class="search" id="searchBox" placeholder="نام شخص، حوزه یا کلیدواژه را بنویسید..." oninput="renderPeople();searchPublishedPeople()"><button class="filter active" data-filter="همه" onclick="setFilter('همه')">همه</button><button class="filter" data-filter="علم" onclick="setFilter('علم')">علم</button><button class="filter" data-filter="سیاست" onclick="setFilter('سیاست')">سیاست</button><button class="filter" data-filter="هنر" onclick="setFilter('هنر')">هنر</button><button class="filter" data-filter="اندیشه" onclick="setFilter('اندیشه')">اندیشه</button></div>
 <div class="people-grid" id="peopleGrid"></div></div></section>
 <section class="section library" id="library"><div class="wrap"><div class="section-head"><div><div class="eyebrow">THE RESEARCH LIBRARY</div><h2>کتابخانه و کارگاه تاریخ</h2></div><p>دانشنامه فقط روایت نمی‌کند؛ مسیر رسیدن به سند و پژوهش را هم نشان می‌دهد.</p></div>
 <div class="library-grid">
@@ -404,16 +404,35 @@ const people=[
 {id:'hypatia',name:'هیپاتیا',en:'Hypatia of Alexandria',years:'حدود ۳۵۰–۴۱۵ میلادی',period:'اواخر دوران باستان',topic:'علم',area:'ریاضیات و فلسفه',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Hypatia_portrait.jpg',summary:'فیلسوف و آموزگار اسکندریه که در تاریخ علم و فلسفهٔ اواخر دوران باستان شناخته می‌شود.',bio:'هیپاتیا در اسکندریه، یکی از مراکز مهم دانش در جهان مدیترانه، به تدریس فلسفه و ریاضیات پرداخت. گزارش‌های تاریخی از جایگاه آموزشی و نفوذ فکری او حکایت دارند، هرچند جزئیات آثار و زندگی روزمره‌اش به‌طور کامل باقی نمانده است.\n\nمرگ خشونت‌بار او در کشمکش‌های سیاسی و مذهبی اسکندریه رخ داد و بعدها در روایت‌های گوناگون بازتفسیر شد. پژوهش تاریخی امروز می‌کوشد میان شواهد هم‌عصر، روایت‌های متأخر و استفاده‌های نمادین از شخصیت او فرق بگذارد.',events:[['حدود ۳۵۰','تولد در اسکندریه، تاریخ تقریبی'],['اواخر سدهٔ چهارم','تدریس فلسفه و ریاضیات'],['۴۱۵','مرگ در اسکندریه']],sources:[['Encyclopaedia Britannica · Hypatia','https://www.britannica.com/biography/Hypatia'],['Stanford Encyclopedia of Philosophy · Hypatia','https://plato.stanford.edu/entries/hypatia/']]},
 {id:'al-khwarizmi',name:'خوارزمی',en:'Muhammad ibn Musa al-Khwarizmi',years:'حدود ۷۸۰–۸۵۰ میلادی',period:'عصر عباسی',topic:'علم',area:'ریاضیات و نجوم',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Khwarizmi_portrait.jpg',summary:'ریاضی‌دان برجستهٔ عصر عباسی که نام او با واژهٔ الگوریتم پیوند یافته است.',bio:'محمد بن موسی خوارزمی در فضای علمی بغدادِ عصر عباسی فعالیت کرد؛ شهری که ترجمه، محاسبه و پژوهش در آن رونق داشت. اثر او دربارهٔ جبر در انتقال و صورت‌بندی دانش ریاضی نقش مهمی ایفا کرد.\n\nواژهٔ «الگوریتم» در زبان‌های اروپایی از صورت لاتینی‌شدهٔ نام او پدید آمده است. آثار منسوب به او در ریاضیات و نجوم، بخشی از شبکهٔ گستردهٔ تبادل دانش میان تمدن‌های ایرانی، عربی، هندی و یونانی را نشان می‌دهد.',events:[['حدود ۷۸۰','تولد، تاریخ و محل دقیق مورد اختلاف'],['اوایل سدهٔ نهم','فعالیت علمی در بغداد'],['سدهٔ نهم','تألیف اثر جبر و مقابله'],['حدود ۸۵۰','درگذشت، تاریخ تقریبی']],sources:[['MacTutor History of Mathematics · Al-Khwarizmi','https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/'],['Encyclopaedia Britannica · al-Khwarizmi','https://www.britannica.com/biography/al-Khwarizmi']]},
 ];
-let activeFilter='همه';let activeEra='';
-function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+let activeFilter='همه';let activeEra='';let publishedPeople=[];let searchRequest=0;
+function topicMatches(person,filter){
+ if(filter==='همه')return true;
+ const value=String(person.topic||'')+' '+String(person.topic_slug||'')+' '+String(person.area||'');
+ const terms={علم:['علم','science'],سیاست:['سیاست','politic'],هنر:['هنر','ادب','art'],اندیشه:['اندیشه','فلسف','thought'],تاریخ:['تاریخ','تمدن','history'],اکتشاف:['اکتشاف','explor']};
+ return (terms[filter]||[filter]).some(term=>value.toLowerCase().includes(term.toLowerCase()));
+}
 function renderPeople(){
  const q=(document.getElementById('searchBox')?.value||'').trim().toLowerCase();
- const list=people.filter(p=>(activeFilter==='همه'||p.topic===activeFilter||String(p.area||'').includes(activeFilter))&&(!activeEra||String(p.period||'').includes(activeEra)||String(p.years||'').includes(activeEra))&&(!q||[p.name,p.en,p.area,p.summary,p.period].join(' ').toLowerCase().includes(q)));
+ const base=[...new Map([...people,...publishedPeople].map(p=>[p.id,p])).values()];
+ const list=base.filter(p=>topicMatches(p,activeFilter)&&(!activeEra||String(p.period||'').includes(activeEra)||String(p.years||'').includes(activeEra))&&(!q||[p.name,p.en,p.area,p.summary,p.period].join(' ').toLowerCase().includes(q)));
  const count=document.getElementById('resultCount');
  if(count)count.textContent=list.length+' چهره در این فهرست';
  const grid=document.getElementById('peopleGrid');
  if(!grid)return;
  grid.innerHTML=list.map(p=>`<article class="person" role="button" tabindex="0" onclick="openPerson('${encodeURIComponent(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPerson('${encodeURIComponent(p.id)}')}"><img loading="lazy" src="${escapeHTML(p.image)}" alt="تصویر ${escapeHTML(p.name)}" onerror="this.style.opacity='.15';this.alt='تصویر در دسترس نیست'"><div class="person-body"><small>${escapeHTML(p.area)} · ${escapeHTML(p.period)}</small><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.summary)}</p><div class="dates">${escapeHTML(p.years)}</div></div></article>`).join('')||'<div class="empty">نتیجه‌ای پیدا نشد. عبارت دیگری جست‌وجو کنید.</div>';
+}
+async function searchPublishedPeople(){
+ const q=(document.getElementById('searchBox')?.value||'').trim();
+ const request=++searchRequest;
+ if(!q){renderPeople();return}
+ try{
+  const response=await fetch('/api/people?q='+encodeURIComponent(q));
+  if(!response.ok)return;
+  const rows=await response.json();
+  if(request!==searchRequest||!Array.isArray(rows))return;
+  publishedPeople=rows.map(d=>({...d,id:d.slug,name:d.name_fa,en:d.name_en,years:[d.birth_year,d.death_year].filter(Boolean).join(' – '),period:d.era,topic:d.topic||'تاریخ',topic_slug:d.topic_slug,area:d.region||d.topic||'تاریخ',summary:d.summary,image:d.image_url,bio:d.biography,events:[],sources:[]}));
+  renderPeople();
+ }catch(error){console.warn('Archive search unavailable.',error)}
 }
 function setEraFilter(e){activeEra=e;activeFilter='همه';document.getElementById('explore').scrollIntoView({behavior:'smooth'});renderPeople()}
 function setFilter(f){activeEra='';activeFilter=f;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));renderPeople()}
@@ -445,7 +464,18 @@ const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{i
 document.querySelectorAll('.section-head,.event-card,.chronicle-item,.archive-room,.principle-grid article,.grand-intro .wrap>div').forEach(el=>{el.classList.add('reveal');revealObserver.observe(el)});
 document.getElementById('peopleMetric').textContent=String(people.length).padStart(2,'۰');
 
-async function loadPublishedDatabase(){try{const r=await fetch('/api/people');if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;const localBySlug=new Map(people.map(p=>[p.id,p]));const published=rows.map(d=>({...localBySlug.get(d.slug),id:d.slug,name:d.name_fa,en:d.name_en,years:[d.birth_year,d.death_year].filter(Boolean).join(' – '),period:d.era,topic:d.topic||'تاریخ',area:d.region||d.topic||'تاریخ',summary:d.summary,image:d.image_url||localBySlug.get(d.slug)?.image,bio:d.biography||localBySlug.get(d.slug)?.bio,events:[],sources:[]}));people.splice(0,people.length,...published);renderPeople();document.getElementById('peopleMetric').textContent=String(people.length).padStart(2,'۰');}catch{}}
+async function loadPublishedDatabase(){
+ try{
+  const response=await fetch('/api/people');
+  if(!response.ok)return;
+  const rows=await response.json();
+  if(!Array.isArray(rows))return;
+  publishedPeople=rows.map(d=>({...d,id:d.slug,name:d.name_fa,en:d.name_en,years:[d.birth_year,d.death_year].filter(Boolean).join(' – '),period:d.era,topic:d.topic||'تاریخ',topic_slug:d.topic_slug,area:d.region||d.topic||'تاریخ',summary:d.summary,image:d.image_url,bio:d.biography,events:[],sources:[]}));
+  renderPeople();
+  const metric=document.getElementById('peopleMetric');
+  if(metric)metric.textContent=String(publishedPeople.length+people.filter(p=>!publishedPeople.some(d=>d.id===p.id)).length).padStart(2,'۰');
+ }catch(error){console.warn('Published archive could not be loaded.',error)}
+}
 loadPublishedDatabase();
 
 async function openEvent(slug){
