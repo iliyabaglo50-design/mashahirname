@@ -1,4 +1,5 @@
 import {writeFile,mkdir} from "node:fs/promises";
+// This importer uses batched Wikipedia extracts and exponential backoff for rate limits.
 const TARGET=1000,UA="Mashahirnameh/1.0 public historical catalogue";
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function getJson(url,headers={},attempts=8){let last;for(let i=0;i<attempts;i++){try{const r=await fetch(url,{headers:{"user-agent":UA,...headers}});if(r.ok)return await r.json();const retry=Number(r.headers.get("retry-after"))||0;if(![429,502,503].includes(r.status))throw new Error("HTTP "+r.status);last=new Error("HTTP "+r.status);await wait(Math.max(retry*1000,Math.min(60000,3000*2**i)))}catch(e){last=e;if(i===attempts-1)break;await wait(Math.min(60000,2500*2**i))}}throw last||new Error("Request failed")}
