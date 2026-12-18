@@ -1,58 +1,124 @@
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
-  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60", "access-control-allow-origin": "*" }
+  status,
+  headers: {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "public, max-age=60",
+    "access-control-allow-origin": "*"
+  }
 });
+
+const textParam = (url, key, max = 100) => (url.searchParams.get(key) || "").trim().slice(0, max);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/api/health") return json({ ok: true, service: "mashahirnameh", database: Boolean(env.DB) });
-    if (url.pathname.startsWith("/api/")) {
-      if (!env.DB) return json({ error: "Database is not configured yet." }, 503);
-      try {
-        if (url.pathname === "/api/events") {
-          const group = (url.searchParams.get("group") || "").trim().slice(0, 40);
-          const { results } = await env.DB.prepare("SELECT id,slug,title_fa,title_en,start_year,end_year,calendar,region,category,summary,details FROM events WHERE editorial_status='published' AND (?='' OR region=?) ORDER BY start_year DESC LIMIT 300").bind(group,group).all();
-          return json(results);
-        }
-        if (url.pathname === "/api/topics") {
-          const { results } = await env.DB.prepare("SELECT id,title,slug,description FROM topics ORDER BY title").all();
-          return json(results);
-        }
-        if (url.pathname === "/api/people") {
-          const q = (url.searchParams.get("q") || "").trim().slice(0, 100);
-          const topic = (url.searchParams.get("topic") || "").trim().slice(0, 80);
-          const sql = `SELECT p.id,p.name_fa,p.name_en,p.slug,p.era,p.birth_year,p.death_year,p.region,p.summary,p.image_url,p.featured,t.title AS topic
-            FROM people p LEFT JOIN topics t ON t.id=p.topic_id
-            WHERE (? = '' OR p.name_fa LIKE '%' || ? || '%' OR p.name_en LIKE '%' || ? || '%' OR p.summary LIKE '%' || ? || '%')
-            AND (? = '' OR p.topic_id = ?)
-            ORDER BY p.featured DESC, p.name_fa ASC LIMIT 100`;
-          const { results } = await env.DB.prepare(sql).bind(q,q,q,q,topic,topic).all();
-          return json(results);
-        }
-        const eventMatch = url.pathname.match(/^\/api\/events\/([a-z0-9-]+)$/);
-        if (eventMatch) {
-          const event = await env.DB.prepare("SELECT * FROM events WHERE slug=? AND editorial_status='published'").bind(eventMatch[1]).first();
-          if (!event) return json({ error: "Not found" }, 404);
-          const [sources, media, people] = await Promise.all([
-            env.DB.prepare("SELECT title,publisher,url,source_type FROM sources WHERE event_id=? ORDER BY source_type,title").bind(event.id).all(),
-            env.DB.prepare("SELECT media_url,caption,credit,license,archive_url FROM media WHERE event_id=?").bind(event.id).all(),
-            env.DB.prepare("SELECT p.slug,p.name_fa,p.name_en,pe.role FROM person_events pe JOIN people p ON p.id=pe.person_id WHERE pe.event_id=? AND p.editorial_status='published' ORDER BY p.name_fa").bind(event.id).all()
-          ]);
-          return json({ ...event, sources: sources.results, media: media.results, people: people.results });
-        }
-        const match = url.pathname.match(/^\/api\/people\/([a-z0-9-]+)$/);
-        if (match) {
-          const person = await env.DB.prepare("SELECT p.*,t.title AS topic FROM people p LEFT JOIN topics t ON t.id=p.topic_id WHERE p.slug=?").bind(match[1]).first();
-          if (!person) return json({ error: "Not found" }, 404);
-          const [sources, events, media] = await Promise.all([
-            env.DB.prepare("SELECT title,publisher,url,source_type FROM sources WHERE person_id=? ORDER BY source_type,title").bind(person.id).all(),
-            env.DB.prepare("SELECT event_year,title,description FROM events WHERE person_id=? ORDER BY event_year").bind(person.id).all(),
-            env.DB.prepare("SELECT media_url,caption,credit,license FROM media WHERE person_id=?").bind(person.id).all()
-          ]);
-          return json({ ...person, sources: sources.results, events: events.results, media: media.results });
-        }
-        return json({ error: "Not found" }, 404);
-      } catch (error) { return json({ error: "Data service temporarily unavailable." }, 500); }
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: {
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "GET, OPTIONS",
+        "access-control-allow-headers": "content-type"
+      }});
     }
-    return env.ASSETS.fetch(request);
+    if (url.pathname === "/api/health") {
+      return json({ ok: true, service: "mashahirnameh", database: Boolean(env.DB) });
+    }
+    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
+    if (!env.DB) return json({ error: "Database is not configured." }, 503);
+
+    try {
+      if (url.pathname === "/api/topics") {
+        const { results } = await env.DB.prepare(
+          "SELECT id,title,slug,description FROM topics ORDER BY title"
+        ).all();
+        return json(results);
+      }
+
+      if (url.pathname === "/api/people") {
+        const q = textParam(url, "q", 100);
+        const topic = textParam(url, "topic", 80);
+        const { results } = await env.DB.prepare(`
+          SELECT p.id,p.name_fa,p.name_en,p.slug,p.era,p.birth_year,p.death_year,
+                 p.region,p.summary,p.biography,p.image_url,p.featured,
+                 t.title AS topic,t.slug AS topic_slug
+          FROM people p
+          LEFT JOIN topics t ON t.id=p.topic_id
+          WHERE p.editorial_status='published'
+            AND (?='' OR p.name_fa LIKE '%' || ? || '%'
+                 OR p.name_en LIKE '%' || ? || '%'
+                 OR p.summary LIKE '%' || ? || '%')
+            AND (?='' OR p.topic_id=? OR t.slug=? OR t.title=?)
+          ORDER BY p.featured DESC,p.name_fa ASC
+          LIMIT 300
+        `).bind(q,q,q,q,topic,topic,topic,topic).all();
+        return json(results);
+      }
+
+      if (url.pathname === "/api/events") {
+        const q = textParam(url, "q", 100);
+        const group = textParam(url, "group", 40).toLowerCase();
+        let regionClause = "";
+        if (group === "iran") regionClause = " AND (region LIKE '%ایران%' OR region LIKE '%Iran%' OR category LIKE '%ایران%')";
+        if (group === "world") regionClause = " AND NOT (region LIKE '%ایران%' OR region LIKE '%Iran%')";
+        const sql = `
+          SELECT id,slug,title_fa,title_en,start_year,end_year,calendar,region,
+                 category,summary,details
+          FROM events
+          WHERE editorial_status='published'
+            AND (?='' OR title_fa LIKE '%' || ? || '%'
+                 OR title_en LIKE '%' || ? || '%'
+                 OR summary LIKE '%' || ? || '%')
+          ${regionClause}
+          ORDER BY start_year DESC
+          LIMIT 300
+        `;
+        const { results } = await env.DB.prepare(sql).bind(q,q,q,q).all();
+        return json(results);
+      }
+
+      const eventMatch = url.pathname.match(/^\/api\/events\/([a-z0-9-]+)$/);
+      if (eventMatch) {
+        const event = await env.DB.prepare(
+          "SELECT * FROM events WHERE slug=? AND editorial_status='published'"
+        ).bind(eventMatch[1]).first();
+        if (!event) return json({ error: "Not found" }, 404);
+        const [sources, media, people] = await Promise.all([
+          env.DB.prepare("SELECT title,publisher,url,source_type FROM sources WHERE event_id=? ORDER BY source_type,title").bind(event.id).all(),
+          env.DB.prepare("SELECT media_url,caption,credit,license,archive_url FROM media WHERE event_id=?").bind(event.id).all(),
+          env.DB.prepare(`
+            SELECT p.slug,p.name_fa,p.name_en,pe.role
+            FROM person_events pe JOIN people p ON p.id=pe.person_id
+            WHERE pe.event_id=? AND p.editorial_status='published'
+            ORDER BY p.name_fa
+          `).bind(event.id).all()
+        ]);
+        return json({ ...event, sources: sources.results, media: media.results, people: people.results });
+      }
+
+      const personMatch = url.pathname.match(/^\/api\/people\/([a-z0-9-]+)$/);
+      if (personMatch) {
+        const person = await env.DB.prepare(`
+          SELECT p.*,t.title AS topic,t.slug AS topic_slug
+          FROM people p LEFT JOIN topics t ON t.id=p.topic_id
+          WHERE p.slug=? AND p.editorial_status='published'
+        `).bind(personMatch[1]).first();
+        if (!person) return json({ error: "Not found" }, 404);
+        const [sources, events, media] = await Promise.all([
+          env.DB.prepare("SELECT title,publisher,url,source_type FROM sources WHERE person_id=? ORDER BY source_type,title").bind(person.id).all(),
+          env.DB.prepare(`
+            SELECT e.start_year AS event_year,e.title_fa AS title,e.summary AS description,e.slug
+            FROM person_events pe JOIN events e ON e.id=pe.event_id
+            WHERE pe.person_id=? AND e.editorial_status='published'
+            ORDER BY e.start_year
+          `).bind(person.id).all(),
+          env.DB.prepare("SELECT media_url,caption,credit,license,archive_url FROM media WHERE person_id=?").bind(person.id).all()
+        ]);
+        return json({ ...person, sources: sources.results, events: events.results, media: media.results });
+      }
+
+      return json({ error: "Not found" }, 404);
+    } catch (error) {
+      return json({ error: "Data service temporarily unavailable." }, 500);
+    }
   }
 };
