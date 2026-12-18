@@ -8,6 +8,11 @@ export default {
     if (url.pathname.startsWith("/api/")) {
       if (!env.DB) return json({ error: "Database is not configured yet." }, 503);
       try {
+        if (url.pathname === "/api/events") {
+          const group = (url.searchParams.get("group") || "").trim().slice(0, 40);
+          const { results } = await env.DB.prepare("SELECT id,slug,title_fa,title_en,start_year,end_year,calendar,region,category,summary,details FROM events WHERE editorial_status='published' AND (?='' OR region=?) ORDER BY start_year DESC LIMIT 300").bind(group,group).all();
+          return json(results);
+        }
         if (url.pathname === "/api/topics") {
           const { results } = await env.DB.prepare("SELECT id,title,slug,description FROM topics ORDER BY title").all();
           return json(results);
@@ -22,6 +27,17 @@ export default {
             ORDER BY p.featured DESC, p.name_fa ASC LIMIT 100`;
           const { results } = await env.DB.prepare(sql).bind(q,q,q,q,topic,topic).all();
           return json(results);
+        }
+        const eventMatch = url.pathname.match(/^\/api\/events\/([a-z0-9-]+)$/);
+        if (eventMatch) {
+          const event = await env.DB.prepare("SELECT * FROM events WHERE slug=? AND editorial_status='published'").bind(eventMatch[1]).first();
+          if (!event) return json({ error: "Not found" }, 404);
+          const [sources, media, people] = await Promise.all([
+            env.DB.prepare("SELECT title,publisher,url,source_type FROM sources WHERE event_id=? ORDER BY source_type,title").bind(event.id).all(),
+            env.DB.prepare("SELECT media_url,caption,credit,license,archive_url FROM media WHERE event_id=?").bind(event.id).all(),
+            env.DB.prepare("SELECT p.slug,p.name_fa,p.name_en,pe.role FROM person_events pe JOIN people p ON p.id=pe.person_id WHERE pe.event_id=? AND p.editorial_status='published' ORDER BY p.name_fa").bind(event.id).all()
+          ]);
+          return json({ ...event, sources: sources.results, media: media.results, people: people.results });
         }
         const match = url.pathname.match(/^\/api\/people\/([a-z0-9-]+)$/);
         if (match) {
