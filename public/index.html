@@ -405,10 +405,36 @@ const people=[
 {id:'al-khwarizmi',name:'خوارزمی',en:'Muhammad ibn Musa al-Khwarizmi',years:'حدود ۷۸۰–۸۵۰ میلادی',period:'عصر عباسی',topic:'علم',area:'ریاضیات و نجوم',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Khwarizmi_portrait.jpg',summary:'ریاضی‌دان برجستهٔ عصر عباسی که نام او با واژهٔ الگوریتم پیوند یافته است.',bio:'محمد بن موسی خوارزمی در فضای علمی بغدادِ عصر عباسی فعالیت کرد؛ شهری که ترجمه، محاسبه و پژوهش در آن رونق داشت. اثر او دربارهٔ جبر در انتقال و صورت‌بندی دانش ریاضی نقش مهمی ایفا کرد.\n\nواژهٔ «الگوریتم» در زبان‌های اروپایی از صورت لاتینی‌شدهٔ نام او پدید آمده است. آثار منسوب به او در ریاضیات و نجوم، بخشی از شبکهٔ گستردهٔ تبادل دانش میان تمدن‌های ایرانی، عربی، هندی و یونانی را نشان می‌دهد.',events:[['حدود ۷۸۰','تولد، تاریخ و محل دقیق مورد اختلاف'],['اوایل سدهٔ نهم','فعالیت علمی در بغداد'],['سدهٔ نهم','تألیف اثر جبر و مقابله'],['حدود ۸۵۰','درگذشت، تاریخ تقریبی']],sources:[['MacTutor History of Mathematics · Al-Khwarizmi','https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/'],['Encyclopaedia Britannica · al-Khwarizmi','https://www.britannica.com/biography/al-Khwarizmi']]},
 ];
 let activeFilter='همه';let activeEra='';
-function renderPeople(){const q=(document.getElementById('searchBox')?.value||'').trim().toLowerCase();const list=people.filter(p=>(activeFilter==='همه'||p.topic===activeFilter||p.area.includes(activeFilter))&&(!activeEra||p.period.includes(activeEra)||p.years.includes(activeEra))&&(!q||[p.name,p.en,p.area,p.summary,p.period].join(' ').toLowerCase().includes(q)));document.getElementById('resultCount').textContent=list.length+' چهره در این فهرست';document.getElementById('peopleGrid').innerHTML=list.map(p=>`<article class="person" onclick="openPerson('${p.id}')"><img loading="lazy" src="${p.image}" alt="تصویر ${p.name}" onerror="this.style.opacity='.15';this.alt='تصویر در دسترس نیست'"><div class="person-body"><small>${p.area} · ${p.period}</small><h3>${p.name}</h3><p>${p.summary}</p><div class="dates">${p.years}</div></div></article>`).join('')||'<div class="empty">نتیجه‌ای پیدا نشد. عبارت دیگری جست‌وجو کنید.</div>'}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function renderPeople(){
+ const q=(document.getElementById('searchBox')?.value||'').trim().toLowerCase();
+ const list=people.filter(p=>(activeFilter==='همه'||p.topic===activeFilter||String(p.area||'').includes(activeFilter))&&(!activeEra||String(p.period||'').includes(activeEra)||String(p.years||'').includes(activeEra))&&(!q||[p.name,p.en,p.area,p.summary,p.period].join(' ').toLowerCase().includes(q)));
+ const count=document.getElementById('resultCount');
+ if(count)count.textContent=list.length+' چهره در این فهرست';
+ const grid=document.getElementById('peopleGrid');
+ if(!grid)return;
+ grid.innerHTML=list.map(p=>`<article class="person" role="button" tabindex="0" onclick="openPerson('${encodeURIComponent(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPerson('${encodeURIComponent(p.id)}')}"><img loading="lazy" src="${escapeHTML(p.image)}" alt="تصویر ${escapeHTML(p.name)}" onerror="this.style.opacity='.15';this.alt='تصویر در دسترس نیست'"><div class="person-body"><small>${escapeHTML(p.area)} · ${escapeHTML(p.period)}</small><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.summary)}</p><div class="dates">${escapeHTML(p.years)}</div></div></article>`).join('')||'<div class="empty">نتیجه‌ای پیدا نشد. عبارت دیگری جست‌وجو کنید.</div>';
+}
 function setEraFilter(e){activeEra=e;activeFilter='همه';document.getElementById('explore').scrollIntoView({behavior:'smooth'});renderPeople()}
 function setFilter(f){activeEra='';activeFilter=f;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));renderPeople()}
-async function openPerson(id){let p=people.find(x=>x.id===id);try{const rr=await fetch('/api/people/'+encodeURIComponent(id));if(rr.ok){const d=await rr.json();p={...p,...d,name:d.name_fa||p?.name,en:d.name_en||p?.en,years:[d.birth_year,d.death_year].filter(Boolean).join(' – ')||p?.years,area:d.topic||d.region||p?.area,summary:d.summary||p?.summary,bio:d.biography||p?.bio,image:d.image_url||p?.image,events:(d.events||[]).map(e=>[e.event_year,e.title+(e.description?' — '+e.description:'')]),sources:(d.sources||[]).map(s=>[s.title+(s.publisher?' · '+s.publisher:''),s.url])};}}catch{}if(!p)return;document.getElementById('modalContent').innerHTML=`<div class="eyebrow">${p.area} · ${p.period}</div><h2>${p.name}</h2><div style="color:#8b6a3b;font-size:12px">${p.en} · ${p.years}</div><p class="lead">${p.summary}</p><h3>زندگی و زمانه</h3>${p.bio.split('\n\n').map(x=>'<p>'+x+'</p>').join('')}<h3>گاه‌شمار زندگی</h3><div class="timeline">${p.events.map(e=>'<div><b>'+e[0]+'</b><p>'+e[1]+'</p></div>').join('')}</div><h3>منابع و مطالعهٔ بیشتر</h3><ol class="source-list">${p.sources.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+s[0]+'</a></li>').join('')}</ol><p class="disclaimer">این متن، معرفی آغازین و آموزشی است. برای استفادهٔ پژوهشی، به منابع پیوندشده مراجعه کنید. تاریخ‌ها و جزئیات محل اختلاف باید با بررسی منابع تخصصی تکمیل شوند. اعتبار و مجوز تصاویر نیز پیش از انتشار نهایی باید جداگانه راستی‌آزمایی شود.</p>`;document.getElementById('personModal').classList.add('open');document.body.style.overflow='hidden'}
+async function openPerson(rawId){
+ const id=decodeURIComponent(rawId);
+ let p=people.find(x=>x.id===id);
+ try{
+  const rr=await fetch('/api/people/'+encodeURIComponent(id));
+  if(rr.ok){
+   const data=await rr.json();
+   p={...p,...data,name:data.name_fa||p?.name,en:data.name_en||p?.en,years:[data.birth_year,data.death_year].filter(Boolean).join(' – ')||p?.years,period:data.era||p?.period,area:data.topic||data.region||p?.area,summary:data.summary||p?.summary,bio:data.biography||p?.bio,image:data.image_url||p?.image,events:(data.events||p?.events||[]).map(e=>[e.event_year??e[0],e.title??e[1]]),sources:(data.sources||p?.sources||[]).map(x=>[x.title+(x.publisher?' · '+x.publisher:''),x.url])};
+  }
+ }catch(error){console.warn('Archive API unavailable; showing locally available profile.',error)}
+ if(!p)return;
+ const safe=p=>escapeHTML(p);
+ const biography=String(p.bio||'اطلاعات زندگی‌نامه‌ای این پرونده هنوز تکمیل نشده است.').split(/\n\n/).map(x=>'<p>'+safe(x)+'</p>').join('');
+ const events=Array.isArray(p.events)?p.events:[];
+ const sources=Array.isArray(p.sources)?p.sources:[];
+ document.getElementById('modalContent').innerHTML=`<div class="eyebrow">${safe(p.area)} · ${safe(p.period)}</div><h2>${safe(p.name)}</h2><div style="color:#8b6a3b;font-size:12px">${safe(p.en)} · ${safe(p.years)}</div><p class="lead">${safe(p.summary)}</p><h3>زندگی و زمانه</h3>${biography}<h3>گاه‌شمار زندگی</h3><div class="timeline">${events.map(e=>'<div><b>'+safe(e[0])+'</b><p>'+safe(e[1])+'</p></div>').join('')||'<p>گاه‌شمار این پرونده هنوز تکمیل نشده است.</p>'}</div><h3>منابع و مطالعهٔ بیشتر</h3><ol class="source-list">${sources.map(x=>{const url=String(x[1]||'');return /^https?:\/\//i.test(url)?'<li><a href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+safe(x[0])+'</a></li>':'<li>'+safe(x[0])+'</li>'}).join('')||'<li>منبع ثبت‌شده‌ای برای این پرونده موجود نیست.</li>'}</ol><p class="disclaimer">این پرونده بر پایهٔ اطلاعات ثبت‌شده در آرشیو نمایش داده می‌شود. موارد ناقص یا محل اختلاف باید با منابع تخصصی تکمیل شوند.</p>`;
+ document.getElementById('personModal').classList.add('open');document.body.style.overflow='hidden';
+}
 function closePerson(){document.getElementById('personModal').classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePerson()});
 renderPeople();
@@ -421,6 +447,39 @@ document.getElementById('peopleMetric').textContent=String(people.length).padSta
 
 async function loadPublishedDatabase(){try{const r=await fetch('/api/people');if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;const localBySlug=new Map(people.map(p=>[p.id,p]));const published=rows.map(d=>({...localBySlug.get(d.slug),id:d.slug,name:d.name_fa,en:d.name_en,years:[d.birth_year,d.death_year].filter(Boolean).join(' – '),period:d.era,topic:d.topic||'تاریخ',area:d.region||d.topic||'تاریخ',summary:d.summary,image:d.image_url||localBySlug.get(d.slug)?.image,bio:d.biography||localBySlug.get(d.slug)?.bio,events:[],sources:[]}));people.splice(0,people.length,...published);renderPeople();document.getElementById('peopleMetric').textContent=String(people.length).padStart(2,'۰');}catch{}}
 loadPublishedDatabase();
+
+async function openEvent(slug){
+ try{
+  const response=await fetch('/api/events/'+encodeURIComponent(slug));
+  if(!response.ok)throw new Error('پروندهٔ رویداد در دسترس نیست.');
+  const e=await response.json();
+  const safe=escapeHTML;
+  const sources=(e.sources||[]).map(x=>{const u=String(x.url||'');return /^https?:\/\//i.test(u)?'<li><a href="'+safe(u)+'" target="_blank" rel="noopener noreferrer">'+safe(x.title)+(x.publisher?' · '+safe(x.publisher):'')+'</a></li>':'<li>'+safe(x.title)+'</li>'}).join('');
+  const peopleLinks=(e.people||[]).map(p=>'<li>'+safe(p.name_fa)+(p.role?' — '+safe(p.role):'')+'</li>').join('');
+  document.getElementById('modalContent').innerHTML='<div class="eyebrow">پروندهٔ رویداد تاریخی</div><h2>'+safe(e.title_fa)+'</h2><div style="color:#8b6a3b;font-size:13px">'+safe(e.start_year)+(e.end_year?' – '+safe(e.end_year):'')+' · '+safe(e.region)+'</div><p class="lead">'+safe(e.summary)+'</p><h3>شرح و زمینهٔ تاریخی</h3><p>'+safe(e.details||'شرح تکمیلی این رویداد هنوز ثبت نشده است.')+'</p><h3>شخصیت‌های مرتبط</h3><ul>'+ (peopleLinks||'<li>شخصیت مرتبطی در پایگاه داده ثبت نشده است.</li>')+'</ul><h3>منابع</h3><ol class="source-list">'+(sources||'<li>منبعی برای این پرونده ثبت نشده است.</li>')+'</ol>';
+  document.getElementById('personModal').classList.add('open');document.body.style.overflow='hidden';
+ }catch(error){console.error(error);alert('دریافت پروندهٔ رویداد ممکن نشد. اتصال پایگاه داده را بررسی کنید.')}
+}
+async function loadPublishedEvents(){
+ const grid=document.getElementById('eventGrid');if(!grid)return;
+ try{
+  const response=await fetch('/api/events');if(!response.ok)return;
+  const rows=await response.json();if(!Array.isArray(rows))return;
+  const existing=new Set([...grid.querySelectorAll('[data-slug]')].map(x=>x.dataset.slug));
+  rows.forEach(e=>{
+   if(!e.slug||existing.has(e.slug))return;
+   const card=document.createElement('article');card.className='event-card';card.dataset.group=/ایران|Iran/i.test(e.region||'')?'iran':'world';card.dataset.slug=e.slug;card.tabIndex=0;card.setAttribute('role','button');
+   const year=document.createElement('span');year.className='year';year.textContent=[e.start_year,e.end_year].filter(Boolean).join('–')||'تاریخ نامشخص';
+   const title=document.createElement('h3');title.textContent=e.title_fa||'رویداد تاریخی';
+   const summary=document.createElement('p');summary.textContent=e.summary||'شرح این رویداد هنوز تکمیل نشده است.';
+   card.append(year,title,summary);
+   card.addEventListener('click',()=>openEvent(e.slug));
+   card.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openEvent(e.slug)}});
+   grid.append(card);
+  });
+ }catch(error){console.warn('Published events could not be loaded.',error)}
+}
+loadPublishedEvents();
 
 /* Museum interactions: progress, keyboard navigation and graceful reveal */
 (()=> {
