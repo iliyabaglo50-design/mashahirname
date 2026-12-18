@@ -93,12 +93,13 @@ async function biography(entity) {
 
 const sparql = await getJson("https://query-next.wikidata.org/sparql?query=" + encodeURIComponent(query), { accept: "application/sparql-results+json" });
 const qids = [...new Set((sparql.results && sparql.results.bindings || []).map(row => row.person.value.split("/").pop()))];
+const qidRank = new Map(qids.map((qid, index) => [qid, index]));
 const entities = {};
 for (let i = 0; i < qids.length; i += 50) {
   const ids = qids.slice(i, i + 50).join("|");
   const params = new URLSearchParams({
     action: "wbgetentities", ids, props: "labels|descriptions|sitelinks|claims",
-    languages: "fa|en", sites: "fawiki|enwiki", format: "json"
+    languages: "fa|en", format: "json"
   });
   const batch = await getJson("https://www.wikidata.org/w/api.php?" + params, { accept: "application/json" });
   Object.assign(entities, batch.entities || {});
@@ -106,7 +107,7 @@ for (let i = 0; i < qids.length; i += 50) {
 }
 const candidates = Object.values(entities)
   .filter(e => e.sitelinks && (e.sitelinks.fawiki || e.sitelinks.enwiki))
-  .sort((a,b) => Number(b.sitelinks?.enwiki?.badges?.length || 0) - Number(a.sitelinks?.enwiki?.badges?.length || 0));
+  .sort((a,b) => (qidRank.get(a.id) ?? 99999) - (qidRank.get(b.id) ?? 99999));
 const selected = candidates.slice(0, TARGET);
 if (selected.length !== TARGET) throw new Error("Expected 1,000 people with a Persian or English Wikipedia page; received " + selected.length + ".");
 
