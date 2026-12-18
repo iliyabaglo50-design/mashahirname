@@ -24,7 +24,7 @@ jobs:
       - name: Fetch and compile 1,000 sourced profiles
         run: node scripts/build-notable-catalog.mjs
       - name: Verify generated catalogue count
-        run: node --input-type=module -e "import('./public/catalog-1000.js'); if (!globalThis.window?.MUSEUM_CATALOG || window.MUSEUM_CATALOG.length !== 1000) throw new Error('Expected exactly 1,000 profiles'); console.log('Verified 1,000 profiles')"
+        run: node --input-type=module -e "globalThis.window = {}; await import('./public/catalog-1000.js'); if (!window.MUSEUM_CATALOG || window.MUSEUM_CATALOG.length !== 1000) throw new Error('Expected exactly 1,000 profiles'); console.log('Verified 1,000 profiles')"
       - name: Commit generated catalogue and database seed
         run: |
           git config user.name "github-actions[bot]"
