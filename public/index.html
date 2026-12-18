@@ -59,6 +59,96 @@ body{background:#f0ece3;color:#20242a}
 @media(max-width:900px){.wrap>div[style*='grid-template-columns:repeat(5,1fr)']{grid-template-columns:repeat(3,1fr)!important}.hero{min-height:560px}.hero-inner{padding:90px 6vw}.people-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.head-inner{padding:10px 15px}.brand{min-width:0}.brand strong{font-size:18px}.hero{min-height:530px}.hero-inner{padding:76px 22px}.hero h1{font-size:43px;letter-spacing:-1px}.hero p{font-size:13px}.hero:before{background:linear-gradient(90deg,#090f18eF,#0b1420b8),url('https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_self.jpg') 35% center/cover}.section{padding:58px 0}.wrap{padding:0 17px}.featured{grid-template-columns:1fr}.feature-main{min-height:390px}.feature-copy{padding:23px}.feature-side{grid-template-columns:1fr}.mini-feature{min-height:160px;grid-template-columns:110px 1fr}.mini-feature img{width:110px}.topics{grid-template-columns:repeat(2,1fr);gap:9px}.topic{padding:17px 13px;min-height:110px}.topic b{font-size:12px}.people-grid{grid-template-columns:repeat(2,1fr);gap:10px}.person img{height:160px}.person-body{padding:12px}.person-body h3{font-size:14px}.person-body p{font-size:10px}.library-grid{grid-template-columns:1fr}.modal-content{padding:22px}.modal-content h2{font-size:27px}}
 
+
+/* GRAND ARCHIVE EXPERIENCE */
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{overflow-x:hidden}
+::selection{background:#c9a76a;color:#111827}
+.header{box-shadow:0 12px 35px #02071125}
+.hero{min-height:min(850px,calc(100vh - 70px));display:flex;align-items:center;background:#080e17}
+.hero:before{background-image:linear-gradient(90deg,#080e17 0%,#0a1422eF 36%,#0b1420a6 72%,#0b142050),url('https://commons.wikimedia.org/wiki/Special:FilePath/Persepolis_Tachara_palace_relief.jpg');background-position:center;background-size:cover;animation:heroDrift 24s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:scale(1);background-position:48% center}to{transform:scale(1.07);background-position:55% center}}
+.hero:after{content:'مشاهیرنامه';font-family:Georgia,serif;font-size:clamp(100px,18vw,260px);font-weight:900;left:2%;top:48%;transform:translateY(-50%);color:#e4c88a09;white-space:nowrap;letter-spacing:-.08em}
+.hero-inner{padding-top:clamp(100px,15vh,190px);padding-bottom:clamp(90px,13vh,170px)}
+.hero h1{max-width:950px;font-size:clamp(54px,8vw,112px);line-height:1.23}
+.hero p{font-size:clamp(14px,1.3vw,18px);max-width:650px}
+.hero .kicker{display:inline-flex;align-items:center;gap:12px}
+.hero .kicker:before{content:'';height:1px;width:42px;background:#d7b87e}
+.hero-actions .btn{min-height:50px;transition:transform .35s,box-shadow .35s,background .35s}
+.hero-actions .btn:hover{box-shadow:0 14px 35px #c7a46a30}
+.section{position:relative}
+.section-head{align-items:center}
+.section-head .eyebrow{display:flex;align-items:center;gap:12px}
+.section-head .eyebrow:before{content:'';width:28px;height:1px;background:#b9955d}
+.feature-main,.mini-feature,.topic,.person,.library-card{transform:translateZ(0)}
+.feature-main{border:1px solid #b8945e44}
+.person{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.person:hover{transform:translateY(-9px) scale(1.012);box-shadow:0 24px 55px #17203324}
+.person img{transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .7s}
+.person:hover img{transform:scale(1.075);filter:grayscale(0) contrast(1.04)}
+.topic,.library-card{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.topic:hover,.library-card:hover{transform:translateY(-8px);box-shadow:0 22px 48px #17203317;border-color:#bd9a65}
+.header .nav a{transition:color .25s}
+.grand-intro{background:radial-gradient(ellipse at 50% -30%,#39485d,#101b29 68%);color:#f6f0e5;padding:76px 0 70px;overflow:hidden}
+.grand-intro .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.grand-intro h2{font-size:clamp(28px,4vw,48px);line-height:1.55;margin:10px 0 16px}
+.grand-intro p{color:#c3cbd3;font-size:13px;line-height:2.5;max-width:620px}
+.grand-seal{aspect-ratio:1;max-width:390px;margin:auto;border:1px solid #c5a36b66;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#d2b57914,#d2b57903 62%,transparent 63%)}
+.grand-seal:before,.grand-seal:after{content:'';position:absolute;inset:8%;border:1px solid #c5a36b45;border-radius:50%;animation:sealRotate 42s linear infinite}
+.grand-seal:after{inset:18%;border-style:dashed;animation-direction:reverse;animation-duration:60s}
+@keyframes sealRotate{to{transform:rotate(360deg)}}
+.grand-seal span{font:clamp(100px,16vw,180px) Georgia;color:#d8bc85;text-shadow:0 12px 55px #d8bc8530}
+.stat-band{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#b99a6638;border:1px solid #b99a6638;margin-top:35px}
+.stat-band div{background:#111c2a;padding:20px;text-align:center}
+.stat-band b{display:block;color:#e3c88f;font:36px Georgia}
+.stat-band small{font-size:10px;color:#c5c6c2}
+.event-hall{background:#0b1420;color:#f5f0e6;padding:95px 0;position:relative;overflow:hidden}
+.event-hall:before{content:'۱۳۵۷';position:absolute;left:-1%;top:0;font:clamp(160px,30vw,420px) Georgia;color:#ffffff06}
+.event-hall .eyebrow{color:#d9bd87}
+.event-hall h2{font-size:clamp(28px,4vw,46px);margin:8px 0}
+.event-hall .section-head p{color:#adb8c5}
+.event-controls{display:flex;gap:9px;flex-wrap:wrap;margin:30px 0}
+.event-filter{border:1px solid #c4a46d55;color:#e7dfd1;background:#ffffff08;padding:10px 16px;font-size:11px;cursor:pointer;transition:.3s}
+.event-filter.active,.event-filter:hover{background:#c7a46a;color:#101827;border-color:#c7a46a}
+.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+.event-card{border:1px solid #d5bd8b35;background:linear-gradient(145deg,#17263a,#0e1927);padding:24px;min-height:220px;position:relative;overflow:hidden;transition:.45s}
+.event-card:after{content:'✦';position:absolute;left:16px;bottom:-24px;font:90px Georgia;color:#e4c88a0b;transition:.4s}
+.event-card:hover{transform:translateY(-7px);border-color:#d6b77c;box-shadow:0 20px 55px #0005}
+.event-card:hover:after{transform:rotate(25deg) scale(1.15)}
+.event-card .year{color:#e2c58d;font:30px Georgia;display:block;margin-bottom:15px}
+.event-card h3{font-size:16px;margin:0 0 10px}
+.event-card p{font-size:11px;line-height:2.1;color:#c1c8d0;margin:0 0 15px}
+.event-card a{font-size:10px;color:#e4c88f;text-decoration:underline;text-underline-offset:4px}
+.event-card[hidden]{display:none}
+.chronicle{background:#e8e2d7;padding:90px 0}
+.chronicle-line{position:relative;margin:35px auto 0;max-width:920px}
+.chronicle-line:before{content:'';position:absolute;right:13px;top:0;bottom:0;width:1px;background:#b99a66}
+.chronicle-item{position:relative;padding:0 48px 30px 0}
+.chronicle-item:before{content:'';position:absolute;right:7px;top:8px;width:13px;height:13px;border-radius:50%;background:#a27c47;border:3px solid #e8e2d7;box-shadow:0 0 0 1px #a27c47}
+.chronicle-item b{font:24px Georgia;color:#9a7542}
+.chronicle-item h3{font-size:15px;margin:4px 0}
+.chronicle-item p{font-size:11px;color:#64645f;line-height:2;max-width:720px}
+.chronicle-item a{font-size:10px;color:#8a683d;text-decoration:underline}
+.archive-rooms{background:#f7f4ed;padding:90px 0}
+.room-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.archive-room{min-height:245px;padding:27px;background:linear-gradient(150deg,#1a293d,#0d1724);color:#f4efe5;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:end;transition:.5s}
+.archive-room:before{content:attr(data-mark);position:absolute;left:12px;top:-35px;font:150px Georgia;color:#d9bd8715}
+.archive-room:hover{transform:translateY(-8px);box-shadow:0 25px 55px #1a25302b}
+.archive-room small{color:#dfc58e;font-size:9px;letter-spacing:2px}
+.archive-room h3{font-size:19px;margin:8px 0}
+.archive-room p{font-size:11px;line-height:2;color:#c0c8d2;margin:0}
+.source-principles{background:#ded6c8;padding:65px 0}
+.principle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.principle-grid article{border-top:1px solid #b79a6c;padding-top:18px}
+.principle-grid b{font-size:14px}.principle-grid p{font-size:11px;line-height:2.2;color:#66635e}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.modal.open .modal-box{animation:modalRise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes modalRise{from{opacity:0;transform:translateY(35px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:900px){.grand-intro .wrap{grid-template-columns:1fr}.grand-seal{max-width:240px}.event-grid{grid-template-columns:repeat(2,1fr)}.room-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.hero{min-height:640px}.hero-inner{padding:90px 22px}.hero h1{font-size:48px}.grand-intro{padding:55px 0}.grand-intro .wrap{gap:20px}.stat-band{grid-template-columns:repeat(2,1fr)}.event-hall,.chronicle,.archive-rooms{padding:58px 0}.event-grid{grid-template-columns:1fr}.room-grid{grid-template-columns:1fr 1fr}.archive-room{min-height:205px;padding:17px}.archive-room h3{font-size:15px}.principle-grid{grid-template-columns:1fr}.event-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -123,6 +213,79 @@ body{background:#f0ece3;color:#20242a}
 <article class="library-card"><div class="library-icon">⌁</div><h3>اسناد و منابع اولیه</h3><p>نامه‌ها، خاطرات، متن سخنرانی‌ها، اسناد آرشیوی و آثار منتشرشده از خود شخصیت‌ها؛ جدا از تفسیرهای بعدی.</p></article>
 <article class="library-card"><div class="library-icon">▧</div><h3>نگارخانه تاریخی</h3><p>تصاویر پرتره، نسخه‌های خطی، نقشه‌ها و اشیای تاریخی با ذکر اعتبار تصویر، پدیدآورنده و مجوز.</p></article>
 </div></div></section>
+
+<section class="grand-intro">
+ <div class="wrap">
+  <div><div class="eyebrow" style="color:#e2c58d">THE GRAND HISTORICAL ATLAS · اطلس بزرگ تاریخ</div>
+   <h2>تاریخ را نه فقط بخوانید؛ در آن قدم بزنید.</h2>
+   <p>مشاهیرنامه قرار است آرشیوی زنده از زندگی انسان‌ها و لحظه‌هایی باشد که مسیر تاریخ را تغییر داده‌اند؛ از دربارها و میدان‌های نبرد تا آزمایشگاه‌ها، کتابخانه‌ها و جنبش‌های اجتماعی. هر پرونده با روایت، گاه‌شمار، تصویر و ارجاع پژوهشی ساخته می‌شود.</p>
+   <div class="stat-band"><div><b id="peopleMetric">۸</b><small>پرونده شخصیت‌های فعلی</small></div><div><b>∞</b><small>پیوندهای تاریخی قابل گسترش</small></div><div><b>۳</b><small>لایه پژوهش و سند</small></div><div><b>۰</b><small>نیاز به حساب کاربری</small></div></div>
+  </div>
+  <div class="grand-seal"><span>م</span></div>
+ </div>
+</section>
+<section class="event-hall" id="events">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">THE HISTORY GALLERY · تالار رویدادها</div><h2>لحظه‌هایی که مسیر تاریخ را تغییر دادند</h2></div><p>گاه‌شمار گزیده‌ای از تاریخ معاصر ایران و جهان؛ با تأکید بر زمینه‌ها، پیامدها و منابع قابل بررسی.</p></div>
+  <div class="event-controls">
+   <button class="event-filter active" data-era="all">همه رویدادها</button>
+   <button class="event-filter" data-era="iran">ایران پس از انقلاب ۱۳۵۷</button>
+   <button class="event-filter" data-era="world">تاریخ جهان</button>
+  </div>
+  <div class="event-grid" id="eventGrid">
+   <article class="event-card" data-group="iran"><span class="year">۱۳۵۷</span><h3>انقلاب ایران</h3><p>تحولی سیاسی و اجتماعی که به پایان نظام سلطنتی و تأسیس جمهوری اسلامی انجامید؛ زمینه‌ها و پیامدهای آن موضوع پژوهش‌های تاریخی گوناگون است.</p><a href="https://www.britannica.com/event/Iranian-Revolution-of-1978-1979" target="_blank" rel="noopener">دانشنامه بریتانیکا · مطالعه بیشتر ↗</a></article>
+   <article class="event-card" data-group="iran"><span class="year">۱۳۵۸</span><h3>همه‌پرسی جمهوری اسلامی و تدوین قانون اساسی</h3><p>ساختار سیاسی جدید از طریق همه‌پرسی و سپس فرایند تدوین و تصویب قانون اساسی شکل گرفت.</p><a href="https://www.constituteproject.org/constitution/Iran_1989" target="_blank" rel="noopener">متن قانون اساسی · مطالعه بیشتر ↗</a></article>
+   <article class="event-card" data-group="iran"><span class="year">۱۳۵۸–۱۳۵۹</span><h3>بحران گروگان‌گیری و پیامدهای دیپلماتیک</h3><p>بحرانی در روابط ایران و ایالات متحده که به قطع روابط دیپلماتیک و پیامدهای گسترده بین‌المللی انجامید.</p><a href="https://history.state.gov/milestones/1977-1980/iran-hostage-crisis" target="_blank" rel="noopener">دفتر تاریخ وزارت خارجه آمریکا ↗</a></article>
+   <article class="event-card" data-group="iran"><span class="year">۱۳۵۹–۱۳۶۷</span><h3>جنگ ایران و عراق</h3><p>جنگی هشت‌ساله با آثار عمیق انسانی، اقتصادی، سیاسی و منطقه‌ای؛ بررسی آن نیازمند خواندن روایت‌ها و اسناد هر دو سوی جنگ است.</p><a href="https://www.britannica.com/event/Iran-Iraq-War" target="_blank" rel="noopener">دانشنامه بریتانیکا · مطالعه بیشتر ↗</a></article>
+   <article class="event-card" data-group="iran"><span class="year">۱۳۶۷</span><h3>پذیرش قطعنامه ۵۹۸ و آتش‌بس</h3><p>پذیرش قطعنامه شورای امنیت و برقراری آتش‌بس، نقطه پایانی بر جنگ میان ایران و عراق گذاشت.</p><a href="https://digitallibrary.un.org/record/142881" target="_blank" rel="noopener">کتابخانه دیجیتال سازمان ملل · قطعنامه ۵۹۸ ↗</a></article>
+   <article class="event-card" data-group="iran"><span class="year">۱۳۶۸</span><h3>بازنگری قانون اساسی و آغاز دوره‌ای تازه</h3><p>بازنگری قانون اساسی و تغییرات در ساختارهای عالی حکمرانی، از تحولات مهم سال ۱۳۶۸ بود.</p><a href="https://www.constituteproject.org/constitution/Iran_1989" target="_blank" rel="noopener">متن قانون اساسی بازنگری‌شده ↗</a></article>
+   <article class="event-card" data-group="iran"><span class="year">۱۳۷۶</span><h3>انتخابات ریاست‌جمهوری و گفتمان اصلاحات</h3><p>انتخابات ۱۳۷۶ با مشارکت گسترده و برجسته‌شدن مطالبات مربوط به جامعه مدنی، قانون‌گرایی و اصلاحات سیاسی همراه شد.</p><a href="https://www.britannica.com/place/Iran/The-Islamic-republic" target="_blank" rel="noopener">بریتانیکا · تاریخ جمهوری اسلامی ↗</a></article>
+   <article class="event-card" data-group="iran"><span class="year">۱۳۸۸</span><h3>انتخابات ریاست‌جمهوری و اعتراضات پس از آن</h3><p>انتخابات مناقشه‌برانگیز و اعتراضات گسترده پس از آن، یکی از نقاط عطف تاریخ سیاسی و اجتماعی ایران معاصر است.</p><a href="https://www.hrw.org/world-report/2010/country-chapters/iran" target="_blank" rel="noopener">Human Rights Watch · گزارش ۲۰۱۰ ↗</a></article>
+   <article class="event-card" data-group="iran"><span class="year">۱۳۹۴</span><h3>توافق هسته‌ای برجام</h3><p>توافق ایران و گروه ۱+۵ درباره برنامه هسته‌ای و چارچوبی برای محدودیت‌ها، نظارت و رفع بخشی از تحریم‌ها.</p><a href="https://www.un.org/securitycouncil/content/2231/background" target="_blank" rel="noopener">شورای امنیت سازمان ملل · قطعنامه ۲۲۳۱ ↗</a></article>
+   <article class="event-card" data-group="iran"><span class="year">۱۳۹۷</span><h3>خروج ایالات متحده از برجام</h3><p>تصمیم دولت ایالات متحده برای خروج از توافق هسته‌ای و بازگرداندن تحریم‌ها، مرحله تازه‌ای از تنش‌های دیپلماتیک را رقم زد.</p><a href="https://www.armscontrol.org/factsheets/JCPOA-at-a-glance" target="_blank" rel="noopener">Arms Control Association ↗</a></article>
+   <article class="event-card" data-group="iran"><span class="year">۱۴۰۱</span><h3>اعتراضات سراسری و جنبش «زن، زندگی، آزادی»</h3><p>موجی از اعتراضات اجتماعی و سیاسی که بحث‌های گسترده‌ای درباره حقوق زنان، آزادی‌های مدنی و رابطه جامعه و حکومت برانگیخت.</p><a href="https://www.ohchr.org/en/press-releases/2022/11/iran-un-experts-call-end-crackdown-peaceful-protests" target="_blank" rel="noopener">کارشناسان حقوق بشر سازمان ملل ↗</a></article>
+   <article class="event-card" data-group="world"><span class="year">۱۹۸۹</span><h3>سقوط دیوار برلین</h3><p>رویدادی نمادین در پایان جنگ سرد و دگرگونی نظم سیاسی اروپا.</p><a href="https://www.britannica.com/topic/Berlin-Wall" target="_blank" rel="noopener">دانشنامه بریتانیکا ↗</a></article>
+   <article class="event-card" data-group="world"><span class="year">۱۹۹۱</span><h3>فروپاشی اتحاد شوروی</h3><p>پایان اتحاد شوروی و شکل‌گیری کشورهای مستقل جدید، توازن قدرت جهانی را دگرگون کرد.</p><a href="https://www.britannica.com/event/the-collapse-of-the-Soviet-Union" target="_blank" rel="noopener">دانشنامه بریتانیکا ↗</a></article>
+   <article class="event-card" data-group="world"><span class="year">۲۰۰۱</span><h3>حملات ۱۱ سپتامبر و آغاز جنگ علیه تروریسم</h3><p>حملات تروریستی در ایالات متحده، سیاست امنیتی و روابط بین‌الملل را در دهه‌های بعد تحت تأثیر قرار داد.</p><a href="https://www.911memorial.org/learn/resources/911-primer" target="_blank" rel="noopener">۹/۱۱ Memorial · منابع آموزشی ↗</a></article>
+   <article class="event-card" data-group="world"><span class="year">۲۰۰۸</span><h3>بحران مالی جهانی</h3><p>بحران مالی و رکود جهانی، ساختار بانکداری، سیاست پولی و اقتصاد بین‌الملل را تحت تأثیر قرار داد.</p><a href="https://www.imf.org/external/pubs/ft/fandd/2018/12/eight-lessons-from-the-global-financial-crisis.htm" target="_blank" rel="noopener">صندوق بین‌المللی پول ↗</a></article>
+  </div>
+ </div>
+</section>
+<section class="chronicle">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">A LIVING CHRONOLOGY</div><h2>روایت تاریخ در امتداد زمان</h2></div><p>هر تاریخ، دریچه‌ای به چندین زندگی و چندین روایت متفاوت است.</p></div>
+  <div class="chronicle-line">
+   <article class="chronicle-item"><b>۱۳۵۷</b><h3>تغییر نظام سیاسی ایران</h3><p>انقلاب ایران و دگرگونی بنیادین ساختار سیاسی کشور.</p></article>
+   <article class="chronicle-item"><b>۱۳۵۹</b><h3>آغاز جنگ ایران و عراق</h3><p>ورود ایران به جنگی طولانی با پیامدهای منطقه‌ای و جهانی.</p></article>
+   <article class="chronicle-item"><b>۱۳۶۷</b><h3>پایان جنگ</h3><p>آتش‌بس پس از پذیرش قطعنامه ۵۹۸ شورای امنیت.</p></article>
+   <article class="chronicle-item"><b>۱۳۷۶</b><h3>انتخابات و اصلاحات</h3><p>برجسته‌شدن مطالبات تازه در عرصه عمومی و سیاسی.</p></article>
+   <article class="chronicle-item"><b>۱۳۹۴</b><h3>توافق هسته‌ای</h3><p>ورود پرونده هسته‌ای ایران به مرحله‌ای تازه از دیپلماسی بین‌المللی.</p></article>
+   <article class="chronicle-item"><b>۱۴۰۱</b><h3>جنبش زن، زندگی، آزادی</h3><p>تحولی مهم در تاریخ اجتماعی معاصر ایران و بازتاب جهانی آن.</p></article>
+  </div>
+ </div>
+</section>
+<section class="archive-rooms">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">ENTER THE ARCHIVE · تالارهای دانشنامه</div><h2>درهای گنجینه را باز کنید</h2></div><p>ساختار دانشنامه بر پایه موضوع، جغرافیا، دوره تاریخی و نوع سند سازمان می‌یابد.</p></div>
+  <div class="room-grid">
+   <article class="archive-room" data-mark="♛"><small>01 · POWER & SOCIETY</small><h3>تالار سیاست و قدرت</h3><p>حکومت‌ها، انقلاب‌ها، رهبران، جنبش‌ها و تاریخ اندیشه سیاسی.</p></article>
+   <article class="archive-room" data-mark="✧"><small>02 · SCIENCE & IDEAS</small><h3>تالار دانش و اندیشه</h3><p>دانشمندان، فیلسوفان، نظریه‌ها، کشفیات و دگرگونی‌های علمی.</p></article>
+   <article class="archive-room" data-mark="♫"><small>03 · ART & CULTURE</small><h3>تالار هنر و فرهنگ</h3><p>ادبیات، موسیقی، معماری، نقاشی، سینما و میراث فرهنگی.</p></article>
+   <article class="archive-room" data-mark="⌖"><small>04 · MAPS & CIVILIZATIONS</small><h3>تالار جغرافیا و تمدن‌ها</h3><p>امپراتوری‌ها، شهرها، مرزها، مسیرهای بازرگانی و اطلس تاریخی.</p></article>
+  </div>
+ </div>
+</section>
+<section class="source-principles">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">EDITORIAL STANDARD</div><h2>اعتبار، مقدم بر جذابیت</h2></div><p>زیبایی روایت نباید جای دقت تاریخی را بگیرد.</p></div>
+  <div class="principle-grid">
+   <article><b>منابع اولیه و ثانویه جداگانه</b><p>سند هم‌عصر، خاطره، پژوهش دانشگاهی و مدخل دانشنامه‌ای با نوع و جایگاه خود معرفی می‌شوند.</p></article>
+   <article><b>روایت چندصدایی و بی‌طرفانه</b><p>در موضوعات مناقشه‌برانگیز، دیدگاه‌های معتبر و اختلاف روایت‌ها مشخص می‌شوند؛ نه اینکه یک روایت به‌عنوان حقیقت قطعی عرضه شود.</p></article>
+   <article><b>تصویر با شناسنامه کامل</b><p>نام پدیدآورنده، آرشیو نگهدارنده، تاریخ، وضعیت حق نشر و پیوند منبع برای هر تصویر ثبت خواهد شد.</p></article>
+  </div>
+ </div>
+</section>
+
 <section class="quote" id="about"><blockquote>«برای شناخت یک عصر، کافی نیست تاریخ پادشاهانش را بدانیم؛ باید زندگی انسان‌هایی را بخوانیم که در آن عصر اندیشیدند، ساختند و پرسیدند.»</blockquote><small>مشاهیرنامه · روایت زندگی و زمانه</small></section>
 </main>
 <footer class="footer"><div class="footer-inner"><div><strong>مشاهیرنامه</strong><p>دانشنامه‌ای مستقل برای روایت زندگی مشاهیر جهان، با تکیه بر پژوهش تاریخی، ارجاع روشن و احترام به پیچیدگی گذشته.</p></div><div><strong>یادداشت تحریریه</strong><p>زندگی‌نامه‌ها باید میان واقعیت مستند، روایت‌های محل اختلاف و افسانه‌های متأخر تمایز بگذارند. تصاویر نیز باید همراه با اعتبار و مجوزشان منتشر شوند.</p></div><div><strong>© مشاهیرنامه</strong><p>نسخهٔ آغازین · مطالعه برای همگان آزاد است.</p></div></div></footer>
@@ -145,7 +308,14 @@ async function openPerson(id){let p=people.find(x=>x.id===id);try{const rr=await
 function closePerson(){document.getElementById('personModal').classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePerson()});
 renderPeople();
-async function loadPublishedDatabase(){try{const r=await fetch('/api/people');if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;const localBySlug=new Map(people.map(p=>[p.id,p]));const published=rows.map(d=>({...localBySlug.get(d.slug),id:d.slug,name:d.name_fa,en:d.name_en,years:[d.birth_year,d.death_year].filter(Boolean).join(' – '),period:d.era,topic:d.topic||'تاریخ',area:d.region||d.topic||'تاریخ',summary:d.summary,image:d.image_url||localBySlug.get(d.slug)?.image,bio:d.biography||localBySlug.get(d.slug)?.bio,events:[],sources:[]}));people.splice(0,people.length,...published);renderPeople();}catch{}}
+
+const eventButtons=[...document.querySelectorAll('.event-filter')];
+eventButtons.forEach(btn=>btn.addEventListener('click',()=>{eventButtons.forEach(x=>x.classList.toggle('active',x===btn));const v=btn.dataset.era;document.querySelectorAll('.event-card').forEach(card=>card.hidden=v!=='all'&&card.dataset.group!==v)}));
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.section-head,.event-card,.chronicle-item,.archive-room,.principle-grid article,.grand-intro .wrap>div').forEach(el=>{el.classList.add('reveal');revealObserver.observe(el)});
+document.getElementById('peopleMetric').textContent=String(people.length).padStart(2,'۰');
+
+async function loadPublishedDatabase(){try{const r=await fetch('/api/people');if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;const localBySlug=new Map(people.map(p=>[p.id,p]));const published=rows.map(d=>({...localBySlug.get(d.slug),id:d.slug,name:d.name_fa,en:d.name_en,years:[d.birth_year,d.death_year].filter(Boolean).join(' – '),period:d.era,topic:d.topic||'تاریخ',area:d.region||d.topic||'تاریخ',summary:d.summary,image:d.image_url||localBySlug.get(d.slug)?.image,bio:d.biography||localBySlug.get(d.slug)?.bio,events:[],sources:[]}));people.splice(0,people.length,...published);renderPeople();document.getElementById('peopleMetric').textContent=String(people.length).padStart(2,'۰');}catch{}}
 loadPublishedDatabase();
 </script>
 </body></html>
