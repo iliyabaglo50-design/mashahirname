@@ -3,8 +3,6 @@ name: Build 1,000-person historical catalogue
 on:
   push:
     branches: [main]
-    paths:
-      - "scripts/build-notable-catalog.mjs"
   workflow_dispatch:
 
 permissions:
