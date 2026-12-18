@@ -1,9 +1,10 @@
-const json = (data, status = 200) => new Response(JSON.stringify(data), {
+const json = (data, status = 200, extraHeaders = {}) => new Response(JSON.stringify(data), {
   status,
   headers: {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "public, max-age=60",
-    "access-control-allow-origin": "*"
+    "access-control-allow-origin": "*",
+    ...extraHeaders
   }
 });
 
@@ -37,21 +38,36 @@ export default {
       if (url.pathname === "/api/people") {
         const q = textParam(url, "q", 100);
         const topic = textParam(url, "topic", 80);
-        const { results } = await env.DB.prepare(`
-          SELECT p.id,p.name_fa,p.name_en,p.slug,p.era,p.birth_year,p.death_year,
-                 p.region,p.summary,p.biography,p.image_url,p.featured,
-                 t.title AS topic,t.slug AS topic_slug
+        const limit = Math.max(1, Math.min(1000, Number(url.searchParams.get("limit")) || 300));
+        const offset = Math.max(0, Number(url.searchParams.get("offset")) || 0);
+        const filters = `
           FROM people p
           LEFT JOIN topics t ON t.id=p.topic_id
           WHERE p.editorial_status='published'
             AND (?='' OR p.name_fa LIKE '%' || ? || '%'
                  OR p.name_en LIKE '%' || ? || '%'
-                 OR p.summary LIKE '%' || ? || '%')
+                 OR p.summary LIKE '%' || ? || '%'
+                 OR p.biography LIKE '%' || ? || '%')
             AND (?='' OR p.topic_id=? OR t.slug=? OR t.title=?)
-          ORDER BY p.featured DESC,p.name_fa ASC
-          LIMIT 300
-        `).bind(q,q,q,q,topic,topic,topic,topic).all();
-        return json(results);
+        `;
+        const [rows, count] = await Promise.all([
+          env.DB.prepare(`
+            SELECT p.id,p.name_fa,p.name_en,p.slug,p.era,p.birth_year,p.death_year,
+                   p.region,p.summary,p.biography,p.image_url,p.featured,
+                   p.wikidata_id,p.biography_quality,p.source_language,
+                   t.title AS topic,t.slug AS topic_slug
+            ${filters}
+            ORDER BY p.featured DESC,p.name_fa ASC
+            LIMIT ? OFFSET ?
+          `).bind(q,q,q,q,q,topic,topic,topic,topic,limit,offset).all(),
+          env.DB.prepare(`SELECT COUNT(*) AS total ${filters}`).bind(q,q,q,q,q,topic,topic,topic,topic).first()
+        ]);
+        return json(rows.results, 200, {
+          "x-total-count": String(count?.total || 0),
+          "x-result-limit": String(limit),
+          "x-result-offset": String(offset),
+          "access-control-expose-headers": "x-total-count,x-result-limit,x-result-offset"
+        });
       }
 
       if (url.pathname === "/api/events") {
