@@ -1,2 +1,21 @@
-# mashahirname
-A Persian visual encyclopedia of world figures, history, biographies, timelines, and historical archives.
+# مشاهیرنامه
+
+دانشنامهٔ عمومی و تصویری زندگی‌نامه‌های تاریخی؛ مطالعه برای بازدیدکنندگان بدون حساب کاربری یا رمز عبور.
+
+## استقرار Cloudflare Workers
+مخزن از ریشهٔ خود مستقر می‌شود:
+- Build command: خالی / None
+- Deploy command: `npx wrangler deploy`
+- Root directory: `/`
+- تنظیمات Wrangler در `wrangler.toml` قرار دارد و فایل‌های سایت از `public/` ارائه می‌شوند.
+
+## API
+- `GET /api/health`
+- `GET /api/topics`
+- `GET /api/people?q=...`
+- `GET /api/people/:slug`
+
+اتصال D1 هنوز باید در داشبورد Cloudflare ساخته و به Worker متصل شود. تا آن زمان API داده‌ای در دسترس نخواهد داشت؛ رابط کاربری با داده‌های نمایشی داخلی اجرا می‌شود.
+
+## استاندارد تحریریه
+منابع اولیه از پژوهش‌های ثانویه تفکیک شوند. برای هر تصویر، پدیدآورنده، اعتبار و مجوز انتشار ثبت شود. ادعاهای مورد اختلاف باید به‌صراحت مشخص شوند.
