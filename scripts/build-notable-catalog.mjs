@@ -126,7 +126,7 @@ const records = await pool(candidates, 5, async row => {
 
 await mkdir("public", { recursive: true });
 await mkdir("migrations", { recursive: true });
-await writeFile("public/catalog-1000.js", "/* Generated catalogue; source-derived biographies require editorial review. */\\nwindow.MUSEUM_CATALOG=" + JSON.stringify(records) + ";\\n", "utf8");
+await writeFile("public/catalog-1000.js", "/* Generated catalogue; source-derived biographies require editorial review. */\nwindow.MUSEUM_CATALOG=" + JSON.stringify(records) + ";\n", "utf8");
 
 const statements = [
   "-- Generated 1,000-person catalogue. Source-derived biographies require editorial review.",
@@ -141,5 +141,5 @@ for (const p of records) {
     statements.push("INSERT INTO sources (person_id,title,publisher,url,source_type) SELECT id," + sqlString(source[0]) + ",'Wikimedia / Wikidata'," + sqlString(source[1]) + ",'secondary' FROM people WHERE slug=" + sqlString(p.id) + " AND NOT EXISTS (SELECT 1 FROM sources WHERE person_id=people.id AND url=" + sqlString(source[1]) + ");");
   }
 }
-await writeFile("migrations/0004_seed_catalog_1000.sql", statements.join("\\n") + "\\n", "utf8");
+await writeFile("migrations/0004_seed_catalog_1000.sql", statements.join("\n") + "\n", "utf8");
 console.log("Wrote 1,000 profiles to public/catalog-1000.js and migrations/0004_seed_catalog_1000.sql");
