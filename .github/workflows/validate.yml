@@ -14,5 +14,7 @@ jobs:
           node-version: 22
       - name: Check Worker syntax
         run: node --check worker.js
+      - name: Check catalogue builder syntax
+        run: node --check scripts/build-notable-catalog.mjs
       - name: Check inline browser scripts
         run: node scripts/check-inline-js.mjs
