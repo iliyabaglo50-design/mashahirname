@@ -252,6 +252,7 @@ body{background:#ededed;color:#1d1d1d;font-family:Vazirmatn,Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .museum-reveal{opacity:.25;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.museum-reveal.museum-visible{opacity:1;transform:none}
+.event-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px}.event-search{flex:1 1 260px;min-width:220px;max-width:440px;padding:11px 14px;background:#ffffff0b;border-color:#c4a46d55;color:inherit}.event-search::placeholder{color:#aeb5bd}.event-card[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -334,6 +335,7 @@ body{background:#ededed;color:#1d1d1d;font-family:Vazirmatn,Arial,sans-serif}
    <button class="event-filter active" data-era="all">همه رویدادها</button>
    <button class="event-filter" data-era="iran">ایران پس از انقلاب ۱۳۵۷</button>
    <button class="event-filter" data-era="world">تاریخ جهان</button>
+   <input id="eventSearch" class="search event-search" type="search" placeholder="جست‌وجو در رویدادها، سال یا مکان..." aria-label="جست‌وجو در رویدادهای تاریخی">
   </div>
   <div class="event-grid" id="eventGrid">
    <article class="event-card" data-group="iran"><span class="year">۱۳۵۷</span><h3>انقلاب ایران</h3><p>تحولی سیاسی و اجتماعی که به پایان نظام سلطنتی و تأسیس جمهوری اسلامی انجامید؛ زمینه‌ها و پیامدهای آن موضوع پژوهش‌های تاریخی گوناگون است.</p><a href="https://www.britannica.com/event/Iranian-Revolution-of-1978-1979" target="_blank" rel="noopener">دانشنامه بریتانیکا · مطالعه بیشتر ↗</a></article>
@@ -458,8 +460,27 @@ function closePerson(){document.getElementById('personModal').classList.remove('
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePerson()});
 renderPeople();
 
+let activeEventGroup='all';let eventSearchRequest=0;
+function applyEventFilters(){
+ const q=(document.getElementById('eventSearch')?.value||'').trim().toLowerCase();
+ document.querySelectorAll('.event-card').forEach(card=>{
+  const group=card.dataset.group||'world';
+  const matchesGroup=activeEventGroup==='all'||group===activeEventGroup;
+  const matchesText=!q||card.textContent.toLowerCase().includes(q);
+  card.hidden=!(matchesGroup&&matchesText);
+ });
+}
 const eventButtons=[...document.querySelectorAll('.event-filter')];
-eventButtons.forEach(btn=>btn.addEventListener('click',()=>{eventButtons.forEach(x=>x.classList.toggle('active',x===btn));const v=btn.dataset.era;document.querySelectorAll('.event-card').forEach(card=>card.hidden=v!=='all'&&card.dataset.group!==v)}));
+eventButtons.forEach(btn=>btn.addEventListener('click',()=>{
+ activeEventGroup=btn.dataset.era||'all';
+ eventButtons.forEach(x=>x.classList.toggle('active',x===btn));
+ applyEventFilters();
+}));
+document.getElementById('eventSearch')?.addEventListener('input',()=>{
+ applyEventFilters();
+ loadPublishedEvents(document.getElementById('eventSearch').value.trim());
+});
+
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.section-head,.event-card,.chronicle-item,.archive-room,.principle-grid article,.grand-intro .wrap>div').forEach(el=>{el.classList.add('reveal');revealObserver.observe(el)});
 document.getElementById('peopleMetric').textContent=String(people.length).padStart(2,'۰');
@@ -490,11 +511,13 @@ async function openEvent(slug){
   document.getElementById('personModal').classList.add('open');document.body.style.overflow='hidden';
  }catch(error){console.error(error);alert('دریافت پروندهٔ رویداد ممکن نشد. اتصال پایگاه داده را بررسی کنید.')}
 }
-async function loadPublishedEvents(){
+async function loadPublishedEvents(query=''){
  const grid=document.getElementById('eventGrid');if(!grid)return;
+ const request=++eventSearchRequest;
  try{
-  const response=await fetch('/api/events');if(!response.ok)return;
-  const rows=await response.json();if(!Array.isArray(rows))return;
+  const response=await fetch('/api/events'+(query?'?q='+encodeURIComponent(query):''));
+  if(!response.ok)return;
+  const rows=await response.json();if(request!==eventSearchRequest||!Array.isArray(rows))return;
   const existing=new Set([...grid.querySelectorAll('[data-slug]')].map(x=>x.dataset.slug));
   rows.forEach(e=>{
    if(!e.slug||existing.has(e.slug))return;
@@ -507,6 +530,7 @@ async function loadPublishedEvents(){
    card.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openEvent(e.slug)}});
    grid.append(card);
   });
+  applyEventFilters();
  }catch(error){console.warn('Published events could not be loaded.',error)}
 }
 loadPublishedEvents();
