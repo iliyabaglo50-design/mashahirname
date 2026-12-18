@@ -1,4 +1,4 @@
-name: Build 1,000-person historical catalogue
+name: Build 300-person historical catalogue
 
 on:
   push:
@@ -19,13 +19,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Fetch and compile 1,000 sourced profiles
+      - name: Fetch and compile 300 sourced profiles
         run: node scripts/build-notable-catalog.mjs
       - name: Verify generated catalogue count
-        run: node --input-type=module -e "globalThis.window = {}; await import('./public/catalog-1000.js'); if (!window.MUSEUM_CATALOG || window.MUSEUM_CATALOG.length !== 1000) throw new Error('Expected exactly 1,000 profiles'); console.log('Verified 1,000 profiles')"
+        run: node --input-type=module -e "globalThis.window = {}; await import('./public/catalog-300.js'); if (!window.MUSEUM_CATALOG || window.MUSEUM_CATALOG.length !== 300) throw new Error('Expected exactly 300 profiles'); console.log('Verified 300 profiles')"
       - name: Commit generated catalogue and database seed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/catalog-1000.js migrations/0004_seed_catalog_1000.sql
-          if git diff --cached --quiet; then echo "Catalogue unchanged."; else git commit -m "Build sourced 1,000-person catalogue [skip ci]"; git push; fi
+          git add public/catalog-300.js migrations/0004_seed_catalog_300.sql
+          if git diff --cached --quiet; then echo "Catalogue unchanged."; else git commit -m "Build sourced 300-person catalogue [skip ci]"; git push; fi
