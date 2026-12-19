@@ -78,7 +78,7 @@ export default {
         const [rows, count] = await Promise.all([
           env.DB.prepare(`
             SELECT p.id,p.name_fa,p.name_en,p.slug,p.era,p.birth_year,p.death_year,
-                   p.region,p.summary,p.biography,p.image_url,p.featured,
+                   p.region,p.summary,p.image_url,p.featured,
                    p.wikidata_id,p.biography_quality,p.source_language,
                    t.title AS topic,t.slug AS topic_slug
             ${filters}
