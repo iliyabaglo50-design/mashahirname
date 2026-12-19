@@ -330,3 +330,35 @@ html,body,body[data-page],body[data-page="commanders"]{background:#fffaf5!import
 :focus-visible{outline:2px solid #f47721!important}
 button[aria-label*="رنگ"],button[title*="رنگ"],button[aria-label*="theme"],button[title*="theme"],[data-action*="theme"],[data-action*="color"]{display:none!important}
 @media(max-width:720px){.main-nav{background:#fffaf5!important}.detail-layout{background:#fffaf5!important;color:#30251e!important}}
+
+/* PISTACHIO GREEN MUSEUM THEME */
+:root{--ink:#26352a!important;--night:#edf5e9!important;--cream:#f6faf2!important;--paper:#f5f9f1!important;--muted:#71836f!important;--line:#d5e4ce!important;--copper:#719b62!important;--gold:#a9c98d!important;--msh-bg:#f5f9f1!important;--msh-panel:#fff!important;--msh-accent:#789f68!important;--msh-blue:#b8d5a5!important}
+html,body,body[data-page]{background:#f5f9f1!important;color:#29392c!important}
+.masthead,.masthead.solid,.commanders-header,.main-nav,.main-nav.open{background:rgba(247,251,243,.97)!important;color:#29392c!important;border-color:#d6e5cf!important}
+.brand-seal{background:#edf5e8!important;color:#638a55!important;border-color:#91b47e!important}
+.brand-text,.brand-text small,.main-nav a,.commanders-header nav a{color:#405a43!important}
+.nav-search,.nav-menu{background:#fff!important;color:#638a55!important;border-color:#bfd5b3!important}
+.hero,.new-hero,.commanders-hero,.page-hero{background:linear-gradient(135deg,#dcebd3,#f6faf2 60%,#c9dfbd)!important;color:#29392c!important}
+.hero-media,.new-hero-bg{filter:saturate(.55) brightness(1.05)!important;opacity:.22!important}
+.hero-shade,.hero-gridlines,.commanders-hero:after{background:linear-gradient(90deg,#f5f9f1dd,#e8f2e2aa)!important}
+.hero h1,.new-hero h1,.page-hero h1,.commanders-hero h1,.hero-lede,.new-hero-content>p,.page-hero p,.ch-intro{color:#29392c!important}
+.hero h1 em,.new-hero h1 em,.commanders-hero h1 em,.manifesto h2 span{color:#719b62!important}
+.eyebrow,.kicker,.ch-kicker,.ch-index,.hero-aside,.hero-foot,.hero-index,.hero-side-note,.hero-bottomline{color:#648b58!important}
+.section,.section.dark,.section.warm,.home-search-section,.stats-strip,.era-section,.featured-section,.discovery-section,.timeline-preview,.daily-quiz,.archive-intro,.commander-archive,.method-note,.site-footer{background:#f5f9f1!important;color:#29392c!important;border-color:#d5e4ce!important}
+.section-head h2,.manifesto h2,.search-intro h2,.discovery-heading h2,.tp-copy h2,.section-topline h2,.cf-content h2,.archive-intro h2,.archive-heading h2,.method-note h2{color:#29392c!important}
+.section-head p,.manifesto-note,.search-intro p,.discovery-heading p,.tp-copy p,.cf-content p,.archive-intro p,.method-note p{color:#71836f!important}
+.period-tile,.story-mini,.museum-slide,.person-card,.commander-card,.commander-detail,.msh-layer-panel,.msh-mini-card,.msh-action,.msh-tools-grid button,.msh-quiz-options button,.msh-command-result,.quiz-card{background:#fff!important;color:#29392c!important;border:1px solid #d5e4ce!important;box-shadow:0 12px 35px #45633b12!important}
+.period-tile:after,.story-feature:after{background:linear-gradient(0deg,#29452dcc,transparent 85%)!important}
+.period-tile h3,.story-mini h3,.story-caption h3,.museum-slide h3,.museum-slide p,.person-card h3,.person-card p,.commander-card strong,.detail-top h2,.commander-detail h3,.long-bio p,.quote-block p,.msh-panel-head h2,.msh-mini-card b{color:#304a34!important}
+.period-tile p,.story-mini p,.person-card p,.cc-meta,.detail-top p,.detail-facts b,.long-bio p,.msh-panel-head p{color:#728570!important}
+.primary-action,.quiz-start-link,.quiz-next,.header-cta{background:linear-gradient(110deg,#789f68,#a8c98e)!important;color:#fff!important;border-color:#789f68!important}
+.secondary-action,.chip,.source-block a,.method-links a{background:#fff!important;color:#648b58!important;border-color:#cfe0c6!important}
+.chip.active,.chip:hover{background:#e8f2e2!important;color:#486b43!important;border-color:#91b47e!important}
+.msh-dock,.msh-reading-tools{background:#f7fbf3!important;border:1px solid #d2e2ca!important;box-shadow:0 12px 35px #45633b18!important}
+.msh-dock button,.msh-reading-tools button,.msh-profile-actions button{background:#fff!important;color:#648b58!important;border-color:#d2e2ca!important}
+.msh-layer-backdrop,.museum-modal-backdrop{background:#243a2b77!important}
+.museum-modal-panel{background:#f7fbf3!important;color:#29392c!important;border-color:#cfe0c6!important}
+.commanders-header nav a:hover,.main-nav a:hover,.footer-links a:hover{color:#719b62!important}
+:focus-visible{outline:2px solid #789f68!important}
+.msh-reading-tools{display:none!important}
+@media(max-width:720px){.main-nav{background:#f5f9f1!important}.detail-layout{background:#f5f9f1!important;color:#29392c!important}}
