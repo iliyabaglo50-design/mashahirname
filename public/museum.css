@@ -362,3 +362,12 @@ html,body,body[data-page]{background:#f5f9f1!important;color:#29392c!important}
 :focus-visible{outline:2px solid #789f68!important}
 .msh-reading-tools{display:none!important}
 @media(max-width:720px){.main-nav{background:#f5f9f1!important}.detail-layout{background:#f5f9f1!important;color:#29392c!important}}
+
+/* Performance and resilient local artwork */
+body:before{display:none!important}
+.new-hero-bg{background-image:linear-gradient(90deg,#f8f2e9dd,#f8f2e988),url('museum-art.svg')!important;filter:none!important;opacity:.72!important}
+.era-card:before,.period-tile:before{background-image:url('museum-art.svg')!important;filter:saturate(.7) brightness(.92)!important}
+.cf-image{background-image:linear-gradient(0deg,#fff8f155,#fff8f122),url('museum-art.svg')!important;filter:none!important}
+img{height:auto}
+img.image-fallback{object-fit:contain!important;padding:12px;background:#fff8f1!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
