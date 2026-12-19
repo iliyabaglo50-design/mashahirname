@@ -2,6 +2,12 @@ name = "mashahirname"
 main = "worker.js"
 compatibility_date = "2026-12-18"
 
+[[d1_databases]]
+binding = "DB"
+database_name = "anjoman-moshaher-db"
+database_id = "0b9f58c1-0ac3-460c-b58a-dcc588bb8b0b"
+migrations_dir = "migrations"
+
 [assets]
 directory = "./public"
 binding = "ASSETS"
