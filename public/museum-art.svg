@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="تصویر آرشیو تاریخی">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8eadc"/><stop offset="1" stop-color="#e7d4c1"/></linearGradient><linearGradient id="ink" x2="0" y2="1"><stop stop-color="#a96c43"/><stop offset="1" stop-color="#6e4935"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#b57b54" opacity=".22"/></pattern></defs>
+<rect width="1200" height="800" fill="url(#bg)"/><rect width="1200" height="800" fill="url(#dots)"/>
+<path d="M0 640H1200" stroke="#a96c43" stroke-width="3" opacity=".45"/>
+<g fill="none" stroke="url(#ink)" stroke-width="18" opacity=".78"><path d="M130 640V300Q130 120 310 120Q490 120 490 300V640"/><path d="M180 640V315Q180 175 310 175Q440 175 440 315V640"/><path d="M710 640V350L850 235L990 350V640M760 640V375H940V640"/><path d="M675 640H1030M100 640H530"/></g>
+<g fill="#a96c43" opacity=".75"><rect x="220" y="350" width="180" height="18" rx="4"/><rect x="220" y="390" width="180" height="18" rx="4"/><rect x="220" y="430" width="180" height="18" rx="4"/><rect x="220" y="470" width="180" height="18" rx="4"/></g>
+<g transform="translate(480 500) rotate(-8)"><rect x="0" y="0" width="240" height="160" rx="8" fill="#fff8ef" stroke="#a96c43" stroke-width="5"/><path d="M28 38H210M28 64H195M28 90H210M28 116H160" stroke="#b88a68" stroke-width="5" stroke-linecap="round"/><circle cx="195" cy="128" r="13" fill="#d88a55" opacity=".7"/></g>
+<g fill="#8a5a3d" font-family="serif" text-anchor="middle"><text x="600" y="730" font-size="32" letter-spacing="8">MASHAHIRNAMEH · ARCHIVE</text></g>
+</svg>
