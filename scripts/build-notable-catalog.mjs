@@ -2,20 +2,21 @@ import {writeFile,mkdir} from "node:fs/promises";
 // This importer uses batched Wikipedia extracts and exponential backoff for rate limits.
 const TARGET=300,UA="Mashahirnameh/1.0 public historical catalogue";
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function getJson(url,headers={},attempts=8){let last;for(let i=0;i<attempts;i++){try{const r=await fetch(url,{headers:{"user-agent":UA,...headers}});if(r.ok)return await r.json();const retry=Number(r.headers.get("retry-after"))||0;if(![429,500,502,503,504].includes(r.status))throw new Error("HTTP "+r.status);last=new Error("HTTP "+r.status);await wait(Math.max(retry*1000,Math.min(90000,5000*2**i)))}catch(e){last=e;if(i===attempts-1)break;await wait(Math.min(60000,2500*2**i))}}throw last||new Error("Request failed")}
+async function getJson(url,headers={},attempts=4){let last;for(let i=0;i<attempts;i++){try{const r=await fetch(url,{headers:{"user-agent":UA,...headers}});if(r.ok)return await r.json();const retry=Number(r.headers.get("retry-after"))||0;if(![429,500,502,503,504].includes(r.status))throw new Error("HTTP "+r.status);last=new Error("HTTP "+r.status);await wait(Math.max(retry*1000,Math.min(20000,2000*2**i)))}catch(e){last=e;if(i===attempts-1)break;await wait(Math.min(10000,1000*2**i))}}throw last||new Error("Request failed")}
 const query=[
-"SELECT ?person ?nameFa ?nameEn ?descFa ?descEn ?birth ?death ?image ?sitelinks ?articleFa ?articleEn WHERE {",
-"?person wdt:P31 wd:Q5; wikibase:sitelinks ?sitelinks. FILTER(?sitelinks >= 12)",
-"OPTIONAL {?person wdt:P569 ?birth.} OPTIONAL {?person wdt:P570 ?death.}",
-"OPTIONAL {?person wdt:P18 ?image.}",
-"OPTIONAL {?person rdfs:label ?nameFa. FILTER(LANG(?nameFa)=\"fa\")}",
-"OPTIONAL {?person rdfs:label ?nameEn. FILTER(LANG(?nameEn)=\"en\")}",
-"OPTIONAL {?person schema:description ?descFa. FILTER(LANG(?descFa)=\"fa\")}",
-"OPTIONAL {?person schema:description ?descEn. FILTER(LANG(?descEn)=\"en\")}",
-"OPTIONAL {?articleFa schema:about ?person; schema:isPartOf <https://fa.wikipedia.org/>.}",
-"OPTIONAL {?articleEn schema:about ?person; schema:isPartOf <https://en.wikipedia.org/>.}",
-"FILTER(BOUND(?articleFa)||BOUND(?articleEn))",
-"} ORDER BY DESC(?sitelinks) LIMIT 1800"
+"SELECT ?person ?nameFa ?descFa ?descEn ?birth ?death ?image ?sitelinks ?articleFa ?articleEn WHERE {"
+"?person wdt:P31 wd:Q5; wikibase:sitelinks ?sitelinks."
+"FILTER(?sitelinks >= 12)"
+"SERVICE wikibase:label { bd:serviceParam wikibase:language \"fa,en\". ?person rdfs:label ?nameFa. }"
+"OPTIONAL {?person wdt:P569 ?birth.}"
+"OPTIONAL {?person wdt:P570 ?death.}"
+"OPTIONAL {?person wdt:P18 ?image.}"
+"OPTIONAL {?person schema:description ?descFa. FILTER(LANG(?descFa)=\"fa\")}"
+"OPTIONAL {?person schema:description ?descEn. FILTER(LANG(?descEn)=\"en\")}"
+"OPTIONAL {?articleFa schema:about ?person; schema:isPartOf <https://fa.wikipedia.org/>.}"
+"OPTIONAL {?articleEn schema:about ?person; schema:isPartOf <https://en.wikipedia.org/>.}"
+"FILTER(BOUND(?articleFa)||BOUND(?articleEn))"
+"} ORDER BY DESC(?sitelinks) LIMIT 650"
 ].join("\n");
 const sparql=await getJson("https://query.wikidata.org/sparql?query="+encodeURIComponent(query),{accept:"application/sparql-results+json"});
 const val=(r,k)=>r[k]?.value||"",unique=new Map();
