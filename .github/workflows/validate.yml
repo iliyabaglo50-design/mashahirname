@@ -15,7 +15,7 @@ jobs:
       - name: Check Worker syntax
         run: node --check worker.js
       - name: Check museum browser scripts
-        run: node --check public/museum.js && node --check public/museum-plus.js && node --check public/sw.js
+        run: node --check public/museum.js && node --check public/museum-plus.js && node --check public/sw.js && node --check public/commanders.js && node --check public/commanders-data.js && node --check public/home-experience.js
       - name: Check catalogue builder syntax
         run: node --check scripts/build-notable-catalog.mjs
       - name: Check inline browser scripts
