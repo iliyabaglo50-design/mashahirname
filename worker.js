@@ -24,10 +24,35 @@ export default {
       return json({ ok: true, service: "mashahirnameh", database: Boolean(env.DB) });
     }
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
-    if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
+    if (!["GET", "POST"].includes(request.method)) return json({ error: "Method not allowed" }, 405);
     if (!env.DB) return json({ error: "Database is not configured." }, 503);
 
     try {
+      if (url.pathname === "/api/quiz/leaderboard" && request.method === "GET") {
+        const { results } = await env.DB.prepare("SELECT display_name AS name,score,total_questions,completed_at FROM quiz_attempts WHERE status='completed' AND date(completed_at)=date('now') ORDER BY score DESC,completed_at ASC LIMIT 20").all();
+        return json(results, 200, { "cache-control": "no-store" });
+      }
+      if (url.pathname === "/api/quiz/attempts" && request.method === "POST") {
+        let body;
+        try { body = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
+        const sessionId = String(body.session_id || "").slice(0, 80);
+        const action = String(body.action || "");
+        const displayName = String(body.display_name || "ناشناس").trim().slice(0, 60) || "ناشناس";
+        if (!/^[a-zA-Z0-9-]{12,80}$/.test(sessionId)) return json({ error: "Invalid session id" }, 400);
+        if (action === "start") {
+          await env.DB.prepare("INSERT INTO quiz_attempts (id,display_name,score,total_questions,status,started_at) VALUES (?, ?, 0, 8, 'started', datetime('now')) ON CONFLICT(id) DO UPDATE SET display_name=excluded.display_name").bind(sessionId,displayName).run();
+          return json({ ok: true }, 201, { "cache-control": "no-store" });
+        }
+        if (action === "complete") {
+          const score = Math.max(0,Math.min(24,Math.trunc(Number(body.score)||0)));
+          const total = Math.max(1,Math.min(8,Math.trunc(Number(body.total_questions)||8)));
+          const result = await env.DB.prepare("UPDATE quiz_attempts SET display_name=?,score=?,total_questions=?,status='completed',completed_at=datetime('now') WHERE id=? AND status='started'").bind(displayName,score,total,sessionId).run();
+          if (!result.meta?.changes) return json({ error: "Attempt not found or already completed" }, 409);
+          return json({ ok: true }, 200, { "cache-control": "no-store" });
+        }
+        return json({ error: "Unsupported action" }, 400);
+      }
+
       if (url.pathname === "/api/topics") {
         const { results } = await env.DB.prepare(
           "SELECT id,title,slug,description FROM topics ORDER BY title"
