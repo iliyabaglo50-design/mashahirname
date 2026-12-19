@@ -1,4 +1,4 @@
-const CACHE="mashahirnameh-shell-v1";
+const CACHE="mashahirnameh-shell-v2";
 const CORE=["/","/index.html","/museum.css","/museum.js","/museum-plus.js","/museum-data.js","/portrait-placeholder.svg","/manifest.webmanifest","/icon.svg"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
