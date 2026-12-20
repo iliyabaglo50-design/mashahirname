@@ -34,3 +34,11 @@
 @keyframes wisdomOrbit{to{transform:rotate(360deg)}}@keyframes wisdomTwinkle{50%{transform:rotate(45deg) scale(1.2);opacity:.55}}
 @media(max-width:760px){.wisdom-feature{margin:16px 6vw;padding:28px 22px;grid-template-columns:1fr;gap:15px}.wisdom-feature-portrait{grid-row:1;min-height:190px}.wisdom-orbit{width:170px;height:170px}.wisdom-portrait-frame{width:130px;height:155px}.wisdom-feature blockquote{font-size:24px}.wisdom-feature-portrait>small{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.wisdom-orbit,.wisdom-feature-star{animation:none!important}.wisdom-feature.is-changing *{animation:none!important}}
+
+.quote-card-person{display:flex;align-items:center;gap:12px;margin:18px 0 10px;min-height:54px}
+.quote-avatar,.quote-avatar-fallback{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;object-position:center 25%;border:2px solid #91ad78;background:#f1eadf;box-shadow:0 4px 14px #392b1b18}
+.quote-avatar[hidden]{display:none}
+.quote-avatar-fallback{display:grid;place-items:center;color:#d96b25;font-size:21px;font-weight:800}
+.quote-avatar-fallback[hidden]{display:none}
+.quote-card-person strong{font-size:14px;color:#312a23}
+.quote-card{overflow:hidden}
