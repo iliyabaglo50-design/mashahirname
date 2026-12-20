@@ -589,3 +589,53 @@ body[data-page="home"] .discovery-card{border-radius:22px;background:#fffaf0;bor
 body[data-page="home"] .visual-archive-card{border-radius:24px;overflow:hidden}
 body[data-page="home"] .quotes-feature{background:linear-gradient(130deg,#344b1d,#657d3d)!important;border-radius:34px;margin:70px auto;max-width:1440px}
 @media(max-width:900px){body[data-page="home"] .masthead{left:12px;right:12px;width:auto;top:10px;height:64px}body[data-page="home"] .main-nav{display:none}body[data-page="home"] .main-nav.open{display:flex;position:absolute;top:72px;right:0;left:0;padding:20px;background:#faf5e8;box-shadow:0 15px 25px #0002;border-radius:20px;flex-direction:column;align-items:stretch}body[data-page="home"] .new-hero{min-height:850px;padding:135px 7vw 130px;background:linear-gradient(0deg,#f8f1e6 2%,rgba(248,241,226,.9) 50%,rgba(248,241,226,.1)),url('https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1400&q=85') center/cover no-repeat!important}body[data-page="home"] .new-hero-content{width:100%;margin-top:210px}body[data-page="home"] .new-hero h1{font-size:clamp(62px,13vw,100px)}body[data-page="home"] .stats-strip{width:90%;margin:-70px auto 50px;grid-template-columns:repeat(2,1fr)}}
+
+/* Reference-accurate Mashahirnameh home design */
+:root{--mn-cream:#f7f0e2;--mn-pistachio:#dfe7c5;--mn-olive:#304b1d;--mn-olive2:#657d3d;--mn-orange:#ed7908;--mn-line:#dfc99e}
+body[data-page="home"]{background:var(--mn-cream)!important;color:#2d321f!important}
+body[data-page="home"] .masthead{position:fixed;z-index:100;top:17px;left:3.5%;right:3.5%;width:93%;height:72px;border:1px solid rgba(255,255,255,.82);border-radius:48px;background:rgba(250,246,235,.88)!important;color:#29351e!important;box-shadow:0 12px 35px rgba(67,57,33,.16);backdrop-filter:blur(18px)}
+body[data-page="home"] .masthead.solid{background:rgba(250,246,235,.96)!important}
+body[data-page="home"] .mast-inner{height:100%;padding:0 22px;gap:24px}
+body[data-page="home"] .brand{gap:13px}
+body[data-page="home"] .brand-seal{width:44px;height:44px;transform:none;border:0;border-radius:10px;background:var(--mn-olive)!important;color:#fff!important;font-size:26px}
+body[data-page="home"] .brand-seal span{transform:none}
+body[data-page="home"] .brand-text{color:#29351e!important;font-size:19px;font-weight:800}
+body[data-page="home"] .brand-text small{color:#7c796b!important;letter-spacing:1px}
+body[data-page="home"] .main-nav{justify-content:center;gap:clamp(8px,1.3vw,20px)}
+body[data-page="home"] .main-nav a{color:#35392c!important;font-size:12px;font-weight:700}
+body[data-page="home"] .main-nav a:after{background:var(--mn-olive2)!important;height:2px}
+body[data-page="home"] .nav-actions{gap:10px}
+body[data-page="home"] .nav-search{width:45px;height:45px;display:grid;place-items:center;padding:0;border-radius:50%;font-size:0;background:#fffaf0!important;color:var(--mn-olive)!important;border:1px solid #e8dfcb}
+body[data-page="home"] .nav-search:before{content:"⌕";font-size:28px;line-height:1}
+body[data-page="home"] .nav-menu{background:#e5e9cf!important;color:var(--mn-olive)!important;border:0;border-radius:50%;width:42px;height:42px}
+body[data-page="home"] .new-hero{position:relative;isolation:isolate;min-height:790px;padding:155px 7vw 112px;display:flex;align-items:center;justify-content:flex-start;overflow:hidden;background:linear-gradient(90deg,rgba(248,242,229,.03) 0%,rgba(248,242,229,.12) 36%,rgba(248,242,229,.82) 52%,#f8f1e6 100%),url('https://media.artmovements.com/ec6aacfa-neoclassical-still-life-with-ancient-artifacts-and-books-compressed.jpg') left center/cover no-repeat!important;color:#29351e!important}
+body[data-page="home"] .new-hero-bg,body[data-page="home"] .hero-gridlines{display:none!important}
+body[data-page="home"] .new-hero:before{content:"";position:absolute;z-index:-1;inset:0 0 0 48%;pointer-events:none;background:radial-gradient(ellipse at 48% 49%,rgba(169,187,120,.58) 0 29%,transparent 29.5%),linear-gradient(135deg,transparent 36%,rgba(215,201,167,.6) 36.2% 36.7%,transparent 37%);opacity:.85}
+body[data-page="home"] .new-hero-content{width:min(720px,55%);margin:0 0 0 auto;position:relative;text-align:right}
+body[data-page="home"] .hero-emblem{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--mn-olive);font-size:17px;font-weight:700;margin:0 auto 28px}
+body[data-page="home"] .hero-emblem span{height:1px;width:clamp(30px,8vw,130px);background:linear-gradient(90deg,transparent,var(--mn-line))}
+body[data-page="home"] .hero-emblem span:last-child{background:linear-gradient(90deg,var(--mn-line),transparent)}
+body[data-page="home"] .hero-emblem b{font-weight:700}
+body[data-page="home"] .new-hero h1{font-size:clamp(76px,8.5vw,142px);line-height:1.2;letter-spacing:-.045em;color:var(--mn-olive)!important;margin:10px 0 18px;font-weight:900}
+body[data-page="home"] .new-hero h1 em{font-style:normal;color:var(--mn-orange)!important}
+body[data-page="home"] .new-hero-content>p{font-size:clamp(16px,1.45vw,22px);line-height:2;color:#69695b!important;max-width:690px;margin:12px 0 28px}
+body[data-page="home"] .hero-actions{display:flex;flex-wrap:wrap;gap:16px}
+body[data-page="home"] .hero-actions a{display:inline-flex;align-items:center;justify-content:center;gap:15px;border-radius:40px;padding:17px 28px;font-size:16px;font-weight:800;box-shadow:0 10px 24px rgba(78,94,41,.16)}
+body[data-page="home"] .hero-actions a span{font-size:24px}
+body[data-page="home"] .hero-actions .primary-action{background:linear-gradient(110deg,#f18b0b,#df6900)!important;color:#fff!important}
+body[data-page="home"] .hero-actions .secondary-action{background:#fffaf0!important;color:var(--mn-olive)!important;border:1px solid #bdc98e!important}
+body[data-page="home"] .hero-index,body[data-page="home"] .hero-side-note{display:none!important}
+body[data-page="home"] .hero-bottomline{position:absolute;bottom:22px;left:5vw;right:5vw;display:flex;justify-content:space-between;color:#71804d!important;font-size:10px;letter-spacing:2px}
+body[data-page="home"] .stats-strip{position:relative;z-index:2;width:min(820px,84%);margin:-78px 8vw 70px auto;padding:22px 26px;border-radius:28px;background:rgba(255,249,237,.88)!important;border:1px solid #fff!important;box-shadow:0 16px 38px rgba(83,70,43,.16);backdrop-filter:blur(12px);display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+body[data-page="home"] .stats-strip>div{border-left:1px solid #e2d4b8;padding:5px 14px;text-align:center}
+body[data-page="home"] .stats-strip>div:last-child{border:0}
+body[data-page="home"] .stats-strip b{display:block;color:var(--mn-olive)!important;font-size:28px;font-weight:900}
+body[data-page="home"] .stats-strip span{color:#777361;font-size:12px}
+body[data-page="home"] .home-search-section,body[data-page="home"] .featured-section,body[data-page="home"] .discovery-section,body[data-page="home"] .timeline-preview{background:#f7f0e2!important}
+body[data-page="home"] .era-section{background:#e9eddb!important;padding-top:90px;padding-bottom:100px}
+body[data-page="home"] .era-card{border-radius:24px;overflow:hidden;min-height:340px}
+body[data-page="home"] .commanders-feature{border-radius:32px;margin:70px auto;max-width:1440px;overflow:hidden}
+body[data-page="home"] .discovery-card{border-radius:22px;background:#fffaf0;border:1px solid #dfe5c9}
+body[data-page="home"] .visual-archive-card{border-radius:24px;overflow:hidden}
+body[data-page="home"] .quotes-feature{background:linear-gradient(130deg,#344b1d,#657d3d)!important;border-radius:34px;margin:70px auto;max-width:1440px}
+@media(max-width:900px){body[data-page="home"] .masthead{left:12px;right:12px;width:auto;top:10px;height:64px}body[data-page="home"] .main-nav{display:none}body[data-page="home"] .main-nav.open{display:flex;position:absolute;top:72px;right:0;left:0;padding:20px;background:#faf5e8;box-shadow:0 15px 25px #0002;border-radius:20px;flex-direction:column;align-items:stretch}body[data-page="home"] .new-hero{min-height:850px;padding:135px 7vw 130px;background:linear-gradient(0deg,#f8f1e6 2%,rgba(248,241,226,.84) 50%,rgba(248,241,226,.1)),url('https://media.artmovements.com/ec6aacfa-neoclassical-still-life-with-ancient-artifacts-and-books-compressed.jpg') center/cover no-repeat!important}body[data-page="home"] .new-hero-content{width:100%;margin-top:210px}body[data-page="home"] .new-hero h1{font-size:clamp(62px,13vw,100px)}body[data-page="home"] .hero-emblem{font-size:14px}body[data-page="home"] .stats-strip{width:90%;margin:-70px auto 50px;grid-template-columns:repeat(2,1fr)}}
