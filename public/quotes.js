@@ -259,27 +259,25 @@ const data=[
 ];
 const grid=document.querySelector('#quoteGrid'),search=document.querySelector('#quoteSearch'),count=document.querySelector('#quoteCount'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const portraitMap={
-'سعدی':'https://commons.wikimedia.org/wiki/Special:FilePath/Saadi.jpg',
-'سعدی شیرازی':'https://commons.wikimedia.org/wiki/Special:FilePath/Saadi.jpg',
-'ویلیام شکسپیر':'https://commons.wikimedia.org/wiki/Special:FilePath/William_Shakespeare_by_John_Taylor.jpg',
-'ویکتور هوگو':'https://commons.wikimedia.org/wiki/Special:FilePath/Victor_Hugo_c1853.jpg',
-'آلبرت اینشتین':'https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Einstein_Head.jpg',
-'فرانتس کافکا':'https://commons.wikimedia.org/wiki/Special:FilePath/Franz_Kafka_1917.jpg',
-'لئو تولستوی':'https://commons.wikimedia.org/wiki/Special:FilePath/Leo_Tolstoy_1897.jpg',
-'مارکوس اورلیوس':'https://commons.wikimedia.org/wiki/Special:FilePath/Marcus_Aurelius_Musei_Capitolini.jpg',
-'افلاطون':'https://commons.wikimedia.org/wiki/Special:FilePath/Plato_Silanion_Musei_Capitolini_MC1377.jpg',
-'ارسطو':'https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle_Altemps_Inv8575.jpg',
-'مولانا':'https://commons.wikimedia.org/wiki/Special:FilePath/Rumi_13th_century.jpg',
-'حافظ':'https://commons.wikimedia.org/wiki/Special:FilePath/Hafez.jpg',
-'فردوسی':'https://commons.wikimedia.org/wiki/Special:FilePath/Ferdowsi.jpg',
-'ابن‌خلدون':'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Khaldun.jpg',
-'ماری کوری':'https://commons.wikimedia.org/wiki/Special:FilePath/Marie_Curie_c1920.jpg',
-'چارلز داروین':'https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Darwin_by_Julia_Margaret_Cameron_2.jpg',
-'آیزاک نیوتن':'https://commons.wikimedia.org/wiki/Special:FilePath/GodfreyKneller-IsaacNewton-1689.jpg',
-'رنه دکارت':'https://commons.wikimedia.org/wiki/Special:FilePath/Frans_Hals_-_Portret_van_René_Descartes.jpg',
-'سنکا':'https://commons.wikimedia.org/wiki/Special:FilePath/Retrato_de_Séneca,_por_Rubens.jpg',
-'اپیکتتوس':'https://commons.wikimedia.org/wiki/Special:FilePath/Epictetus.jpg'
+'افلاطون':'Plato','ارسطو':'Aristotle','سنکا':'Seneca','اپیکتتوس':'Epictetus','مارکوس اورلیوس':'Marcus Aurelius',
+'میشل دو مونتنی':'Michel de Montaigne','فرانسیس بیکن':'Francis Bacon','رنه دکارت':'René Descartes','باروخ اسپینوزا':'Baruch Spinoza','بلز پاسکال':'Blaise Pascal',
+'جان لاک':'John Locke','دیوید هیوم':'David Hume','ژان ژاک روسو':'Jean-Jacques Rousseau','ایمانوئل کانت':'Immanuel Kant','یوهان ولفگانگ فون گوته':'Johann Wolfgang von Goethe',
+'ویلیام شکسپیر':'William Shakespeare','چارلز داروین':'Charles Darwin','آیزاک نیوتن':'Isaac Newton','مایکل فارادی':'Michael Faraday','ماری کوری':'Marie Curie',
+'ابن‌خلدون':'Ibn Khaldun','سعدی':'Saadi Shirazi','مولانا جلال‌الدین بلخی':'Rumi','فردوسی':'Ferdowsi','حافظ':'Hafez',
+'ابوریحان بیرونی':'Al-Biruni','ابن‌سینا':'Avicenna','ویکتور هوگو':'Victor Hugo','جین آستن':'Jane Austen','هرمان ملویل':'Herman Melville'
 };
+const portraitCache=new Map();
+async function portraitFor(name){
+ const title=portraitMap[name];if(!title)return null;
+ if(portraitCache.has(name))return portraitCache.get(name);
+ const task=fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title),{headers:{'Accept':'application/json'}})
+  .then(r=>r.ok?r.json():null).then(d=>d?.thumbnail?.source?{src:d.thumbnail.source,page:d.content_urls?.desktop?.page||'https://en.wikipedia.org/wiki/'+encodeURIComponent(title)}:null).catch(()=>null);
+ portraitCache.set(name,task);return task;
+}
+function attachPortrait(img,name,initials,sourceLink){
+ initials.textContent=(name||'م').trim().slice(0,1);img.hidden=true;initials.hidden=false;
+ portraitFor(name).then(p=>{if(!p)return;img.onload=()=>{img.hidden=false;initials.hidden=true};img.onerror=()=>{img.hidden=true;initials.hidden=false};img.src=p.src;if(sourceLink)sourceLink.href=p.page});
+}
 let deck=[],lastQuote=null;
 function refill(){deck=data.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}if(deck.length>1&&deck[deck.length-1]===lastQuote)deck.unshift(deck.pop())}
 function nextQuote(){if(!deck.length)refill();const q=deck.pop();lastQuote=q;return q}
@@ -292,13 +290,12 @@ function renderFeatured(q){
  document.querySelector('#wisdomWork').textContent=q.w||'';
  document.querySelector('#wisdomNote').textContent=/بازگویی آزاد|الهام‌گرفته|منسوب|ترجمهٔ آزاد|ترجمه آزاد/i.test(q.w)?'بازگویی یا ترجمهٔ آزاد از اثر معرفی‌شده؛ نه نقل‌قول لفظ‌به‌لفظ.':'نقل‌قول یا گزیده‌ای با مأخذ معرفی‌شده؛ برای بررسی متن کامل به منبع مراجعه کنید.';
  const source=document.querySelector('#wisdomSource');source.href=q.u||'#';
- const portrait=document.querySelector('#wisdomPortrait'),url=portraitMap[q.n]||'';
- const initials=document.querySelector('#wisdomInitials');initials.textContent=(q.n||'م').trim().slice(0,1);
- portrait.alt='پرترهٔ '+q.n;portrait.onerror=()=>{portrait.hidden=true;initials.hidden=false};
- if(url){portrait.hidden=false;initials.hidden=true;portrait.src=url;document.querySelector('#wisdomPortraitSource').href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(q.n)}else{portrait.hidden=true;initials.hidden=false;document.querySelector('#wisdomPortraitSource').href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(q.n)}
+ const portrait=document.querySelector('#wisdomPortrait'),initials=document.querySelector('#wisdomInitials'),portraitSource=document.querySelector('#wisdomPortraitSource');
+ portrait.alt='پرترهٔ '+q.n;portrait.removeAttribute('src');portraitSource.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(portraitMap[q.n]||q.n);
  document.querySelector('#wisdomPortraitName').textContent=q.n;
+ attachPortrait(portrait,q.n,initials,portraitSource);
 }
-function render(){const q=(search.value||'').trim().toLowerCase(),items=data.filter(x=>(x.q+' '+x.n+' '+x.w+' '+x.t).toLowerCase().includes(q));count.textContent=items.length.toLocaleString('fa-IR')+' مدخل';grid.innerHTML=items.map((x,i)=>'<article class="quote-card reveal-on-scroll"><span class="quote-index">'+String(i+1).padStart(2,'0')+'</span><span class="quote-topic">'+esc(x.t)+'</span><blockquote>«'+esc(x.q)+'»</blockquote><h2>'+esc(x.n)+'</h2><p class="quote-source">'+esc(x.w)+'</p><a href="'+esc(x.u)+'" target="_blank" rel="noopener">بررسی مأخذ ↗</a></article>').join('');document.querySelectorAll('.quote-card').forEach(x=>x.classList.add('is-visible'))}
+function render(){const q=(search.value||'').trim().toLowerCase(),items=data.filter(x=>(x.q+' '+x.n+' '+x.w+' '+x.t).toLowerCase().includes(q));count.textContent=items.length.toLocaleString('fa-IR')+' مدخل';grid.innerHTML=items.map((x,i)=>'<article class="quote-card reveal-on-scroll"><span class="quote-index">'+String(i+1).padStart(2,'0')+'</span><span class="quote-topic">'+esc(x.t)+'</span><div class="quote-card-person"><span class="quote-avatar-fallback">'+esc((x.n||'م').slice(0,1))+'</span><img class="quote-avatar" alt="پرترهٔ '+esc(x.n)+'" loading="lazy" decoding="async" hidden><strong>'+esc(x.n)+'</strong></div><blockquote>«'+esc(x.q)+'»</blockquote><p class="quote-source">'+esc(x.w)+'</p><a href="'+esc(x.u)+'" target="_blank" rel="noopener">بررسی مأخذ ↗</a></article>').join('');document.querySelectorAll('.quote-card').forEach(x=>x.classList.add('is-visible'));grid.querySelectorAll('.quote-card').forEach(card=>{const name=card.querySelector('.quote-card-person strong').textContent,img=card.querySelector('.quote-avatar'),fallback=card.querySelector('.quote-avatar-fallback');attachPortrait(img,name,fallback,null)})}
 search.addEventListener('input',render);document.querySelector('#wisdomNext').addEventListener('click',()=>renderFeatured(nextQuote()));
 render();renderFeatured(nextQuote());
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){window.setInterval(()=>renderFeatured(nextQuote()),8500)}
