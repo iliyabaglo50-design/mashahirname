@@ -258,6 +258,48 @@ const data=[
 {q:"جست‌وجوی معنا ممکن است به رویارویی با خود بدل شود.",n:"هرمان ملویل",w:"بازگویی آزاد بر پایهٔ موبی‌دیک",u:"https://www.gutenberg.org/ebooks/2701",t:"ادبیات"}
 ];
 const grid=document.querySelector('#quoteGrid'),search=document.querySelector('#quoteSearch'),count=document.querySelector('#quoteCount'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const portraitMap={
+'سعدی':'https://commons.wikimedia.org/wiki/Special:FilePath/Saadi.jpg',
+'سعدی شیرازی':'https://commons.wikimedia.org/wiki/Special:FilePath/Saadi.jpg',
+'ویلیام شکسپیر':'https://commons.wikimedia.org/wiki/Special:FilePath/William_Shakespeare_by_John_Taylor.jpg',
+'ویکتور هوگو':'https://commons.wikimedia.org/wiki/Special:FilePath/Victor_Hugo_c1853.jpg',
+'آلبرت اینشتین':'https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Einstein_Head.jpg',
+'فرانتس کافکا':'https://commons.wikimedia.org/wiki/Special:FilePath/Franz_Kafka_1917.jpg',
+'لئو تولستوی':'https://commons.wikimedia.org/wiki/Special:FilePath/Leo_Tolstoy_1897.jpg',
+'مارکوس اورلیوس':'https://commons.wikimedia.org/wiki/Special:FilePath/Marcus_Aurelius_Musei_Capitolini.jpg',
+'افلاطون':'https://commons.wikimedia.org/wiki/Special:FilePath/Plato_Silanion_Musei_Capitolini_MC1377.jpg',
+'ارسطو':'https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle_Altemps_Inv8575.jpg',
+'مولانا':'https://commons.wikimedia.org/wiki/Special:FilePath/Rumi_13th_century.jpg',
+'حافظ':'https://commons.wikimedia.org/wiki/Special:FilePath/Hafez.jpg',
+'فردوسی':'https://commons.wikimedia.org/wiki/Special:FilePath/Ferdowsi.jpg',
+'ابن‌خلدون':'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Khaldun.jpg',
+'ماری کوری':'https://commons.wikimedia.org/wiki/Special:FilePath/Marie_Curie_c1920.jpg',
+'چارلز داروین':'https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Darwin_by_Julia_Margaret_Cameron_2.jpg',
+'آیزاک نیوتن':'https://commons.wikimedia.org/wiki/Special:FilePath/GodfreyKneller-IsaacNewton-1689.jpg',
+'رنه دکارت':'https://commons.wikimedia.org/wiki/Special:FilePath/Frans_Hals_-_Portret_van_René_Descartes.jpg',
+'سنکا':'https://commons.wikimedia.org/wiki/Special:FilePath/Retrato_de_Séneca,_por_Rubens.jpg',
+'اپیکتتوس':'https://commons.wikimedia.org/wiki/Special:FilePath/Epictetus.jpg'
+};
+let deck=[],lastQuote=null;
+function refill(){deck=data.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}if(deck.length>1&&deck[deck.length-1]===lastQuote)deck.unshift(deck.pop())}
+function nextQuote(){if(!deck.length)refill();const q=deck.pop();lastQuote=q;return q}
+function renderFeatured(q){
+ const box=document.querySelector('#wisdomFeature');if(!box||!q)return;
+ box.classList.remove('is-changing');void box.offsetWidth;box.classList.add('is-changing');
+ document.querySelector('#wisdomText').textContent='«'+q.q+'»';
+ document.querySelector('#wisdomAuthor').textContent=q.n;
+ document.querySelector('#wisdomTopic').textContent=q.t||'اندیشه';
+ document.querySelector('#wisdomWork').textContent=q.w||'';
+ document.querySelector('#wisdomNote').textContent=/بازگویی آزاد|الهام‌گرفته|منسوب|ترجمهٔ آزاد|ترجمه آزاد/i.test(q.w)?'بازگویی یا ترجمهٔ آزاد از اثر معرفی‌شده؛ نه نقل‌قول لفظ‌به‌لفظ.':'نقل‌قول یا گزیده‌ای با مأخذ معرفی‌شده؛ برای بررسی متن کامل به منبع مراجعه کنید.';
+ const source=document.querySelector('#wisdomSource');source.href=q.u||'#';
+ const portrait=document.querySelector('#wisdomPortrait'),url=portraitMap[q.n]||'';
+ const initials=document.querySelector('#wisdomInitials');initials.textContent=(q.n||'م').trim().slice(0,1);
+ portrait.alt='پرترهٔ '+q.n;portrait.onerror=()=>{portrait.hidden=true;initials.hidden=false};
+ if(url){portrait.hidden=false;initials.hidden=true;portrait.src=url;document.querySelector('#wisdomPortraitSource').href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(q.n)}else{portrait.hidden=true;initials.hidden=false;document.querySelector('#wisdomPortraitSource').href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(q.n)}
+ document.querySelector('#wisdomPortraitName').textContent=q.n;
+}
 function render(){const q=(search.value||'').trim().toLowerCase(),items=data.filter(x=>(x.q+' '+x.n+' '+x.w+' '+x.t).toLowerCase().includes(q));count.textContent=items.length.toLocaleString('fa-IR')+' مدخل';grid.innerHTML=items.map((x,i)=>'<article class="quote-card reveal-on-scroll"><span class="quote-index">'+String(i+1).padStart(2,'0')+'</span><span class="quote-topic">'+esc(x.t)+'</span><blockquote>«'+esc(x.q)+'»</blockquote><h2>'+esc(x.n)+'</h2><p class="quote-source">'+esc(x.w)+'</p><a href="'+esc(x.u)+'" target="_blank" rel="noopener">بررسی مأخذ ↗</a></article>').join('');document.querySelectorAll('.quote-card').forEach(x=>x.classList.add('is-visible'))}
-search.addEventListener('input',render);render();
+search.addEventListener('input',render);document.querySelector('#wisdomNext').addEventListener('click',()=>renderFeatured(nextQuote()));
+render();renderFeatured(nextQuote());
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){window.setInterval(()=>renderFeatured(nextQuote()),8500)}
 })();
