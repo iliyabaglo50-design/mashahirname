@@ -517,3 +517,32 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ef76
 .detail-portrait img{width:100%;height:100%;object-fit:cover}
 .detail-portrait>span{position:absolute}
 @media(max-width:620px){.commander-card{padding-right:86px}.cc-portrait{width:74px}.detail-top{align-items:flex-start}.detail-portrait{width:86px;height:112px;flex-basis:86px}}
+
+/* MASHAHIRNAMEH — pistachio museum redesign */
+:root{--pistachio:#a8b879;--pistachio-dark:#52643a;--pistachio-deep:#34452a;--pistachio-pale:#e8edd8;--museum-cream:#f5f0e5;--museum-ink:#28291f;--museum-orange:#d9782d}
+body{background:var(--museum-cream);color:var(--museum-ink)}
+.new-hero{background:radial-gradient(ellipse at 82% 18%,rgba(168,184,121,.34),transparent 30%),radial-gradient(ellipse at 14% 82%,rgba(217,120,45,.13),transparent 32%),linear-gradient(125deg,#f7f1e5 0%,#eee8d8 48%,#e5e9d7 100%)!important;color:#29291f!important}
+.new-hero-bg{background:none!important;opacity:0!important}
+.new-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.34;background:radial-gradient(ellipse at 78% 48%,transparent 0 17%,#a8b87933 17.2% 17.5%,transparent 17.8%),linear-gradient(90deg,transparent 0 9%,#a8b87922 9.1% 9.2%,transparent 9.3% 90%,#a8b87922 90.1% 90.2%,transparent 90.3%)}
+.new-hero:after{background:repeating-linear-gradient(0deg,transparent 0 54px,#7b89551a 55px 56px)!important}
+.hero-gridlines{background:linear-gradient(0deg,#e9e6d8aa,transparent 22%,transparent 82%,#f8f2e7aa)!important}
+.new-hero h1{color:#343b27!important}.new-hero h1 em{color:#879b55!important}
+.new-hero-content>p{color:#5d604f!important}.hero-index,.hero-side-note,.hero-bottomline{color:#71804d!important}
+.primary-action{background:linear-gradient(120deg,#788e49,#536a35)!important;color:#fff!important;box-shadow:0 12px 30px #657b3a30!important}
+.secondary-action{border:1px solid #a8b879!important;color:#4f6038!important;background:#fff9ed!important}
+.masthead,.masthead.solid{background:#465735!important;color:#f8f4e9!important;border-color:#a8b879!important}
+.main-nav a,.brand-text,.brand-text small{color:#f8f4e9!important}
+.brand-seal{background:#fff9ed!important;color:#52643a!important;border-color:#a8b879!important}
+.nav-search,.nav-menu{background:#fff9ed!important;color:#52643a!important;border-color:#a8b879!important}
+.home-search-section,.featured-section,.discovery-section,.timeline-preview{background:#e8eadc!important;color:#303526!important;border-color:#c4cba9!important}
+.search-intro h2,.discovery-heading h2,.tp-copy h2{color:#343c29!important}
+.global-search{background:#fffdf7!important;border-color:#a8b879!important}.global-search input{color:#303526!important}
+.stats-strip{background:#dce4c9!important;color:#39452b!important;border-color:#c2cba8!important}.stats-strip b{color:#657c3d!important}
+.era-section{background:#f4f0e5!important;color:#34382b!important}.era-card{background:#e4e9d5!important;border-color:#c1cba5!important}
+.era-card:after{background:linear-gradient(0deg,#28351ee8 0%,#34452a77 70%,#34452a22)!important}
+.era-number,.era-enter{color:#d8e6b0!important}
+.commanders-feature{background:#dfe6d0!important;border-color:#c0cba5!important;color:#343a2a!important}
+.cf-content h2 em{color:#778e48!important}.cf-content p{color:#59624a!important}
+.museum-slide{background:#e8eadc!important;border-color:#c4cba9!important;color:#34382b!important}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d9782d!important;outline-offset:3px}
+@media(max-width:700px){.new-hero{min-height:690px;padding:110px 25px 100px}.new-hero h1{font-size:clamp(58px,15vw,94px);letter-spacing:-2px}.hero-index{top:26px;left:25px}.hero-side-note{display:none}.hero-actions{gap:9px}.hero-actions a{gap:12px;padding:13px 15px}}
