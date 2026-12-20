@@ -472,3 +472,29 @@ a:focus-visible,button:focus-visible{outline:2px solid #e96f22!important;outline
 .quotes-feature{padding:90px 8vw;background:#f1eee5!important;color:#28231f!important;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px 50px}
 .quotes-feature .eyebrow{grid-column:1/-1}.quotes-feature h2{font-size:clamp(34px,5vw,64px);font-weight:400;line-height:1.55;margin:0}.quotes-feature h2 em{font-style:normal;color:#e96f22}.quotes-feature p{color:#756b61;line-height:2.2}.quotes-feature .primary-action{justify-self:start}
 @media(max-width:700px){.quotes-feature{grid-template-columns:1fr;padding:60px 6vw}.quotes-feature .eyebrow{grid-column:auto}}
+
+
+/* Universal palette correction: eliminate every navy/blue surface in every page. */
+:root{--ink:#29251f!important;--night:#29251f!important;--cream:#f7f1e8!important;--paper:#fbf8f2!important;--muted:#81766b!important;--line:#e7ddd0!important;--copper:#ef7625!important;--gold:#ef7625!important;--msh-bg:#fbf8f2!important;--msh-panel:#fff!important;--msh-accent:#ef7625!important;--msh-pistachio:#91ad78!important;--msh-blue:#91ad78!important}
+body,body[data-page],.section.dark,.section,.new-intro,#introScreen,.hero,.new-hero,.new-hero-bg,.hero-shade,.hero-gridlines,.period-tile,.story-feature,.page-hero,.commanders-hero,.commanders-header,body[data-page="home"],body[data-page="commanders"],.home-search-section,.discovery-section,.cf-content,.msh-toc,.empty,.commander-filters input,.commander-filters select,.era-card,.quote-block,.quiz-card button{
+ background-color:#fbf8f2!important;color:#29251f!important
+}
+.new-intro,#introScreen{background:radial-gradient(ellipse at 70% 20%,#f8d8bd 0%,#fbf8f2 58%,#e9efdf 100%)!important;color:#29251f!important}
+.commanders-header,.masthead,.masthead.solid{background:#29251f!important;color:#fffaf4!important;border-color:#ef7625!important}
+.commanders-hero,.hero,.new-hero{background:linear-gradient(125deg,#fff0e2 0%,#fbf8f2 58%,#e9efdf 100%)!important;color:#29251f!important}
+.commanders-hero:before,.commanders-hero:after,.hero-shade,.hero-gridlines{background:linear-gradient(120deg,#ef762522,#91ad7830)!important}
+.commanders-hero h1,.hero h1,.new-hero h1,.page-hero h1,.section h2,.section.dark h2,.discovery-heading h2,.cf-content h2{color:#29251f!important}
+.commanders-hero h1 em,.hero h1 em,.new-hero h1 em,.section h2 em,.discovery-heading h2 em{color:#ef7625!important}
+.commander-filters input,.commander-filters select,.msh-toc,.empty,.quote-block,.quiz-card button{background:#fff!important;color:#29251f!important;border-color:#91ad78!important}
+.period-tile,.story-feature,.era-card,.person-card,.story-mini,.museum-slide,.commander-card,.commander-detail,.msh-layer-panel,.msh-mini-card,.msh-action,.msh-command-result,.quiz-card{background:#fff!important;color:#29251f!important;border-color:#e7ddd0!important}
+.period-tile:after,.story-feature:after{background:linear-gradient(0deg,#29251fe0,transparent 72%)!important}
+.section.dark,.discovery-section,.home-search-section,.cf-content{background:#f0f3e9!important;color:#29251f!important}
+.primary-action,.header-cta,.quiz-start-link,.quiz-next,.msh-action{background:linear-gradient(110deg,#ed6f20,#f59b55)!important;color:white!important;border-color:#ed6f20!important}
+.secondary-action,.chip,.source-block a,.method-links a{background:#fff!important;color:#66834f!important;border-color:#b9cda9!important}
+.chip.active,.chip:hover{background:#e8f0e2!important;color:#4f6b42!important}
+.brand-seal{background:#fff4e8!important;color:#ef7625!important;border-color:#ef7625!important}
+.brand-text,.brand-text small,.main-nav a,.commanders-header nav a{color:#fff8ef!important}
+.new-hero-bg{background-image:linear-gradient(90deg,#fbf8f2dd,#fbf8f288),url('museum-art.svg')!important;opacity:.9!important;filter:none!important}
+.msh-reading-tools{display:none!important}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ef7625!important;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.person-card,.commander-card,.period-tile,.quote-card,.primary-action,.secondary-action{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}.person-card:hover,.commander-card:hover,.period-tile:hover,.quote-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #4c331b16!important;border-color:#91ad78!important}}
