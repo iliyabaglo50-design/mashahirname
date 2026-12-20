@@ -4,24 +4,29 @@ const TARGET=300,UA="Mashahirnameh/1.0 public historical catalogue";
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function getJson(url,headers={},attempts=4){let last;for(let i=0;i<attempts;i++){try{const r=await fetch(url,{headers:{"user-agent":UA,...headers}});if(r.ok)return await r.json();const retry=Number(r.headers.get("retry-after"))||0;if(![429,500,502,503,504].includes(r.status))throw new Error("HTTP "+r.status);last=new Error("HTTP "+r.status);await wait(Math.max(retry*1000,Math.min(20000,2000*2**i)))}catch(e){last=e;if(i===attempts-1)break;await wait(Math.min(10000,1000*2**i))}}throw last||new Error("Request failed")}
 const query=[
-"SELECT ?person ?nameFa ?descFa ?descEn ?birth ?death ?image ?sitelinks ?articleFa ?articleEn WHERE {",
+"SELECT ?person ?nameFa ?sitelinks WHERE {",
 "?person wdt:P31 wd:Q5; wikibase:sitelinks ?sitelinks.",
-"FILTER(?sitelinks >= 12)",
-"SERVICE wikibase:label { bd:serviceParam wikibase:language \"fa,en\". ?person rdfs:label ?nameFa. }",
-"OPTIONAL {?person wdt:P569 ?birth.}",
-"OPTIONAL {?person wdt:P570 ?death.}",
-"OPTIONAL {?person wdt:P18 ?image.}",
-"OPTIONAL {?person schema:description ?descFa. FILTER(LANG(?descFa)=\"fa\")}",
-"OPTIONAL {?person schema:description ?descEn. FILTER(LANG(?descEn)=\"en\")}",
-"OPTIONAL {?articleFa schema:about ?person; schema:isPartOf <https://fa.wikipedia.org/>.}",
-"OPTIONAL {?articleEn schema:about ?person; schema:isPartOf <https://en.wikipedia.org/>.}",
-"FILTER(BOUND(?articleFa)||BOUND(?articleEn))",
-"} ORDER BY DESC(?sitelinks) LIMIT 650"
-].join("\n");
-const sparql=await getJson("https://query.wikidata.org/sparql?query="+encodeURIComponent(query),{accept:"application/sparql-results+json"});
-const val=(r,k)=>r[k]?.value||"",unique=new Map();
-for(const row of sparql.results.bindings){const qid=val(row,"person").split("/").pop();if(!qid)continue;const old=unique.get(qid)||{qid};for(const k of ["nameFa","nameEn","descFa","descEn","birth","death","image","sitelinks","articleFa","articleEn"])if(!old[k]&&row[k])old[k]=row[k].value;unique.set(qid,old)}
-const people=[...unique.values()].filter(x=>x.articleFa||x.articleEn).slice(0,TARGET);
+"FILTER(?sitelinks >= 10)",
+"SERVICE wikibase:label { bd:serviceParam wikibase:language \\"fa,en\\". ?person rdfs:label ?nameFa. }",
+"} ORDER BY DESC(?sitelinks) LIMIT 1200"
+].join("\\n");
+console.log("Finding notable people through a compact Wikidata query…");
+const sparql=await getJson("https://query.wikidata.org/sparql?query="+encodeURIComponent(query),{accept:"application/sparql-results+json"},5);
+const val=(r,k)=>r[k]?.value||"",ids=[...new Set(sparql.results.bindings.map(row=>val(row,"person").split("/").pop()).filter(Boolean))],unique=new Map();
+for(let i=0;i<ids.length;i+=40){
+ const batch=ids.slice(i,i+40),params=new URLSearchParams({action:"wbgetentities",ids:batch.join("|"),props:"labels|descriptions|claims|sitelinks",languages:"fa|en",sitefilter:"fawiki|enwiki",format:"json"});
+ const payload=await getJson("https://www.wikidata.org/w/api.php?"+params,{accept:"application/json"});
+ for(const [qid,e] of Object.entries(payload.entities||{})){
+  if(e.missing)continue;
+  const claim=p=>e.claims?.[p]?.find(x=>x.mainsnak?.datavalue)?.mainsnak.datavalue.value;
+  const fa=e.sitelinks?.fawiki?.title||"",en=e.sitelinks?.enwiki?.title||"";
+  if(!fa&&!en)continue;
+  const stamp=v=>v?.time||"";
+  unique.set(qid,{qid,nameFa:e.labels?.fa?.value||"",nameEn:e.labels?.en?.value||"",descFa:e.descriptions?.fa?.value||"",descEn:e.descriptions?.en?.value||"",birth:stamp(claim("P569")),death:stamp(claim("P570")),image:claim("P18")||"",sitelinks:0,articleFa:fa?"https://fa.wikipedia.org/wiki/"+encodeURIComponent(fa.replace(/ /g,"_")):"",articleEn:en?"https://en.wikipedia.org/wiki/"+encodeURIComponent(en.replace(/ /g,"_")):""});
+ }
+ await wait(180);
+}
+const people=[...unique.values()].slice(0,TARGET);
 if(people.length!==TARGET)throw new Error("Only "+people.length+" eligible profiles; expected "+TARGET+".");
 const title=url=>{try{return decodeURIComponent(new URL(url).pathname.split("/wiki/")[1]||"").replace(/_/g," ")}catch{return""}};
 async function extracts(lang,titles){const out=new Map();for(let i=0;i<titles.length;i+=25){const batch=titles.slice(i,i+25),p=new URLSearchParams({action:"query",prop:"extracts",explaintext:"1",exsectionformat:"plain",exchars:"11000",redirects:"1",titles:batch.join("|"),format:"json",formatversion:"2"}),data=await getJson("https://"+lang+".wikipedia.org/w/api.php?"+p,{accept:"application/json"});for(const x of data.query?.pages||[])if(x.extract)out.set(x.title,x.extract);await wait(300)}return out}
