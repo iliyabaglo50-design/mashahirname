@@ -505,3 +505,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ef76
 .story-feature:before,.story-feature:after{background-color:transparent!important;background-image:linear-gradient(0deg,#29251fd9,#ef762522)!important}
 .commanders-hero .hero-orbit{border-color:#ef762555!important}
 .commanders-hero .ch-kicker,.commanders-hero .ch-index{color:#c9631d!important}
+
+/* Editorial image layer: real portraits are loaded from Wikipedia article thumbnails. */
+.commander-card{position:relative;overflow:hidden;padding-right:116px;min-height:132px}
+.cc-portrait{position:absolute;right:0;top:0;bottom:0;width:100px;overflow:hidden;background:linear-gradient(145deg,#d9c6a5,#9a7757);display:grid;place-items:center;color:#fff;font-size:34px}
+.cc-portrait img{width:100%;height:100%;object-fit:cover;filter:saturate(.78);transition:transform .6s}
+.commander-card:hover .cc-portrait img{transform:scale(1.07)}
+.cc-portrait>span{position:absolute}
+.detail-top{display:flex;align-items:center;gap:24px}
+.detail-portrait{width:124px;height:150px;flex:0 0 124px;position:relative;overflow:hidden;background:linear-gradient(145deg,#d9c6a5,#9a7757);display:grid;place-items:center;color:#fff;font-size:42px}
+.detail-portrait img{width:100%;height:100%;object-fit:cover}
+.detail-portrait>span{position:absolute}
+@media(max-width:620px){.commander-card{padding-right:86px}.cc-portrait{width:74px}.detail-top{align-items:flex-start}.detail-portrait{width:86px;height:112px;flex-basis:86px}}
