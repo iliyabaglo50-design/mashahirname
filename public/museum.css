@@ -370,3 +370,56 @@ body:before{display:none!important}
 img{height:auto}
 img.image-fallback{object-fit:contain!important;padding:12px;background:#fff8f1!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* FINAL EDITORIAL PALETTE — warm ivory, modern orange, pistachio accents */
+:root{
+ --ink:#29251f!important;--night:#29251f!important;--cream:#f6f1e8!important;
+ --paper:#f8f6f0!important;--muted:#81776b!important;--line:#e6ddd0!important;
+ --copper:#ef7625!important;--gold:#f3a45e!important;
+ --msh-bg:#f8f6f0!important;--msh-panel:#fff!important;--msh-accent:#ef7625!important;
+ --msh-pistachio:#91ad78!important;
+}
+html,body,body[data-page]{background:#f8f6f0!important;color:#29251f!important}
+.masthead,.masthead.solid,.commanders-header,.main-nav,.main-nav.open{
+ background:rgba(41,37,31,.96)!important;color:#fffaf2!important;border-color:#ffffff20!important
+}
+.brand-seal{background:#fff5e9!important;color:#e86e20!important;border-color:#ef7625!important}
+.brand-text,.brand-text small,.main-nav a,.commanders-header nav a{color:#fff6eb!important}
+.nav-search,.nav-menu{background:#fff!important;color:#ef7625!important;border-color:#f1c39f!important}
+.hero,.new-hero,.commanders-hero,.page-hero{
+ background:linear-gradient(125deg,#fff0df,#fbf7ef 58%,#e7efdf)!important;color:#29251f!important
+}
+.new-hero-bg{background-image:linear-gradient(90deg,#fbf7efdd,#fbf7ef88),url('museum-art.svg')!important;opacity:.8!important}
+.hero-shade,.hero-gridlines,.commanders-hero:after{background:linear-gradient(90deg,#fbf7efdd,#f3e7d8aa)!important}
+.hero h1,.new-hero h1,.page-hero h1,.commanders-hero h1,.hero-lede,.new-hero-content>p,.page-hero p,.ch-intro{color:#29251f!important}
+.hero h1 em,.new-hero h1 em,.commanders-hero h1 em,.manifesto h2 span{color:#ef7625!important}
+.eyebrow,.kicker,.ch-kicker,.ch-index,.hero-aside,.hero-foot,.hero-index,.hero-side-note,.hero-bottomline{color:#c9631d!important}
+.section,.section.dark,.section.warm,.home-search-section,.stats-strip,.era-section,.featured-section,.discovery-section,.timeline-preview,.daily-quiz,.archive-intro,.commander-archive,.method-note,.site-footer{
+ background:#f8f6f0!important;color:#29251f!important;border-color:#e6ddd0!important
+}
+.section-head h2,.manifesto h2,.search-intro h2,.discovery-heading h2,.tp-copy h2,.section-topline h2,.cf-content h2,.archive-intro h2,.archive-heading h2,.method-note h2{color:#29251f!important}
+.section-head p,.manifesto-note,.search-intro p,.discovery-heading p,.tp-copy p,.cf-content p,.archive-intro p,.method-note p{color:#81776b!important}
+.period-tile,.story-mini,.museum-slide,.person-card,.commander-card,.commander-detail,.msh-layer-panel,.msh-mini-card,.msh-action,.msh-tools-grid button,.msh-quiz-options button,.msh-command-result,.quiz-card{
+ background:#fff!important;color:#29251f!important;border:1px solid #e8dfd3!important;box-shadow:0 12px 35px #58391a12!important
+}
+.primary-action,.quiz-start-link,.quiz-next,.header-cta,.msh-action{background:linear-gradient(110deg,#ed6f20,#f59a4b)!important;color:#fff!important;border-color:#ed6f20!important}
+.secondary-action,.chip,.source-block a,.method-links a{background:#fff!important;color:#62824f!important;border-color:#cdddc1!important}
+.chip.active,.chip:hover{background:#eaf1e4!important;color:#4f6e43!important;border-color:#a9c49a!important}
+.msh-dock,.msh-reading-tools{background:#fffaf3!important;border:1px solid #e6ddd0!important;box-shadow:0 12px 35px #58391a18!important}
+.msh-dock button,.msh-reading-tools button,.msh-profile-actions button{background:#fff!important;color:#d96b22!important;border-color:#e6ddd0!important}
+.msh-layer-backdrop,.museum-modal-backdrop{background:#29251f88!important}
+.museum-modal-panel{background:#fffaf3!important;color:#29251f!important;border-color:#e6ddd0!important}
+.commanders-header nav a:hover,.main-nav a:hover,.footer-links a:hover{color:#ffad70!important}
+:focus-visible{outline:2px solid #ef7625!important}
+.msh-reading-tools{display:none!important}
+button[aria-label*="رنگ"],button[title*="رنگ"],button[aria-label*="theme"],button[title*="theme"],[data-action*="theme"],[data-action*="color"]{display:none!important}
+.visual-archive-strip{padding:90px 7vw;background:#f0f3e9}
+.visual-archive-head{max-width:1180px;margin:0 auto 30px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.visual-archive-head h2{font-size:clamp(28px,4vw,48px);margin:8px 0;color:#29251f}
+.visual-archive-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.visual-archive-card{position:relative;min-height:290px;overflow:hidden;border-radius:4px;background:#dfe8d7}
+.visual-archive-card img{width:100%;height:100%;min-height:290px;object-fit:cover;transition:transform .7s}
+.visual-archive-card:hover img{transform:scale(1.05)}
+.visual-archive-card span{position:absolute;inset:auto 0 0;padding:55px 22px 18px;background:linear-gradient(transparent,#17130fbd);color:white;font-size:18px}
+@media(max-width:760px){.visual-archive-strip{padding:60px 5vw}.visual-archive-grid{grid-template-columns:1fr}.visual-archive-card,.visual-archive-card img{min-height:220px}.visual-archive-head{display:block}}

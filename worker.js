@@ -29,7 +29,7 @@ export default {
 
     try {
       if (url.pathname === "/api/quiz/leaderboard" && request.method === "GET") {
-        const { results } = await env.DB.prepare("SELECT display_name AS name,score,total_questions,completed_at FROM quiz_attempts WHERE status='completed' AND date(completed_at)=date('now') ORDER BY score DESC,completed_at ASC LIMIT 20").all();
+        const { results } = await env.DB.prepare("SELECT display_name AS name,score,total_questions,completed_at FROM quiz_attempts WHERE status='completed' AND date(completed_at)=date('now') ORDER BY score DESC,completed_at ASC LIMIT 2").all();
         return json(results, 200, { "cache-control": "no-store" });
       }
       if (url.pathname === "/api/quiz/attempts" && request.method === "POST") {
