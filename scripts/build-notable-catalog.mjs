@@ -7,9 +7,9 @@ const query=[
 "SELECT ?person ?nameFa ?sitelinks WHERE {",
 "?person wdt:P31 wd:Q5; wikibase:sitelinks ?sitelinks.",
 "FILTER(?sitelinks >= 10)",
-"SERVICE wikibase:label { bd:serviceParam wikibase:language \\"fa,en\\". ?person rdfs:label ?nameFa. }",
+"SERVICE wikibase:label { bd:serviceParam wikibase:language \"fa,en\". ?person rdfs:label ?nameFa. }",
 "} ORDER BY DESC(?sitelinks) LIMIT 1200"
-].join("\\n");
+].join("\n");
 console.log("Finding notable people through a compact Wikidata query…");
 const sparql=await getJson("https://query.wikidata.org/sparql?query="+encodeURIComponent(query),{accept:"application/sparql-results+json"},5);
 const val=(r,k)=>r[k]?.value||"",ids=[...new Set(sparql.results.bindings.map(row=>val(row,"person").split("/").pop()).filter(Boolean))],unique=new Map();
