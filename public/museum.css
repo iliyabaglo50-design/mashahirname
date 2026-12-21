@@ -750,3 +750,15 @@ body{background:#f6efdf;color:#30351f}
 .new-hero:before{content:"";position:absolute;z-index:-1;left:0;bottom:-2%;width:43%;height:37%;background:url('https://images.unsplash.com/photo-1766860891078-3aeb5647953f?auto=format&fit=crop&w=1200&q=85') left bottom/cover no-repeat;opacity:.88;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,#000 0%,#000 72%,transparent 100%);pointer-events:none}
 .new-hero:after{z-index:0}
 @media(max-width:720px){.new-hero:before{width:72%;height:25%;bottom:32%;left:-8%;opacity:.48}.new-hero:after{z-index:0}}
+
+
+/* Warm orange identity for the people archive */
+:root{--night:#a94f28;--copper:#c66a36;--gold:#e5b878}
+.page-hero{background:#a94f28}
+.page-hero:after{background:linear-gradient(90deg,#8f3e20aa,#713018e8)}
+.masthead{background:linear-gradient(#8f3e20ed,transparent);border-bottom-color:#ffffff30}
+.masthead.solid{background:#8f3e20f5;border-color:#ffffff30}
+.main-nav a:after{background:#f0c58d}
+.archive-input:focus{border-color:#c66a36}
+.chip.active,.chip:hover{background:#a94f28;border-color:#a94f28;color:#fff}
+.person-card p{font-size:12px;line-height:2.15;color:#6d6258}
