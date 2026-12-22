@@ -898,3 +898,50 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
  .home-cover .entry-links{display:none!important}
  .home-cover .entry-brand{margin-right:auto!important}
 }
+
+
+/* Critical override: #introScreen had older !important rules that overrode
+   the homepage artwork and left the entrance layer looking blank. */
+#introScreen.home-cover{
+  position:relative!important;
+  inset:auto!important;
+  z-index:1!important;
+  display:flex!important;
+  width:100%!important;
+  min-height:0!important;
+  height:min(56.25vw,100svh)!important;
+  max-height:none!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  background-color:#f7efdf!important;
+  background-image:url("/assets/مشاهیرنامه_%20دانشنامه%20تاریخ%20و%20اندیشه.png")!important;
+  background-repeat:no-repeat!important;
+  background-position:center top!important;
+  background-size:100% 100%!important;
+}
+#introScreen.home-cover .entry-nav{
+  position:absolute!important;top:2.5%!important;left:9.5%!important;right:3%!important;
+  width:auto!important;height:8.5%!important;margin:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;padding:0 18px!important;
+}
+#introScreen.home-cover .entry-art{display:none!important}
+#introScreen.home-cover .entry-copy{top:62%!important;right:41%!important;width:50%!important;max-width:none!important}
+#introScreen.home-cover .entry-kicker,
+#introScreen.home-cover .entry-copy h1,
+#introScreen.home-cover .entry-copy>p,
+#introScreen.home-cover .entry-stats{display:none!important}
+#introScreen.home-cover .entry-actions{position:absolute!important;top:0!important;right:0!important;margin:0!important;display:flex!important;gap:16px!important}
+#introScreen.home-cover .entry-actions a{opacity:0!important;color:transparent!important;background:transparent!important;border:0!important;box-shadow:none!important}
+@media(max-width:900px){
+ #introScreen.home-cover{height:100svh!important;min-height:680px!important;background-size:auto 100%!important}
+ #introScreen.home-cover .entry-nav{left:3%!important;right:3%!important;top:2%!important;height:9%!important}
+ #introScreen.home-cover .entry-links{gap:8px!important}
+ #introScreen.home-cover .entry-links a{font-size:10px!important}
+}
+@media(max-width:600px){
+ #introScreen.home-cover{min-height:740px!important}
+ #introScreen.home-cover .entry-links{display:none!important}
+}
