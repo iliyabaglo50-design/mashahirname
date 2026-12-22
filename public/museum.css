@@ -859,3 +859,42 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
  .home-cover .entry-copy h1{font-size:clamp(52px,13vw,78px)}
  .home-cover .entry-stats{grid-template-columns:repeat(2,1fr)}
 }
+
+
+/* Exact supplied Mashahirname artwork as the home-page visual. */
+.home-cover{
+  min-height: min(56.25vw, 100svh) !important;
+  height: max(56.25vw, 720px) !important;
+  max-height: none !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: #f7efdf url("/assets/مشاهیرنامه_ دانشنامه تاریخ و اندیشه.png") center top / 100% 100% no-repeat !important;
+}
+.home-cover .entry-nav{
+  position:absolute!important;top:2.5%!important;left:9.5%!important;right:3%!important;
+  width:auto!important;height:8.5%!important;margin:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;padding:0 18px!important;
+}
+.home-cover .entry-brand{color:#263b18!important}
+.home-cover .entry-links a{color:#29291f!important;font-weight:600}
+.home-cover .entry-links a:hover{color:#dc790b!important}
+.home-cover .entry-search{background:#fffaf0!important;color:#263b18!important}
+.home-cover .entry-art{display:none!important}
+.home-cover .entry-copy{top:62%!important;right:41%!important;width:50%!important;max-width:none!important;height:12%!important;pointer-events:none!important}
+.home-cover .entry-kicker,.home-cover .entry-copy h1,.home-cover .entry-copy>p,.home-cover .entry-stats{display:none!important}
+.home-cover .entry-actions{position:absolute!important;top:0!important;right:0!important;margin:0!important;display:flex!important;gap:16px!important;pointer-events:auto!important}
+.home-cover .entry-actions a{height:58px!important;min-width:210px!important;opacity:0!important;color:transparent!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.home-cover .entry-actions .cover-primary{background:transparent!important}
+@media(max-width:900px){
+ .home-cover{height:100svh!important;min-height:720px!important;background-size:auto 100%!important;background-position:center top!important}
+ .home-cover .entry-nav{left:3%!important;right:3%!important;top:2%!important;height:9%!important}
+ .home-cover .entry-links{gap:8px!important}
+ .home-cover .entry-links a{font-size:10px!important}
+ .home-cover .entry-copy{display:none!important}
+}
+@media(max-width:600px){
+ .home-cover{min-height:760px!important;background-size:auto 100%!important}
+ .home-cover .entry-links{display:none!important}
+ .home-cover .entry-brand{margin-right:auto!important}
+}
