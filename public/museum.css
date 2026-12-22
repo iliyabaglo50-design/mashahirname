@@ -861,87 +861,89 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
 }
 
 
-/* Exact supplied Mashahirname artwork as the home-page visual. */
-.home-cover{
-  min-height: min(56.25vw, 100svh) !important;
-  height: max(56.25vw, 720px) !important;
-  max-height: none !important;
-  position: relative !important;
-  overflow: hidden !important;
-  background: #f7efdf url("/assets/مشاهیرنامه_ دانشنامه تاریخ و اندیشه.png") center top / 100% 100% no-repeat !important;
-}
-.home-cover .entry-nav{
-  position:absolute!important;top:2.5%!important;left:9.5%!important;right:3%!important;
-  width:auto!important;height:8.5%!important;margin:0!important;
-  background:transparent!important;border:0!important;box-shadow:none!important;
-  backdrop-filter:none!important;padding:0 18px!important;
-}
-.home-cover .entry-brand{color:#263b18!important}
-.home-cover .entry-links a{color:#29291f!important;font-weight:600}
-.home-cover .entry-links a:hover{color:#dc790b!important}
-.home-cover .entry-search{background:#fffaf0!important;color:#263b18!important}
-.home-cover .entry-art{display:none!important}
-.home-cover .entry-copy{top:62%!important;right:41%!important;width:50%!important;max-width:none!important;height:12%!important;pointer-events:none!important}
-.home-cover .entry-kicker,.home-cover .entry-copy h1,.home-cover .entry-copy>p,.home-cover .entry-stats{display:none!important}
-.home-cover .entry-actions{position:absolute!important;top:0!important;right:0!important;margin:0!important;display:flex!important;gap:16px!important;pointer-events:auto!important}
-.home-cover .entry-actions a{height:58px!important;min-width:210px!important;opacity:0!important;color:transparent!important;background:transparent!important;border:0!important;box-shadow:none!important}
-.home-cover .entry-actions .cover-primary{background:transparent!important}
-@media(max-width:900px){
- .home-cover{height:100svh!important;min-height:720px!important;background-size:auto 100%!important;background-position:center top!important}
- .home-cover .entry-nav{left:3%!important;right:3%!important;top:2%!important;height:9%!important}
- .home-cover .entry-links{gap:8px!important}
- .home-cover .entry-links a{font-size:10px!important}
- .home-cover .entry-copy{display:none!important}
-}
-@media(max-width:600px){
- .home-cover{min-height:760px!important;background-size:auto 100%!important}
- .home-cover .entry-links{display:none!important}
- .home-cover .entry-brand{margin-right:auto!important}
-}
 
-
-/* Critical override: #introScreen had older !important rules that overrode
-   the homepage artwork and left the entrance layer looking blank. */
+/* Recreated museum hero — composed from live HTML elements, not a screenshot. */
 #introScreen.home-cover{
-  position:relative!important;
-  inset:auto!important;
-  z-index:1!important;
-  display:flex!important;
-  width:100%!important;
-  min-height:0!important;
-  height:min(56.25vw,100svh)!important;
-  max-height:none!important;
-  overflow:hidden!important;
-  opacity:1!important;
-  visibility:visible!important;
-  pointer-events:auto!important;
-  background-color:#f7efdf!important;
-  background-image:url("/assets/مشاهیرنامه_%20دانشنامه%20تاریخ%20و%20اندیشه.png")!important;
-  background-repeat:no-repeat!important;
-  background-position:center top!important;
-  background-size:100% 100%!important;
+ position:relative!important;inset:auto!important;z-index:1!important;
+ display:block!important;width:100%!important;height: min(100svh, 980px)!important;
+ min-height:760px!important;max-height:none!important;overflow:hidden!important;
+ padding:0!important;opacity:1!important;visibility:visible!important;
+ color:#293b1b!important;
+ background:
+  radial-gradient(ellipse at 77% 65%,#fff9ef 0%,#f5ead7 45%,#eee3ce 76%,#e5dfc7 100%)!important;
+}
+#introScreen.home-cover:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:
+  radial-gradient(ellipse at 73% 100%,#d7b77a55 0,transparent 30%),
+  linear-gradient(90deg,#dfe7c7 0%,transparent 32%,transparent 100%);
 }
 #introScreen.home-cover .entry-nav{
-  position:absolute!important;top:2.5%!important;left:9.5%!important;right:3%!important;
-  width:auto!important;height:8.5%!important;margin:0!important;
-  background:transparent!important;border:0!important;box-shadow:none!important;
-  backdrop-filter:none!important;padding:0 18px!important;
+ position:absolute!important;top:22px!important;left:9.5%!important;right:4.5%!important;
+ width:auto!important;height:68px!important;margin:0!important;z-index:8!important;
+ padding:0 24px!important;border-radius:48px!important;background:#fffaf0e8!important;
+ box-shadow:0 12px 35px #4e48251c!important;border:1px solid #e6ddc8!important;
+ backdrop-filter:blur(16px)!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:22px!important;
 }
-#introScreen.home-cover .entry-art{display:none!important}
-#introScreen.home-cover .entry-copy{top:62%!important;right:41%!important;width:50%!important;max-width:none!important}
-#introScreen.home-cover .entry-kicker,
-#introScreen.home-cover .entry-copy h1,
-#introScreen.home-cover .entry-copy>p,
-#introScreen.home-cover .entry-stats{display:none!important}
-#introScreen.home-cover .entry-actions{position:absolute!important;top:0!important;right:0!important;margin:0!important;display:flex!important;gap:16px!important}
-#introScreen.home-cover .entry-actions a{opacity:0!important;color:transparent!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#introScreen.home-cover .entry-art{
+ display:block!important;position:absolute!important;z-index:2!important;
+ left:-1%!important;bottom:-4%!important;width:58%!important;height:83%!important;
+ background-image:url('https://avatars.mds.yandex.net/get-neurolib-art/16401355/picture-3UmgiCB44klsxbg2FPKU/orig')!important;
+ background-size:cover!important;background-position:center 42%!important;
+ mask-image:linear-gradient(90deg,#000 76%,transparent 100%)!important;
+ opacity:1!important;filter:drop-shadow(0 22px 22px #59451d2b)!important;
+}
+#introScreen.home-cover .entry-art:before{
+ content:"";position:absolute;left:0;bottom:0;width:54%;height:25%;
+ background:linear-gradient(180deg,#72502c,#302719 42%,#8a6337 44%,#382719 76%,#a17a48);
+ border-radius:8px 8px 2px 2px;box-shadow:0 -34px 0 -5px #4d3824,0 -36px 0 -4px #b38a52,0 -70px 0 -9px #6a4729;
+ transform:perspective(180px) rotateX(3deg);opacity:.95;
+}
+#introScreen.home-cover .entry-art:after{
+ content:"";position:absolute;left:47%;bottom:8%;width:105px;height:105px;border-radius:50%;
+ background:radial-gradient(circle at 32% 28%,#d9d0a1 0 4%,#6d987a 5% 18%,#b8a46b 19% 28%,#4f765f 29% 55%,#c4a66b 56% 61%,#59452b 62% 100%);
+ border:5px solid #8a6739;box-shadow:0 9px 15px #44301f55;
+}
+#introScreen.home-cover .entry-leaf{
+ position:absolute;z-index:1;width:240px;height:330px;pointer-events:none;opacity:.78;
+ background:radial-gradient(ellipse at 50% 50%,#78933a 0 22%,transparent 23%);
+ filter:drop-shadow(0 5px 5px #52612a33);
+}
+#introScreen.home-cover .entry-leaf-left{left:-95px;top:70px;transform:rotate(-28deg)}
+#introScreen.home-cover .entry-leaf-right{right:-120px;top:155px;transform:rotate(35deg)}
+#introScreen.home-cover .entry-copy{
+ position:absolute!important;z-index:4!important;right:7.5%!important;top:23%!important;
+ width:48%!important;max-width:760px!important;text-align:right!important;
+}
+#introScreen.home-cover .entry-copy h1{
+ display:block!important;font-size:clamp(66px,8.5vw,132px)!important;line-height:1.2!important;
+ letter-spacing:-4px!important;margin:26px 0 16px!important;color:#31451c!important;
+}
+#introScreen.home-cover .entry-copy h1 span{color:#df790b!important}
+#introScreen.home-cover .entry-copy>p{display:block!important;color:#625b4d!important}
+#introScreen.home-cover .entry-kicker{display:flex!important;color:#35491e!important}
+#introScreen.home-cover .entry-stats{
+ display:grid!important;grid-template-columns:repeat(4,1fr)!important;margin-top:30px!important;
+ padding:17px 22px!important;background:#fffaf0d9!important;border:1px solid #e6dcc4!important;
+ border-radius:28px!important;box-shadow:0 12px 30px #54451c12!important;
+}
+#introScreen.home-cover .entry-actions{display:flex!important;position:static!important;margin-top:26px!important;gap:16px!important}
+#introScreen.home-cover .entry-actions a{opacity:1!important;color:#33451e!important;background:#fffaf0!important;border:1px solid #d6c99e!important}
+#introScreen.home-cover .entry-actions .cover-primary{background:#df790b!important;color:white!important;border-color:#df790b!important}
 @media(max-width:900px){
- #introScreen.home-cover{height:100svh!important;min-height:680px!important;background-size:auto 100%!important}
- #introScreen.home-cover .entry-nav{left:3%!important;right:3%!important;top:2%!important;height:9%!important}
- #introScreen.home-cover .entry-links{gap:8px!important}
- #introScreen.home-cover .entry-links a{font-size:10px!important}
+ #introScreen.home-cover{height:900px!important}
+ #introScreen.home-cover .entry-nav{left:3%!important;right:3%!important;top:12px!important}
+ #introScreen.home-cover .entry-art{left:-8%!important;width:66%!important;height:56%!important;bottom:-2%!important}
+ #introScreen.home-cover .entry-copy{right:5%!important;top:22%!important;width:58%!important}
+ #introScreen.home-cover .entry-copy h1{font-size:clamp(54px,9vw,88px)!important}
+ #introScreen.home-cover .entry-stats{grid-template-columns:repeat(2,1fr)!important}
 }
 @media(max-width:600px){
- #introScreen.home-cover{min-height:740px!important}
- #introScreen.home-cover .entry-links{display:none!important}
+ #introScreen.home-cover{min-height:980px!important;height:980px!important}
+ #introScreen.home-cover .entry-nav{height:auto!important;min-height:62px!important;flex-wrap:wrap!important}
+ #introScreen.home-cover .entry-links{order:3!important;flex-basis:100%!important}
+ #introScreen.home-cover .entry-copy{top:21%!important;right:6%!important;width:88%!important}
+ #introScreen.home-cover .entry-art{width:100%!important;height:42%!important;left:-12%!important;bottom:0!important;opacity:.7!important}
+ #introScreen.home-cover .entry-copy h1{font-size:62px!important}
 }
