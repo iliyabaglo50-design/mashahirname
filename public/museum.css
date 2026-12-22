@@ -827,3 +827,35 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
 
 /* Archive rendering performance: defer off-screen card layout and painting. */
 .people-grid>.person-card{content-visibility:auto;contain-intrinsic-size:auto 440px;}
+
+
+/* Homepage cover: the former entry screen is now the permanent home hero. */
+.home-cover{
+ position:relative!important;inset:auto!important;z-index:1!important;
+ min-height: min(100svh, 980px);height:auto!important;width:100%;
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ overflow:hidden;text-align:initial;padding:0!important;
+ color:#273719!important;background:
+ radial-gradient(ellipse at 75% 55%,#fff9ed 0%,#f7edda 55%,#e8dfc9 100%)!important;
+ opacity:1!important;visibility:visible!important;
+}
+.home-cover .entry-nav{position:relative;top:auto;left:auto;right:auto;margin:22px auto 0;width:min(92%,1440px);z-index:8}
+.home-cover .entry-art{z-index:2;left:0;bottom:0;width:48%;height:78%;background-position:center 38%;mask-image:linear-gradient(90deg,#000 78%,transparent 100%);opacity:1}
+.home-cover .entry-copy{top:25%;right:7%;width:48%}
+.home-cover .entry-actions button{display:none}
+.home-cover .entry-actions .cover-primary{height:58px;padding:0 30px;border-radius:40px;display:inline-flex;align-items:center;justify-content:center;gap:20px;text-decoration:none;font:600 15px var(--sans);background:#df790b;color:#fff;border:1px solid #df790b;box-shadow:0 10px 24px #d9770b36}
+.home-cover .entry-stats{margin-top:28px}
+.home-cover~.home-search-section{padding-top:70px}
+@media(max-width:900px){
+ .home-cover{min-height:900px}
+ .home-cover .entry-nav{margin-top:12px}
+ .home-cover .entry-art{left:-8%;width:65%;height:54%;bottom:0;opacity:.9}
+ .home-cover .entry-copy{top:20%;right:5%;width:58%}
+}
+@media(max-width:600px){
+ .home-cover{min-height:980px}
+ .home-cover .entry-copy{top:23%;right:6%;width:88%}
+ .home-cover .entry-art{left:-12%;width:90%;height:42%;bottom:0;opacity:.72}
+ .home-cover .entry-copy h1{font-size:clamp(52px,13vw,78px)}
+ .home-cover .entry-stats{grid-template-columns:repeat(2,1fr)}
+}
