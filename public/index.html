@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8f1"><title>مشاهیرنامه | موزهٔ هوشمند تاریخ و تمدن</title><meta name="description" content="موزهٔ دیجیتال تاریخ؛ زندگی‌نامه‌ها، فرماندهان شهید، گاه‌شمار، اطلس و روایت‌های مستند."><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="/museum.css?v=20261223-1"><style id="museum-css-fallback">
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8f1"><title>مشاهیرنامه | موزهٔ هوشمند تاریخ و تمدن</title><meta name="description" content="موزهٔ دیجیتال تاریخ؛ زندگی‌نامه‌ها، فرماندهان شهید، گاه‌شمار، اطلس و روایت‌های مستند."><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="/museum.css?v=20261223-2"><style id="museum-css-fallback">
 :root{--ink:#151512;--night:#10110f;--cream:#e9e4d9;--paper:#f3f0e9;--muted:#928b7f;--line:#c9c0b1;--copper:#a65e3e;--gold:#c7aa7d;--serif:'DM Serif Display',Georgia,serif;--sans:'Vazirmatn',Tahoma,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}body.no-scroll{overflow:hidden}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}img{display:block;max-width:100%}::selection{background:var(--copper);color:white}
 #readline{position:fixed;top:0;right:0;height:2px;background:var(--gold);width:0;z-index:1000}
@@ -977,9 +977,37 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
  #introScreen.home-cover .entry-art.statue-stage{left:-5%!important;width:62%!important;height:58%!important;bottom:0!important}
 }
 @media(max-width:600px){
- #introScreen.home-cover .entry-art.statue-stage{left:-12%!important;width:95%!important;height:45%!important;bottom:0!important;opacity:.95!important}
+ /* Stable viewport-sized stage for the imported real 3D statue. */
+#introScreen.home-cover .entry-art.statue-stage{
+ position:absolute!important;left:1%!important;top:88px!important;bottom:auto!important;
+ width:50%!important;height:calc(100svh - 112px)!important;min-height:420px!important;
+ display:block!important;overflow:visible!important;opacity:1!important;
+ background:transparent!important;background-image:none!important;
+ mask-image:none!important;-webkit-mask-image:none!important;
+ filter:drop-shadow(0 22px 22px #59451d2b)!important;
+ transform:translateY(-28px)!important;pointer-events:none!important;z-index:3!important;
 }
-
+#introScreen.home-cover #marbleBust3D.hero-statue{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-height:0!important;
+ z-index:5!important;transform:none!important;pointer-events:none!important;
+}
+#introScreen.home-cover #marbleBust3D model-viewer{
+ display:block!important;width:100%!important;height:100%!important;min-height:0!important;
+ background:transparent!important;--poster-color:transparent;
+}
+@media(max-width:900px){
+ #introScreen.home-cover .entry-art.statue-stage{
+  left:-5%!important;top:42%!important;bottom:auto!important;width:64%!important;
+  height:54svh!important;min-height:320px!important;transform:translateY(-25px)!important;
+ }
+}
+@media(max-width:600px){
+ #introScreen.home-cover .entry-art.statue-stage{
+  left:-10%!important;top:53%!important;width:94%!important;height:42svh!important;
+  min-height:280px!important;transform:translateY(-20px)!important;
+ }
+}
 </style><script src="image-optimizer.js" defer></script><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script></head><body data-page="home">
 <div id="introScreen" class="home-cover">
   <nav class="entry-nav" aria-label="ناوبری اصلی">
@@ -987,7 +1015,7 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     <div class="entry-links"><a href="people.html">شخصیت‌ها</a><a href="commanders.html">فرماندهان شهید</a><a href="timeline.html">دوره‌های تاریخی</a><a href="quotes.html">جملات بزرگان</a><a href="quiz.html">آزمون</a><a href="gallery.html">نگارخانه</a><a href="about.html">درباره ما</a></div>
     <a class="entry-search" href="search.html" aria-label="جست‌وجو">⌕</a>
   </nav>
-  <div class="entry-art statue-stage" aria-label="مجسمه سه‌بعدی مرمرین در حال چرخش"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس سه‌بعدی الهه یونانی با پوشش کلاسیک"><model-viewer src="https://cdn.mint.gg/owned-artifacts/877c050e6a1fb24ded60ddf5f4211a442ced0c7b8baa6cc83b8af57cf6515298" alt="Greek Goddess Marble Statue" auto-rotate rotation-per-second="18deg" camera-orbit="0deg 72deg 3.1m" camera-target="0m 0.72m 0m" field-of-view="30deg" exposure="1.15" shadow-intensity="1" environment-image="neutral" interaction-prompt="none" style="width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
+  <div class="entry-art statue-stage" aria-label="مجسمه سه‌بعدی مرمرین در حال چرخش"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس سه‌بعدی الهه یونانی با پوشش کلاسیک"><model-viewer src="https://cdn.mint.gg/owned-artifacts/877c050e6a1fb24ded60ddf5f4211a442ced0c7b8baa6cc83b8af57cf6515298" alt="Greek Goddess Marble Statue" auto-rotate rotation-per-second="18deg" camera-controls camera-orbit="0deg 75deg auto" camera-target="auto auto auto" field-of-view="30deg" exposure="1.15" shadow-intensity="1" environment-image="neutral" interaction-prompt="none" loading="eager" reveal="auto" style="width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
   <div class="entry-copy"><div class="entry-kicker"><span>▥</span><i></i> دانشنامه‌ای برای شناخت بزرگان، تاریخ و اندیشه <i></i></div>
     <h1>مشاهیر<span>نامه</span></h1>
     <p>مرجع جامع برای زندگی‌نامهٔ بزرگان، فرماندهان شهید، دوره‌های تاریخی<br>و جملات ماندگار اندیشمندان جهان</p>
