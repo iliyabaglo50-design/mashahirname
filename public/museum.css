@@ -950,46 +950,34 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
 
 
 /* 3D marble bust: give the WebGL mount a real box and remove the old photo layer. */
+/* Stable viewport-sized stage for the imported real 3D statue. */
 #introScreen.home-cover .entry-art.statue-stage{
-  background-image:none!important;
-  background-color:transparent!important;
-  mask-image:none!important;
-  -webkit-mask-image:none!important;
-  overflow:visible!important;
-  opacity:1!important;
-  filter:drop-shadow(0 22px 22px #59451d2b)!important;
+ position:absolute!important;left:1%!important;top:88px!important;bottom:auto!important;
+ width:50%!important;height:calc(100svh - 112px)!important;min-height:420px!important;
+ display:block!important;overflow:visible!important;opacity:1!important;
+ background:transparent!important;background-image:none!important;
+ mask-image:none!important;-webkit-mask-image:none!important;
+ filter:drop-shadow(0 22px 22px #59451d2b)!important;
+ transform:translateY(-28px)!important;pointer-events:none!important;z-index:3!important;
 }
 #introScreen.home-cover #marbleBust3D.hero-statue{
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  min-height:420px!important;
-  z-index:5!important;
-  pointer-events:none!important;
-}
-#introScreen.home-cover #marbleBust3D canvas{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-}
-@media(max-width:900px){
- #introScreen.home-cover #marbleBust3D.hero-statue{min-height:320px!important}
-}
-
-/* Raise the imported Greek marble bust within the hero composition. */
-#introScreen.home-cover #marbleBust3D.hero-statue{
-  transform:translateY(-52px)!important;
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-height:0!important;
+ z-index:5!important;transform:none!important;pointer-events:none!important;
 }
 #introScreen.home-cover #marbleBust3D model-viewer{
-  width:100%!important;
-  height:100%!important;
-  min-height:420px!important;
-  background:transparent!important;
-  --poster-color:transparent;
+ display:block!important;width:100%!important;height:100%!important;min-height:0!important;
+ background:transparent!important;--poster-color:transparent;
 }
 @media(max-width:900px){
- #introScreen.home-cover #marbleBust3D.hero-statue{transform:translateY(-30px)!important}
- #introScreen.home-cover #marbleBust3D model-viewer{min-height:320px!important}
+ #introScreen.home-cover .entry-art.statue-stage{
+  left:-5%!important;top:42%!important;bottom:auto!important;width:64%!important;
+  height:54svh!important;min-height:320px!important;transform:translateY(-25px)!important;
+ }
+}
+@media(max-width:600px){
+ #introScreen.home-cover .entry-art.statue-stage{
+  left:-10%!important;top:53%!important;width:94%!important;height:42svh!important;
+  min-height:280px!important;transform:translateY(-20px)!important;
+ }
 }
