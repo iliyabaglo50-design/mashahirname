@@ -951,6 +951,13 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
 }
 
 
+
+/* Remove the old decorative book pedestal; show only the real 3D bust. */
+#introScreen.home-cover .entry-art.statue-stage:before,
+#introScreen.home-cover .entry-art.statue-stage:after{content:none!important;display:none!important}
+#introScreen.home-cover .entry-art.statue-stage{background:none!important;background-image:none!important}
+#introScreen.home-cover .hero-statue{background:transparent!important;--poster-color:transparent}
+
 /* Three-dimensional museum statue */
 #introScreen.home-cover .entry-art.statue-stage{
  background:none!important;mask-image:none!important;filter:none!important;
@@ -980,7 +987,7 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     <div class="entry-links"><a href="people.html">شخصیت‌ها</a><a href="commanders.html">فرماندهان شهید</a><a href="timeline.html">دوره‌های تاریخی</a><a href="quotes.html">جملات بزرگان</a><a href="quiz.html">آزمون</a><a href="gallery.html">نگارخانه</a><a href="about.html">درباره ما</a></div>
     <a class="entry-search" href="search.html" aria-label="جست‌وجو">⌕</a>
   </nav>
-  <div class="entry-art statue-stage" aria-label="مجسمهٔ مرمرین سه‌بعدی در حال چرخش"><model-viewer class="hero-statue" src="https://www.innerscene.com/api/library/marble-bust-f5604fc9/download" alt="نیم‌تنهٔ مرمرین کلاسیک" auto-rotate auto-rotate-delay="0" rotation-per-second="16deg" camera-orbit="0deg 75deg 105%" field-of-view="28deg" environment-image="neutral" shadow-intensity="1" exposure="1.05" interaction-prompt="none" disable-pan disable-zoom loading="eager"></model-viewer></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
+  <div class="entry-art statue-stage" aria-label="مجسمهٔ مرمرین سه‌بعدی در حال چرخش"><model-viewer class="hero-statue" src="https://cdn.mint.gg/owned-artifacts/4cd2e53549286fb502c72d0f327215a2abbc44b82d0bdcc2a65cb2b6e12c47df" alt="نیم‌تنهٔ مرمرین کلاسیک" auto-rotate auto-rotate-delay="0" rotation-per-second="16deg" camera-orbit="0deg 75deg 105%" field-of-view="28deg" environment-image="neutral" shadow-intensity="1" exposure="1.05" interaction-prompt="none" disable-pan disable-zoom loading="eager"></model-viewer></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
   <div class="entry-copy"><div class="entry-kicker"><span>▥</span><i></i> دانشنامه‌ای برای شناخت بزرگان، تاریخ و اندیشه <i></i></div>
     <h1>مشاهیر<span>نامه</span></h1>
     <p>مرجع جامع برای زندگی‌نامهٔ بزرگان، فرماندهان شهید، دوره‌های تاریخی<br>و جملات ماندگار اندیشمندان جهان</p>
