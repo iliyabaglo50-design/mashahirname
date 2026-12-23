@@ -1008,6 +1008,41 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
   min-height:280px!important;transform:translateY(-20px)!important;
  }
 }
+</style><style id="greek-statue-final-fix">
+/* One authoritative layout for the real imported Greek statue. */
+#introScreen.home-cover .entry-art.statue-stage{
+ position:absolute!important;left:0!important;top:76px!important;right:auto!important;bottom:0!important;
+ width:49%!important;height:auto!important;min-height:0!important;
+ display:block!important;overflow:visible!important;opacity:1!important;z-index:4!important;
+ background:none!important;background-image:none!important;
+ -webkit-mask-image:none!important;mask-image:none!important;
+ filter:drop-shadow(0 22px 22px #59451d2b)!important;
+ transform:translateY(-22px)!important;pointer-events:none!important;
+}
+#introScreen.home-cover .entry-art.statue-stage:before,
+#introScreen.home-cover .entry-art.statue-stage:after{content:none!important;display:none!important}
+#introScreen.home-cover #marbleBust3D.hero-statue{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-height:0!important;z-index:5!important;
+}
+#introScreen.home-cover #greekMarbleModel{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-height:0!important;
+ background:transparent!important;--poster-color:transparent;
+}
+#introScreen.home-cover .entry-copy{z-index:6!important}
+@media(max-width:900px){
+ #introScreen.home-cover .entry-art.statue-stage{
+  left:-5%!important;top:37%!important;bottom:auto!important;width:66%!important;
+  height:59%!important;min-height:0!important;transform:translateY(-24px)!important;
+ }
+}
+@media(max-width:600px){
+ #introScreen.home-cover .entry-art.statue-stage{
+  left:-8%!important;top:45%!important;bottom:auto!important;width:96%!important;
+  height:53%!important;min-height:0!important;transform:translateY(-20px)!important;
+ }
+}
 </style><script src="image-optimizer.js" defer></script><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script></head><body data-page="home">
 <div id="introScreen" class="home-cover">
   <nav class="entry-nav" aria-label="ناوبری اصلی">
@@ -1015,7 +1050,7 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     <div class="entry-links"><a href="people.html">شخصیت‌ها</a><a href="commanders.html">فرماندهان شهید</a><a href="timeline.html">دوره‌های تاریخی</a><a href="quotes.html">جملات بزرگان</a><a href="quiz.html">آزمون</a><a href="gallery.html">نگارخانه</a><a href="about.html">درباره ما</a></div>
     <a class="entry-search" href="search.html" aria-label="جست‌وجو">⌕</a>
   </nav>
-  <div class="entry-art statue-stage" aria-label="مجسمه سه‌بعدی مرمرین در حال چرخش"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس سه‌بعدی الهه یونانی با پوشش کلاسیک"><model-viewer src="https://cdn.mint.gg/owned-artifacts/877c050e6a1fb24ded60ddf5f4211a442ced0c7b8baa6cc83b8af57cf6515298" alt="Greek Goddess Marble Statue" auto-rotate rotation-per-second="18deg" camera-controls camera-orbit="0deg 75deg auto" camera-target="auto auto auto" field-of-view="30deg" exposure="1.15" shadow-intensity="1" environment-image="neutral" interaction-prompt="none" loading="eager" reveal="auto" style="width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
+  <div class="entry-art statue-stage" aria-label="مجسمه سه‌بعدی مرمرین در حال چرخش"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس سه‌بعدی الهه یونانی با پوشش کلاسیک"><model-viewer id="greekMarbleModel" src="https://cdn.mint.gg/owned-artifacts/877c050e6a1fb24ded60ddf5f4211a442ced0c7b8baa6cc83b8af57cf6515298" alt="Greek Goddess Marble Statue" auto-rotate auto-rotate-delay="0" rotation-per-second="14deg" camera-controls camera-orbit="0deg 75deg 2.7m" camera-target="0m 1m 0m" field-of-view="35deg" exposure="1.2" shadow-intensity="1.2" environment-image="neutral" interaction-prompt="none" loading="eager" reveal="auto" style="position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
   <div class="entry-copy"><div class="entry-kicker"><span>▥</span><i></i> دانشنامه‌ای برای شناخت بزرگان، تاریخ و اندیشه <i></i></div>
     <h1>مشاهیر<span>نامه</span></h1>
     <p>مرجع جامع برای زندگی‌نامهٔ بزرگان، فرماندهان شهید، دوره‌های تاریخی<br>و جملات ماندگار اندیشمندان جهان</p>
