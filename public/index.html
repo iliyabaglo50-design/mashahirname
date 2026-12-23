@@ -1028,19 +1028,35 @@ if(mount){
  ellipsoid(.245,1.25,.455,.16,.075,.075,dark);
  ellipsoid(-.25,1.37,.46,.20,.065,.09,marble);
  ellipsoid(.25,1.37,.46,.20,.065,.09,marble);
- // hair cap and carved curls
- ellipsoid(0,1.72,-.01,.65,.38,.54,shadowMarble);
- for(let row=0;row<3;row++)for(let k=0;k<9;k++){
-  const ang=(k/9)*Math.PI*2;
-  const x=Math.cos(ang)*(.48+row*.025), z=Math.sin(ang)*(.43+row*.025);
-  ellipsoid(x,1.68-row*.12,z,.15,.16,.15,marble,20);
+ // Athena-inspired classical helmet and crest (fully draped, non-explicit)
+ // helmet dome and brow guard
+ ellipsoid(0,1.77,-.015,.69,.34,.57,shadowMarble,48);
+ ellipsoid(0,1.55,.40,.68,.12,.22,marble,40);
+ // cheek guards
+ const guardL=ellipsoid(-.53,1.23,.12,.16,.38,.22,marble,32);guardL.rotation.z=-.22;
+ const guardR=ellipsoid(.53,1.23,.12,.16,.38,.22,marble,32);guardR.rotation.z=.22;
+ // raised horsehair crest, sculpted as a tapered marble ridge
+ const crest=cylinder(0,2.13,-.04,.12,.20,.78,shadowMarble);crest.rotation.x=Math.PI/2;
+ ellipsoid(0,2.34,-.04,.17,.22,.52,marble,32);
+ // small laurel-like side ornaments on helmet
+ for(const side of [-1,1])for(let n=0;n<4;n++){
+  const leaf=ellipsoid(side*(.55+n*.035),1.75-n*.13,.10,.10,.17,.07,marble,20);
+  leaf.rotation.z=side*.45;
  }
- // wavy locks down temples
- for(const side of [-1,1])for(let n=0;n<4;n++)ellipsoid(side*(.53+n*.015),1.42-n*.19,.02,.13,.18,.16,marble,20);
- // toga folds
- for(let n=0;n<5;n++){
-  const fold=ellipsoid(-.72+n*.35,-.62,.49,.055,.52,.045,shadowMarble,20);
-  fold.rotation.z=-.42;
+ // Athena's round shield, held beside the draped shoulder
+ const shield=new THREE.Mesh(new THREE.CylinderGeometry(.56,.56,.12,64),shadowMarble);
+ shield.rotation.x=Math.PI/2;shield.position.set(-1.22,-.48,.10);statue.add(shield);
+ const boss=new THREE.Mesh(new THREE.SphereGeometry(.18,32,24),marble);
+ boss.position.set(-1.22,-.48,.19);boss.scale.z=.45;statue.add(boss);
+ // spear held upright on the opposite side
+ const spear=cylinder(1.20,.05,-.02,.035,.035,3.35,shadowMarble);
+ spear.position.x=1.20;
+ const spearTip=new THREE.Mesh(new THREE.ConeGeometry(.105,.38,24),marble);
+ spearTip.position.set(1.20,1.93,-.02);statue.add(spearTip);
+ // deep, clearly visible folds of the long classical peplos
+ for(let n=0;n<7;n++){
+  const fold=ellipsoid(-.88+n*.29,-.72,.47,.045,.58,.055,shadowMarble,20);
+  fold.rotation.z=-.30;
  }
  const hemi=new THREE.HemisphereLight(0xfff4df,0x6f7860,2.1);scene.add(hemi);
  const key=new THREE.DirectionalLight(0xffe6c2,3.2);key.position.set(-3,5,5);scene.add(key);
