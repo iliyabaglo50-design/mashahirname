@@ -947,3 +947,33 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
  #introScreen.home-cover .entry-art{width:100%!important;height:42%!important;left:-12%!important;bottom:0!important;opacity:.7!important}
  #introScreen.home-cover .entry-copy h1{font-size:62px!important}
 }
+
+
+/* 3D marble bust: give the WebGL mount a real box and remove the old photo layer. */
+#introScreen.home-cover .entry-art.statue-stage{
+  background-image:none!important;
+  background-color:transparent!important;
+  mask-image:none!important;
+  -webkit-mask-image:none!important;
+  overflow:visible!important;
+  opacity:1!important;
+  filter:drop-shadow(0 22px 22px #59451d2b)!important;
+}
+#introScreen.home-cover #marbleBust3D.hero-statue{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:420px!important;
+  z-index:5!important;
+  pointer-events:none!important;
+}
+#introScreen.home-cover #marbleBust3D canvas{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+}
+@media(max-width:900px){
+ #introScreen.home-cover #marbleBust3D.hero-statue{min-height:320px!important}
+}
