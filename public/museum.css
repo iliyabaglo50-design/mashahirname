@@ -977,3 +977,19 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
 @media(max-width:900px){
  #introScreen.home-cover #marbleBust3D.hero-statue{min-height:320px!important}
 }
+
+/* Raise the imported Greek marble bust within the hero composition. */
+#introScreen.home-cover #marbleBust3D.hero-statue{
+  transform:translateY(-52px)!important;
+}
+#introScreen.home-cover #marbleBust3D model-viewer{
+  width:100%!important;
+  height:100%!important;
+  min-height:420px!important;
+  background:transparent!important;
+  --poster-color:transparent;
+}
+@media(max-width:900px){
+ #introScreen.home-cover #marbleBust3D.hero-statue{transform:translateY(-30px)!important}
+ #introScreen.home-cover #marbleBust3D model-viewer{min-height:320px!important}
+}
