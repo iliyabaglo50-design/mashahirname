@@ -980,101 +980,14 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
  #introScreen.home-cover .entry-art.statue-stage{left:-12%!important;width:95%!important;height:45%!important;bottom:0!important;opacity:.95!important}
 }
 
-</style><script src="image-optimizer.js" defer></script><script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
-const mount=document.getElementById('marbleBust3D');
-if(mount){
- const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(32,1,.1,100);
- camera.position.set(0,1.7,7.6);
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.15;
- mount.appendChild(renderer.domElement);
- renderer.domElement.style.cssText='width:100%;height:100%;display:block';
- const marble=new THREE.MeshStandardMaterial({color:0xe7e1d3,roughness:.78,metalness:0});
- const shadowMarble=new THREE.MeshStandardMaterial({color:0xc9c1b2,roughness:.88});
- const dark=new THREE.MeshStandardMaterial({color:0x5c554b,roughness:.55});
- const statue=new THREE.Group();scene.add(statue);
- function ellipsoid(x,y,z,sx,sy,sz,mat=marble,seg=40){const m=new THREE.Mesh(new THREE.SphereGeometry(1,seg,seg),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);statue.add(m);return m;}
- function cylinder(x,y,z,rt,rb,h,mat=marble){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,64),mat);m.position.set(x,y,z);statue.add(m);return m;}
- // museum plinth
- cylinder(0,-1.62,0,.82,.92,.28,shadowMarble);
- cylinder(0,-1.36,0,.68,.68,.24,marble);
- cylinder(0,-1.05,0,.48,.58,.42,shadowMarble);
- // shoulders and draped chest
- ellipsoid(0,-.55,0,1.22,.67,.55,marble);
- ellipsoid(-.58,-.52,.04,.68,.48,.55,shadowMarble);
- ellipsoid(.58,-.52,.04,.68,.48,.55,shadowMarble);
- // neck
- cylinder(0,.15,0,.34,.43,.72,marble);
- ellipsoid(0,.39,0,.38,.26,.34,marble);
- // head
- ellipsoid(0,1.12,0,.62,.86,.52,marble,56);
- // jaw/chin and cheek planes
- ellipsoid(0,.62,.12,.48,.38,.43,marble);
- ellipsoid(-.38,1.02,.30,.23,.27,.20,marble);
- ellipsoid(.38,1.02,.30,.23,.27,.20,marble);
- // ears
- ellipsoid(-.62,1.08,0,.13,.22,.12,shadowMarble);
- ellipsoid(.62,1.08,0,.13,.22,.12,shadowMarble);
- // nose bridge and tip
- ellipsoid(0,1.12,.51,.105,.28,.13,marble);
- ellipsoid(0,.94,.58,.14,.12,.12,marble);
- // eyes, brows
- ellipsoid(-.245,1.25,.455,.16,.075,.075,dark);
- ellipsoid(.245,1.25,.455,.16,.075,.075,dark);
- ellipsoid(-.25,1.37,.46,.20,.065,.09,marble);
- ellipsoid(.25,1.37,.46,.20,.065,.09,marble);
- // Athena-inspired classical helmet and crest (fully draped, non-explicit)
- // helmet dome and brow guard
- ellipsoid(0,1.77,-.015,.69,.34,.57,shadowMarble,48);
- ellipsoid(0,1.55,.40,.68,.12,.22,marble,40);
- // cheek guards
- const guardL=ellipsoid(-.53,1.23,.12,.16,.38,.22,marble,32);guardL.rotation.z=-.22;
- const guardR=ellipsoid(.53,1.23,.12,.16,.38,.22,marble,32);guardR.rotation.z=.22;
- // raised horsehair crest, sculpted as a tapered marble ridge
- const crest=cylinder(0,2.13,-.04,.12,.20,.78,shadowMarble);crest.rotation.x=Math.PI/2;
- ellipsoid(0,2.34,-.04,.17,.22,.52,marble,32);
- // small laurel-like side ornaments on helmet
- for(const side of [-1,1])for(let n=0;n<4;n++){
-  const leaf=ellipsoid(side*(.55+n*.035),1.75-n*.13,.10,.10,.17,.07,marble,20);
-  leaf.rotation.z=side*.45;
- }
- // Athena's round shield, held beside the draped shoulder
- const shield=new THREE.Mesh(new THREE.CylinderGeometry(.56,.56,.12,64),shadowMarble);
- shield.rotation.x=Math.PI/2;shield.position.set(-1.22,-.48,.10);statue.add(shield);
- const boss=new THREE.Mesh(new THREE.SphereGeometry(.18,32,24),marble);
- boss.position.set(-1.22,-.48,.19);boss.scale.z=.45;statue.add(boss);
- // spear held upright on the opposite side
- const spear=cylinder(1.20,.05,-.02,.035,.035,3.35,shadowMarble);
- spear.position.x=1.20;
- const spearTip=new THREE.Mesh(new THREE.ConeGeometry(.105,.38,24),marble);
- spearTip.position.set(1.20,1.93,-.02);statue.add(spearTip);
- // deep, clearly visible folds of the long classical peplos
- for(let n=0;n<7;n++){
-  const fold=ellipsoid(-.88+n*.29,-.72,.47,.045,.58,.055,shadowMarble,20);
-  fold.rotation.z=-.30;
- }
- const hemi=new THREE.HemisphereLight(0xfff4df,0x6f7860,2.1);scene.add(hemi);
- const key=new THREE.DirectionalLight(0xffe6c2,3.2);key.position.set(-3,5,5);scene.add(key);
- const rim=new THREE.DirectionalLight(0xffffff,2.2);rim.position.set(3,2,-4);scene.add(rim);
- function resize(){const w=mount.clientWidth||500,h=mount.clientHeight||600;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
- new ResizeObserver(resize).observe(mount);resize();
- let last=0;
- function animate(t){requestAnimationFrame(animate);if(last)statue.rotation.y+=Math.min((t-last)/1000,.05)*.22;last=t;renderer.render(scene,camera);}
- requestAnimationFrame(animate);
-}
-</script></head><body data-page="home">
+</style><script src="image-optimizer.js" defer></script><script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script></head><body data-page="home">
 <div id="introScreen" class="home-cover">
   <nav class="entry-nav" aria-label="ناوبری اصلی">
     <a class="entry-brand" href="index.html"><span class="entry-brand-icon">▥</span><span><b>مشاهیرنامه</b><small>دانشنامه مشاهیر و تاریخ</small></span></a>
     <div class="entry-links"><a href="people.html">شخصیت‌ها</a><a href="commanders.html">فرماندهان شهید</a><a href="timeline.html">دوره‌های تاریخی</a><a href="quotes.html">جملات بزرگان</a><a href="quiz.html">آزمون</a><a href="gallery.html">نگارخانه</a><a href="about.html">درباره ما</a></div>
     <a class="entry-search" href="search.html" aria-label="جست‌وجو">⌕</a>
   </nav>
-  <div class="entry-art statue-stage" aria-label="مجسمه سه‌بعدی مرمرین در حال چرخش"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="نیم‌تنه سه‌بعدی مرمرین کلاسیک"></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
+  <div class="entry-art statue-stage" aria-label="مجسمه سه‌بعدی مرمرین در حال چرخش"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس سه‌بعدی الهه یونانی با پوشش کلاسیک"><model-viewer src="https://cdn.mint.gg/owned-artifacts/4bbd890439a8da7f13879e71e1e7230549048bdc578fdbc8fc410d6f00d149f4" alt="Greek Goddess Marble Bust" auto-rotate rotation-per-second="18deg" camera-orbit="0deg 72deg 3.1m" camera-target="0m 0.72m 0m" field-of-view="30deg" exposure="1.15" shadow-intensity="1" environment-image="neutral" interaction-prompt="none" style="width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
   <div class="entry-copy"><div class="entry-kicker"><span>▥</span><i></i> دانشنامه‌ای برای شناخت بزرگان، تاریخ و اندیشه <i></i></div>
     <h1>مشاهیر<span>نامه</span></h1>
     <p>مرجع جامع برای زندگی‌نامهٔ بزرگان، فرماندهان شهید، دوره‌های تاریخی<br>و جملات ماندگار اندیشمندان جهان</p>
