@@ -42,3 +42,11 @@
 .quote-avatar-fallback[hidden]{display:none}
 .quote-card-person strong{font-size:14px;color:#312a23}
 .quote-card{overflow:hidden}
+
+
+/* A quiet archival backdrop for the quotation room. */
+.quotes-hero{
+  background-image:linear-gradient(90deg,#fbf8f2f0 0%,#fbf8f2e8 45%,#fbf8f2a0 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Avicenna_Portrait_on_Silver_Vase_-_Persian_Physician.jpg")!important;
+  background-size:cover!important;background-position:center 32%!important;
+}
+@media(max-width:600px){.quotes-hero{background-position:58% center!important}}
