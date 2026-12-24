@@ -1154,7 +1154,7 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     <div class="entry-links"><a href="people.html">شخصیت‌ها</a><a href="commanders.html">فرماندهان شهید</a><a href="timeline.html">دوره‌های تاریخی</a><a href="quotes.html">جملات بزرگان</a><a href="quiz.html">آزمون</a><a href="gallery.html">نگارخانه</a><a href="about.html">درباره ما</a></div>
     <a class="entry-search" href="search.html" aria-label="جست‌وجو">⌕</a>
   </nav>
-  <div class="entry-art statue-stage" aria-label="مجسمه سه‌بعدی مرمرین در حال چرخش"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس سه‌بعدی الهه یونانی با پوشش کلاسیک"><img id="greekStatueFallback" src="https://mint.gg/free-3d-models/png/greek-goddess-marble-statue.png?v=2026-12-09" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><model-viewer id="greekMarbleModel" data-model-src="https://cdn.mint.gg/owned-artifacts/877c050e6a1fb24ded60ddf5f4211a442ced0c7b8baa6cc83b8af57cf6515298" alt="Greek Goddess Marble Statue" camera-controls camera-orbit="0deg 75deg 2.8m" camera-target="0m 1.25m 0m" field-of-view="24deg" exposure="1.2" shadow-intensity="1.2" environment-image="neutral" interaction-prompt="none" loading="eager" reveal="auto" style="position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
+  <div class="entry-art statue-stage" aria-label="تندیس سه‌بعدی مرمرین مردانه در حال چرخش ۳۶۰ درجه"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس مرمرین مردانه با ریش و موهای مجعد"><img id="greekStatueFallback" src="" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><model-viewer id="greekMarbleModel" data-model-src="https://cdn.mint.gg/owned-artifacts/4cd2e53549286fb502c72d0f327215a2abbc44b82d0bdcc2a65cb2b6e12c47df" alt="Classical Marble Bust of a bearded man" camera-controls camera-orbit="0deg 75deg 3.5m" camera-target="0m 0.95m 0m" field-of-view="30deg" exposure="1.2" shadow-intensity="1.2" environment-image="neutral" interaction-prompt="none" loading="eager" reveal="auto" style="position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
   <div class="entry-copy"><div class="entry-kicker"><span>▥</span><i></i> دانشنامه‌ای برای شناخت بزرگان، تاریخ و اندیشه <i></i></div>
     <h1>مشاهیر<span>نامه</span></h1>
     <p>مرجع جامع برای زندگی‌نامهٔ بزرگان، فرماندهان شهید، دوره‌های تاریخی<br>و جملات ماندگار اندیشمندان جهان</p>
@@ -1186,7 +1186,7 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     delete stage.dataset.modelFailed;
     model.style.opacity='1';
     model.style.visibility='visible';
-    model.cameraOrbit='0deg 75deg 3.35m';
+    model.cameraOrbit='0deg 75deg 3.5m';
     if(!reducedMotion)requestAnimationFrame(rotate);
   });
   model.addEventListener('error',function(){
@@ -1202,7 +1202,7 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     const elapsed=Math.min(now-lastFrame,80);
     lastFrame=now;
     angle=(angle+elapsed*0.024)%360;
-    model.cameraOrbit=angle.toFixed(2)+'deg 75deg 2.8m';
+    model.cameraOrbit=angle.toFixed(2)+'deg 75deg 3.5m';
     requestAnimationFrame(rotate);
   }
   async function load3D(){
@@ -1260,5 +1260,81 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
   width:100%!important;height:100%!important;border-radius:0!important;
   opacity:.98!important;
  }
+}
+</style>
+<style id="mashahirname-reference-theme">
+:root{--museum-olive:#35491f;--museum-gold:#c7a45c;--museum-orange:#d9780b;--museum-cream:#fff8eb}
+#introScreen.home-cover{
+ height:min(100svh,980px)!important;min-height:760px!important;max-height:none!important;
+ overflow:hidden!important;isolation:isolate!important;
+ background:#e9dfc9 url('/assets/museum-hero-bg.jpg') center center/cover no-repeat!important;
+}
+#introScreen.home-cover:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ background:linear-gradient(90deg,rgba(31,43,20,.08) 0%,rgba(255,249,235,.06) 38%,rgba(255,248,235,.58) 62%,rgba(255,248,235,.24) 100%)!important;
+ pointer-events:none!important;
+}
+#introScreen.home-cover .entry-nav{
+ top:20px!important;left:4%!important;right:4%!important;width:auto!important;
+ background:rgba(255,250,239,.91)!important;border:1px solid rgba(202,177,125,.55)!important;
+ box-shadow:0 12px 34px rgba(48,43,23,.16)!important;backdrop-filter:blur(18px)!important;
+}
+#introScreen.home-cover .entry-art.statue-stage{
+ position:absolute!important;left:2%!important;top:8%!important;right:auto!important;bottom:0!important;
+ width:56%!important;height:92%!important;min-height:0!important;
+ display:block!important;visibility:visible!important;opacity:1!important;overflow:visible!important;
+ z-index:3!important;transform:none!important;pointer-events:none!important;
+ background:transparent!important;background-image:none!important;filter:drop-shadow(0 26px 26px rgba(45,34,17,.32))!important;
+ mask:none!important;-webkit-mask:none!important;
+}
+#introScreen.home-cover .entry-art.statue-stage:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+ left:18%!important;top:8%!important;width:68%!important;height:82%!important;
+ border-radius:50% 50% 0 0!important;
+ background:linear-gradient(145deg,rgba(75,101,43,.78),rgba(115,130,67,.53))!important;
+ border:2px solid rgba(212,177,94,.88)!important;
+ box-shadow:0 18px 55px rgba(34,48,20,.18)!important;
+}
+#introScreen.home-cover #marbleBust3D.hero-statue{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;visibility:visible!important;opacity:1!important;z-index:2!important;
+ background:transparent!important;
+}
+#introScreen.home-cover #greekStatueFallback{display:none!important;visibility:hidden!important;opacity:0!important}
+#introScreen.home-cover #greekMarbleModel{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;visibility:visible!important;opacity:1!important;
+ background:transparent!important;--poster-color:transparent!important;
+}
+#introScreen.home-cover .entry-leaf{display:none!important}
+#introScreen.home-cover .entry-copy{
+ right:6%!important;top:22%!important;width:46%!important;max-width:760px!important;
+ z-index:8!important;text-shadow:0 1px 14px rgba(255,249,235,.45)!important;
+}
+#introScreen.home-cover .entry-copy h1{
+ color:#30451c!important;text-shadow:0 2px 18px rgba(255,248,235,.58)!important;
+}
+#introScreen.home-cover .entry-copy h1 span{color:#d9780b!important}
+#introScreen.home-cover .entry-copy>p{color:#5d5547!important}
+#introScreen.home-cover .entry-kicker{color:#35491f!important}
+#introScreen.home-cover .entry-stats{
+ background:rgba(255,250,239,.89)!important;border:1px solid rgba(211,190,147,.72)!important;
+ box-shadow:0 14px 36px rgba(45,40,25,.13)!important;backdrop-filter:blur(12px)!important;
+}
+#introScreen.home-cover .entry-actions a{background:rgba(255,250,239,.93)!important;border-color:#cdbb8b!important}
+#introScreen.home-cover .entry-actions .cover-primary{background:#d9780b!important;border-color:#d9780b!important;color:#fff!important}
+@media(max-width:900px){
+ #introScreen.home-cover{height:980px!important;min-height:980px!important;background-position:46% center!important}
+ #introScreen.home-cover .entry-nav{left:2%!important;right:2%!important;top:12px!important}
+ #introScreen.home-cover .entry-copy{right:4%!important;top:20%!important;width:54%!important}
+ #introScreen.home-cover .entry-art.statue-stage{left:-3%!important;top:24%!important;width:60%!important;height:76%!important}
+ #introScreen.home-cover .entry-stats{grid-template-columns:repeat(2,1fr)!important}
+}
+@media(max-width:600px){
+ #introScreen.home-cover{height:1050px!important;min-height:1050px!important;background-position:44% center!important}
+ #introScreen.home-cover .entry-copy{top:18%!important;right:5%!important;width:90%!important}
+ #introScreen.home-cover .entry-copy h1{font-size:clamp(48px,12vw,68px)!important}
+ #introScreen.home-cover .entry-art.statue-stage{left:-8%!important;top:48%!important;width:100%!important;height:52%!important}
+ #introScreen.home-cover .entry-art.statue-stage:before{left:18%!important;top:3%!important;width:66%!important;height:88%!important}
 }
 </style></body></html>
