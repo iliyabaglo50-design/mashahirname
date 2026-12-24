@@ -1013,3 +1013,50 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     width:100%!important;height:55%!important;min-height:0!important;
   }
 }
+
+
+/* Editorial photography for the museum's section headers.
+   Each room gets a distinct archival image with a restrained readability overlay. */
+body[data-page="people"] .page-hero{
+  background-image:linear-gradient(90deg,#10110f28 0%,#10110f88 46%,#10110ff0 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Avicenna_Portrait_on_Silver_Vase_-_Persian_Physician.jpg");
+  background-size:cover;background-position:center 34%;
+}
+body[data-page="eras"] .page-hero{
+  background-image:linear-gradient(90deg,#10110f25 0%,#10110f7d 48%,#10110ff0 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Persepolis_Tachara_palace_relief.jpg");
+  background-size:cover;background-position:center 42%;
+}
+body[data-page="atlas"] .page-hero{
+  background-image:linear-gradient(90deg,#10110f22 0%,#10110f78 48%,#10110ff0 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Tehran_Azadi_Tower.jpg");
+  background-size:cover;background-position:center 46%;
+}
+body[data-page="timeline"] .page-hero{
+  background-image:linear-gradient(90deg,#10110f20 0%,#10110f78 48%,#10110ff0 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Tehran_Azadi_Tower.jpg");
+  background-size:cover;background-position:center 56%;
+}
+body[data-page="events"] .page-hero{
+  background-image:linear-gradient(90deg,#10110f18 0%,#10110f80 48%,#10110ff0 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Nasir_al-Din_Shah_Qajar.jpg");
+  background-size:cover;background-position:center 28%;
+}
+body[data-page="gallery"] .page-hero{
+  background-image:linear-gradient(90deg,#10110f20 0%,#10110f78 48%,#10110ff0 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Persepolis_Tachara_palace_relief.jpg");
+  background-size:cover;background-position:center 50%;
+}
+body[data-page="documentary"] .page-hero,
+body[data-page="about"] .page-hero,
+body[data-page="tips"] .page-hero{
+  background-image:linear-gradient(90deg,#10110f20 0%,#10110f80 48%,#10110ff0 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Tehran_Azadi_Tower.jpg");
+  background-size:cover;background-position:center 48%;
+}
+body[data-page="commanders"] .commanders-hero{
+  background-image:linear-gradient(90deg,#07111f3d 0%,#07111fc9 68%,#07111ff0 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Tehran_Azadi_Tower.jpg");
+  background-size:cover;background-position:center 46%;
+}
+body[data-page="quiz"] .quiz-hero{
+  background-image:linear-gradient(90deg,#f5f9f1f2 0%,#f5f9f1e8 43%,#f5f9f1a8 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Persepolis_Tachara_palace_relief.jpg")!important;
+  background-size:cover!important;background-position:center 48%!important;
+}
+@media(max-width:720px){
+  body[data-page] .page-hero{background-position:58% center}
+  body[data-page="quiz"] .quiz-hero{background-position:62% center!important}
+  body[data-page="commanders"] .commanders-hero{background-position:60% center}
+}
