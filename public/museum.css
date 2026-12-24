@@ -981,3 +981,35 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
   min-height:280px!important;transform:translateY(-20px)!important;
  }
 }
+
+
+/* Hero statue framing correction: raise the sculpture and give it visual scale. */
+#introScreen.home-cover .entry-art.statue-stage{
+  left:1.5%!important;
+  top:64px!important;
+  bottom:0!important;
+  width:55%!important;
+  height:calc(100svh - 64px)!important;
+  min-height:0!important;
+  transform:none!important;
+  overflow:visible!important;
+  opacity:1!important;
+  z-index:4!important;
+}
+#introScreen.home-cover #marbleBust3D.hero-statue,
+#introScreen.home-cover #greekMarbleModel{
+  width:100%!important;
+  height:100%!important;
+}
+@media(max-width:900px){
+  #introScreen.home-cover .entry-art.statue-stage{
+    left:-1%!important;top:24%!important;bottom:0!important;
+    width:67%!important;height:76%!important;min-height:0!important;
+  }
+}
+@media(max-width:600px){
+  #introScreen.home-cover .entry-art.statue-stage{
+    left:-7%!important;top:45%!important;bottom:0!important;
+    width:100%!important;height:55%!important;min-height:0!important;
+  }
+}
