@@ -1139,13 +1139,15 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
  background:none!important;background-image:none!important;mask:none!important;-webkit-mask:none!important;filter:none!important;
 }
 #introScreen.home-cover #marbleBust3D.hero-statue{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;z-index:2!important;background:transparent!important}
-#introScreen.home-cover #greekStatueFallback{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;z-index:1!important;opacity:1;visibility:visible;transition:opacity .35s ease}
+#introScreen.home-cover #greekStatueFallback{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;z-index:1!important;opacity:0!important;visibility:hidden!important;transition:opacity .25s ease}
 #introScreen.home-cover #greekMarbleModel{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;z-index:2!important;background:transparent!important;--poster-color:transparent}
 #introScreen.home-cover .statue-stage[data-model-loaded="true"] #greekStatueFallback{opacity:0;visibility:hidden}
+#introScreen.home-cover .statue-stage[data-model-failed="true"] #greekStatueFallback{opacity:1!important;visibility:visible!important}
+#introScreen.home-cover .statue-stage[data-model-failed="true"] #greekMarbleModel{opacity:0!important;visibility:hidden!important}
 #introScreen.home-cover .entry-copy{z-index:8!important}
 @media(max-width:900px){#introScreen.home-cover .entry-art.statue-stage{left:-2%!important;top:34%!important;bottom:0!important;width:65%!important;height:64%!important}}
 @media(max-width:600px){#introScreen.home-cover .entry-art.statue-stage{left:-5%!important;top:46%!important;bottom:0!important;width:96%!important;height:53%!important}}
-</style></head><body data-page="home">
+</style><style id="single-statue-only-fix">#introScreen.home-cover #greekStatueFallback{opacity:0!important;visibility:hidden!important}#introScreen.home-cover .statue-stage[data-model-failed="true"] #greekStatueFallback{opacity:1!important;visibility:visible!important}#introScreen.home-cover .statue-stage[data-model-failed="true"] #greekMarbleModel{opacity:0!important;visibility:hidden!important}</style></head><body data-page="home">
 <div id="introScreen" class="home-cover">
   <nav class="entry-nav" aria-label="ناوبری اصلی">
     <a class="entry-brand" href="index.html"><span class="entry-brand-icon">▥</span><span><b>مشاهیرنامه</b><small>دانشنامه مشاهیر و تاریخ</small></span></a>
@@ -1181,12 +1183,16 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
   model.addEventListener('load',function(){
     loaded=true;
     stage.dataset.modelLoaded='true';
+    delete stage.dataset.modelFailed;
+    model.style.opacity='1';
+    model.style.visibility='visible';
     model.cameraOrbit='0deg 75deg 4.2m';
     if(!reducedMotion)requestAnimationFrame(rotate);
   });
   model.addEventListener('error',function(){
     loaded=false;
     delete stage.dataset.modelLoaded;
+    stage.dataset.modelFailed='true';
     console.warn('3D statue unavailable; displaying the portrait fallback.');
   });
   function rotate(now){
