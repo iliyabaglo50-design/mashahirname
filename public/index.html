@@ -1130,52 +1130,6 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
  }
 }
 </style>
-
-<style id="greek-statue-final-visibility-and-rotation">
-/* Final statue layout: full silhouette, stronger contrast, no cropping. */
-#introScreen.home-cover .entry-art.statue-stage{
- position:absolute!important;left:1.5%!important;right:auto!important;top:82px!important;bottom:0!important;
- width:min(50vw,760px)!important;height:calc(100% - 82px)!important;min-height:0!important;
- display:block!important;overflow:visible!important;visibility:visible!important;opacity:1!important;
- z-index:7!important;pointer-events:none!important;transform:none!important;
- background:transparent!important;filter:drop-shadow(0 20px 24px #51442d55)!important;
-}
-#introScreen.home-cover #marbleBust3D.hero-statue,
-#introScreen.home-cover #greekMarbleModel,
-#introScreen.home-cover #greekStatueFallback{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- min-height:0!important;display:block!important;visibility:visible!important;
-}
-#introScreen.home-cover #greekMarbleModel{
- z-index:3!important;opacity:1!important;background:transparent!important;
- --poster-color:transparent!important;
-}
-#introScreen.home-cover #greekStatueFallback{
- z-index:2!important;object-fit:contain!important;object-position:center bottom!important;
- opacity:1;filter:contrast(1.28) brightness(.94) saturate(.78) drop-shadow(0 12px 18px #3e352c66);
- transform-origin:50% 70%;animation:greek-statue-poster-turn 24s linear infinite;
- transition:opacity .45s ease;
-}
-#introScreen.home-cover .statue-stage.model-ready #greekStatueFallback{opacity:0!important;pointer-events:none}
-@keyframes greek-statue-poster-turn{
- from{transform:perspective(1000px) rotateY(0deg) scale(.98)}
- to{transform:perspective(1000px) rotateY(360deg) scale(.98)}
-}
-#introScreen.home-cover .entry-copy{z-index:8!important}
-@media(max-width:900px){
- #introScreen.home-cover .entry-art.statue-stage{
-  left:-2%!important;top:34%!important;bottom:0!important;width:65%!important;height:66%!important;
- }
-}
-@media(max-width:600px){
- #introScreen.home-cover .entry-art.statue-stage{
-  left:-4%!important;top:45%!important;bottom:0!important;width:96%!important;height:54%!important;
- }
-}
-@media(prefers-reduced-motion:reduce){
- #introScreen.home-cover #greekStatueFallback{animation:none!important}
-}
-</style>
 </head><body data-page="home">
 <div id="introScreen" class="home-cover">
   <nav class="entry-nav" aria-label="ناوبری اصلی">
@@ -1183,7 +1137,7 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     <div class="entry-links"><a href="people.html">شخصیت‌ها</a><a href="commanders.html">فرماندهان شهید</a><a href="timeline.html">دوره‌های تاریخی</a><a href="quotes.html">جملات بزرگان</a><a href="quiz.html">آزمون</a><a href="gallery.html">نگارخانه</a><a href="about.html">درباره ما</a></div>
     <a class="entry-search" href="search.html" aria-label="جست‌وجو">⌕</a>
   </nav>
-  <div class="entry-art statue-stage" aria-label="مجسمه سه‌بعدی مرمرین در حال چرخش"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس سه‌بعدی الهه یونانی با پوشش کلاسیک"><img id="greekStatueFallback" src="https://mint.gg/free-3d-models/png/greek-goddess-marble-statue.png?v=2026-12-09" alt="تندیس مرمرین الهه یونانی" loading="eager" decoding="async" /><model-viewer id="greekMarbleModel" data-model-src="https://cdn.mint.gg/owned-artifacts/877c050e6a1fb24ded60ddf5f4211a442ced0c7b8baa6cc83b8af57cf6515298" alt="Greek Goddess Marble Statue" poster="https://mint.gg/free-3d-models/png/greek-goddess-marble-statue.png?v=2026-12-09" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" camera-orbit="0deg 75deg 3.2m" camera-target="0m 1.35m 0m" field-of-view="28deg" exposure="0.9" shadow-intensity="1.4" environment-image="neutral" interaction-prompt="none" loading="eager" reveal="auto" style="position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
+  <div class="entry-art statue-stage" aria-label="مجسمه سه‌بعدی مرمرین در حال چرخش"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس سه‌بعدی الهه یونانی با پوشش کلاسیک"><img id="greekStatueFallback" src="https://mint.gg/free-3d-models/png/greek-goddess-marble-statue.png?v=2026-12-09" alt="تندیس مرمرین الهه یونانی" loading="eager" decoding="async" /><model-viewer id="greekMarbleModel" data-model-src="https://cdn.mint.gg/owned-artifacts/877c050e6a1fb24ded60ddf5f4211a442ced0c7b8baa6cc83b8af57cf6515298" alt="Greek Goddess Marble Statue" poster="https://mint.gg/free-3d-models/png/greek-goddess-marble-statue.png?v=2026-12-09"  camera-controls camera-orbit="0deg 75deg 4.2m" camera-target="0m 1.35m 0m" field-of-view="30deg" exposure="1.2" shadow-intensity="1.2" environment-image="neutral" interaction-prompt="none" loading="lazy" reveal="auto" style="position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
   <div class="entry-copy"><div class="entry-kicker"><span>▥</span><i></i> دانشنامه‌ای برای شناخت بزرگان، تاریخ و اندیشه <i></i></div>
     <h1>مشاهیر<span>نامه</span></h1>
     <p>مرجع جامع برای زندگی‌نامهٔ بزرگان، فرماندهان شهید، دوره‌های تاریخی<br>و جملات ماندگار اندیشمندان جهان</p>
@@ -1203,28 +1157,38 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
 <section class="closing-banner"><div class="eyebrow">KEEP THE STORY ALIVE</div><h2>هر زندگی، یک جهان.<br><em>هر سند، یک پنجره.</em></h2><a href="people.html">ورود به موزه ↗</a></section>
 <script src="museum-data.js"></script><script src="catalog-300.js"></script><script src="commanders-data.js"></script><script src="museum.js"></script><script src="museum-plus.js"></script><script src="home-experience.js"></script><script src="motion.js" defer></script><script id="greek-statue-continuous-rotation">
 (function(){
- const model=document.getElementById('greekMarbleModel');
- const stage=document.querySelector('#introScreen.home-cover .statue-stage');
- const fallback=document.getElementById('greekStatueFallback');
- if(!model||model.dataset.rotationInit==='1')return;
- model.dataset.rotationInit='1';
- model.setAttribute('auto-rotate','');
- model.setAttribute('auto-rotate-delay','0');
- model.setAttribute('rotation-per-second','18deg');
- model.addEventListener('load',()=>{
-   stage?.classList.add('model-ready');
-   if(fallback)fallback.style.opacity='0';
- },{once:true});
- model.addEventListener('error',()=>{stage?.classList.remove('model-ready');},{passive:true});
- (async()=>{
-   try{
-     await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js');
-     if(!model.isConnected)return;
-     if(!model.getAttribute('src'))model.setAttribute('src',model.dataset.modelSrc);
-     model.dismissPoster?.();
-   }catch(error){
-     console.warn('3D model viewer failed; animated statue poster remains visible.',error);
+ const startRotation = function(){
+  const model = document.getElementById('greekMarbleModel');
+  if (!model || model.dataset.continuousRotation === 'on') return;
+  model.dataset.continuousRotation = 'on';
+  // Defer the heavy 3D viewer until the cover and text have rendered.
+  const load3D = async function(){
+   try {
+    await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js');
+    if (model.isConnected && !model.getAttribute('src')) model.setAttribute('src', model.dataset.modelSrc);
+   } catch (error) {
+    console.warn('3D statue could not be loaded; keeping the lightweight statue poster.', error);
    }
- })();
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(load3D, {timeout:2200});
+  else setTimeout(load3D, 1400);
+  let angle = 0;
+  let previous = 0;
+  function rotate(now){
+   if (!model.isConnected) return;
+   if (model.loaded) {
+    if (!previous) previous = now;
+    const elapsed = Math.min(now - previous, 100);
+    previous = now;
+    angle = (angle + elapsed * 0.024) % 360; // 24 degrees per second
+    model.cameraOrbit = angle.toFixed(2) + 'deg 75deg 2.7m';
+   }
+   requestAnimationFrame(rotate);
+  }
+  requestAnimationFrame(rotate);
+ };
+ if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startRotation, {once:true});
+ } else startRotation();
 })();
 </script></body></html>
