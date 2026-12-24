@@ -23,7 +23,13 @@ export default {
     if (url.pathname === "/api/health") {
       return json({ ok: true, service: "mashahirnameh", database: Boolean(env.DB) });
     }
-    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith("/api/")) {
+      // Resolve the homepage explicitly so the Worker never returns an empty root response.
+      const assetRequest = url.pathname === "/"
+        ? new Request(new URL("/index.html", request.url), request)
+        : request;
+      return env.ASSETS.fetch(assetRequest);
+    }
     if (!["GET", "POST"].includes(request.method)) return json({ error: "Method not allowed" }, 405);
     if (!env.DB) return json({ error: "Database is not configured." }, 503);
 
