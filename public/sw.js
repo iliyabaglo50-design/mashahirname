@@ -1,4 +1,4 @@
-const CACHE="mashahirnameh-shell-v10";
+const CACHE="mashahirnameh-shell-v11";
 const CORE=["/","/index.html","/museum.css?v=20261224-statue-framing-1","/museum.js","/museum-plus.js","/museum-data.js","/portrait-placeholder.svg","/image-optimizer.js","/museum-art.svg","/home-experience.js","/commanders-data.js","/catalog-300.js","/manifest.webmanifest","/icon.svg","/assets/museum-hero-bg.jpg"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
