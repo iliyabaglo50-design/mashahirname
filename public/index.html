@@ -1154,7 +1154,7 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     <div class="entry-links"><a href="people.html">شخصیت‌ها</a><a href="commanders.html">فرماندهان شهید</a><a href="timeline.html">دوره‌های تاریخی</a><a href="quotes.html">جملات بزرگان</a><a href="quiz.html">آزمون</a><a href="gallery.html">نگارخانه</a><a href="about.html">درباره ما</a></div>
     <a class="entry-search" href="search.html" aria-label="جست‌وجو">⌕</a>
   </nav>
-  <div class="entry-art statue-stage" aria-label="تندیس سه‌بعدی مرمرین مردانه در حال چرخش ۳۶۰ درجه"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس مرمرین مردانه با ریش و موهای مجعد"><img id="greekStatueFallback" src="" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><model-viewer id="greekMarbleModel" data-model-src="https://cdn.mint.gg/owned-artifacts/4cd2e53549286fb502c72d0f327215a2abbc44b82d0bdcc2a65cb2b6e12c47df" alt="Classical Marble Bust of a bearded man" camera-controls camera-orbit="0deg 75deg 3.5m" camera-target="0m 0.95m 0m" field-of-view="30deg" exposure="1.2" shadow-intensity="1.2" environment-image="neutral" interaction-prompt="none" loading="eager" reveal="auto" style="position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
+  <div class="entry-art statue-stage" aria-label="تندیس سه‌بعدی مرمرین مردانه در حال چرخش ۳۶۰ درجه"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس مرمرین مردانه با ریش و موهای مجعد"><img id="greekStatueFallback" src="" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><model-viewer id="greekMarbleModel" data-model-src="https://cdn.mint.gg/owned-artifacts/4cd2e53549286fb502c72d0f327215a2abbc44b82d0bdcc2a65cb2b6e12c47df" alt="Classical Marble Bust of a bearded man" camera-controls camera-orbit="0deg 75deg 3.0m" camera-target="0m 0.4m 0m" field-of-view="30deg" exposure="1.2" shadow-intensity="1.2" environment-image="neutral" interaction-prompt="none" loading="eager" reveal="auto" style="position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
   <div class="entry-copy"><div class="entry-kicker"><span>▥</span><i></i> دانشنامه‌ای برای شناخت بزرگان، تاریخ و اندیشه <i></i></div>
     <h1>مشاهیر<span>نامه</span></h1>
     <p>مرجع جامع برای زندگی‌نامهٔ بزرگان، فرماندهان شهید، دوره‌های تاریخی<br>و جملات ماندگار اندیشمندان جهان</p>
@@ -1186,7 +1186,7 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     delete stage.dataset.modelFailed;
     model.style.opacity='1';
     model.style.visibility='visible';
-    model.cameraOrbit='0deg 75deg 3.5m';
+    model.cameraOrbit='0deg 75deg 3.0m';
     if(!reducedMotion)requestAnimationFrame(rotate);
   });
   model.addEventListener('error',function(){
@@ -1202,7 +1202,7 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     const elapsed=Math.min(now-lastFrame,80);
     lastFrame=now;
     angle=(angle+elapsed*0.024)%360;
-    model.cameraOrbit=angle.toFixed(2)+'deg 75deg 3.5m';
+    model.cameraOrbit=angle.toFixed(2)+'deg 75deg 3.0m';
     requestAnimationFrame(rotate);
   }
   async function load3D(){
@@ -1336,5 +1336,55 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
  #introScreen.home-cover .entry-copy h1{font-size:clamp(48px,12vw,68px)!important}
  #introScreen.home-cover .entry-art.statue-stage{left:-8%!important;top:48%!important;width:100%!important;height:52%!important}
  #introScreen.home-cover .entry-art.statue-stage:before{left:18%!important;top:3%!important;width:66%!important;height:88%!important}
+}
+</style>
+<style id="museum-hero-quality-and-statue-position-v2">
+#introScreen.home-cover{
+ height:min(100svh,980px)!important;min-height:760px!important;
+ background-color:#d8d0b7!important;
+ background-image:
+  linear-gradient(90deg,rgba(26,35,18,.20) 0%,rgba(255,247,229,.08) 37%,rgba(255,247,229,.64) 66%,rgba(255,247,229,.76) 100%),
+  url("https://images.unsplash.com/photo-1761919237058-2d502839698a?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=88&w=3000&h=1800")!important;
+ background-position:center,center 56%!important;
+ background-size:cover,cover!important;background-repeat:no-repeat!important;
+}
+#introScreen.home-cover:before{display:none!important}
+#introScreen.home-cover .entry-art.statue-stage{
+ left:0%!important;top:-6%!important;right:auto!important;bottom:-2%!important;
+ width:59%!important;height:112%!important;min-height:0!important;
+ overflow:visible!important;z-index:4!important;
+ filter:drop-shadow(0 28px 34px rgba(27,25,16,.38))!important;
+}
+#introScreen.home-cover .entry-art.statue-stage:before{
+ left:18%!important;top:15%!important;width:68%!important;height:72%!important;
+ border-radius:48% 48% 0 0!important;
+ background:linear-gradient(145deg,rgba(62,83,39,.32),rgba(79,94,49,.20))!important;
+ border:1.5px solid rgba(218,184,111,.68)!important;
+ box-shadow:0 12px 40px rgba(34,40,22,.12)!important;
+}
+#introScreen.home-cover #marbleBust3D.hero-statue,
+#introScreen.home-cover #greekMarbleModel{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-height:0!important;display:block!important;visibility:visible!important;
+ background:transparent!important;--poster-color:transparent!important;
+}
+#introScreen.home-cover #greekMarbleModel{--poster-color:transparent!important}
+#introScreen.home-cover .entry-copy{
+ right:5%!important;top:20%!important;width:46%!important;max-width:760px!important;
+ z-index:9!important;
+}
+#introScreen.home-cover .entry-copy h1{ text-shadow:0 3px 20px rgba(255,249,235,.72)!important }
+#introScreen.home-cover .entry-copy>p{color:#514b3e!important;text-shadow:0 2px 12px rgba(255,249,235,.9)!important}
+#introScreen.home-cover .entry-kicker{color:#35491f!important}
+#introScreen.home-cover .entry-stats{background:rgba(255,250,239,.91)!important;backdrop-filter:blur(14px)!important}
+@media(max-width:900px){
+ #introScreen.home-cover{min-height:980px!important;height:980px!important;background-position:center,48% center!important}
+ #introScreen.home-cover .entry-art.statue-stage{left:-3%!important;top:18%!important;width:66%!important;height:84%!important}
+ #introScreen.home-cover .entry-copy{top:18%!important;right:4%!important;width:53%!important}
+}
+@media(max-width:600px){
+ #introScreen.home-cover{min-height:1050px!important;height:1050px!important;background-position:center,44% center!important}
+ #introScreen.home-cover .entry-art.statue-stage{left:-9%!important;top:46%!important;width:104%!important;height:57%!important}
+ #introScreen.home-cover .entry-copy{top:17%!important;right:5%!important;width:90%!important}
 }
 </style></body></html>
