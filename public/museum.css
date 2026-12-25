@@ -1060,3 +1060,42 @@ body[data-page="quiz"] .quiz-hero{
   body[data-page="quiz"] .quiz-hero{background-position:62% center!important}
   body[data-page="commanders"] .commanders-hero{background-position:60% center}
 }
+
+
+/* 2026-12-25 — distinct, full-bleed historical photography for the four era cards.
+   Images remain sharp, cover the whole card and receive a restrained contrast layer. */
+body[data-page="home"] .era-card.era-ancient:before{
+  background-image:linear-gradient(0deg,#29251f9c 0%,#29251f16 76%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Persepolis_Tachara_palace_relief.jpg")!important;
+  background-size:cover!important;background-position:center 48%!important;filter:saturate(.92) brightness(.9)!important;
+}
+body[data-page="home"] .era-card.era-medieval:before{
+  background-image:linear-gradient(0deg,#29251f9c 0%,#29251f16 76%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Jameh_mosque_Isfahan.jpg")!important;
+  background-size:cover!important;background-position:center 44%!important;filter:saturate(.92) brightness(.9)!important;
+}
+body[data-page="home"] .era-card.era-modern:before{
+  background-image:linear-gradient(0deg,#29251f9c 0%,#29251f16 76%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Golestan_Palace%2C_Tehran%2C_Iran_%2853757253682%29.jpg")!important;
+  background-size:cover!important;background-position:center 42%!important;filter:saturate(.92) brightness(.9)!important;
+}
+body[data-page="home"] .era-card.era-now:before{
+  background-image:linear-gradient(0deg,#29251f9c 0%,#29251f16 76%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Tehran_Azadi_Tower.jpg")!important;
+  background-size:cover!important;background-position:center 52%!important;filter:saturate(.92) brightness(.9)!important;
+}
+body[data-page="home"] .era-card:after{
+  background:linear-gradient(0deg,#29251fdf 0%,#29251f48 52%,#29251f08 100%)!important;
+}
+body[data-page="home"] .era-card:hover:before{filter:saturate(1.05) brightness(1)!important}
+.image-credit-note{margin:16px 2px 0;color:#887e70;font-size:10px;line-height:2}
+.image-credit-note a{color:#a85d2b;text-decoration:underline;text-underline-offset:3px}
+body[data-page="commanders"] .commanders-hero{
+  background-image:linear-gradient(90deg,#29251f38 0%,#29251fc9 68%,#29251ff0 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Iran-Iraq_War_memorial_at_Behesht_Zahra_%282%29.jpg")!important;
+  background-size:cover!important;background-position:center 42%!important;
+}
+body[data-page="commanders"] .commanders-hero:after{
+  background:linear-gradient(90deg,#29251f12 0%,#29251f30 40%,#29251f70 100%),linear-gradient(0deg,#29251f22,transparent 55%)!important;
+}
+body[data-page="commanders"] .ch-image-credit{position:absolute;z-index:3;left:clamp(22px,6vw,90px);bottom:18px;color:#f4eadb;font-size:9px;opacity:.82}
+body[data-page="commanders"] .ch-image-credit:hover{opacity:1;text-decoration:underline}
+@media(max-width:720px){
+  body[data-page="home"] .era-card:before{background-position:center!important}
+  body[data-page="commanders"] .commanders-hero{background-position:58% center!important}
+}
