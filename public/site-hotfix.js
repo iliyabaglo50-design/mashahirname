@@ -12,8 +12,9 @@ if(grid){
   const target=ordered[Math.max(0,Math.min(ordered.length-1,current+step))];
   target?.el.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});
  };
- document.querySelector('#carouselNext')?.addEventListener('click',()=>move(1));
- document.querySelector('#carouselPrev')?.addEventListener('click',()=>move(-1));
+ const next=document.querySelector('#carouselNext'),prev=document.querySelector('#carouselPrev');
+ if(next){const fresh=next.cloneNode(true);next.replaceWith(fresh);fresh.addEventListener('click',()=>move(1))}
+ if(prev){const fresh=prev.cloneNode(true);prev.replaceWith(fresh);fresh.addEventListener('click',()=>move(-1))}
 }
 /* Make archive pagination resilient to touch/click bubbling and stale focus. */
 document.addEventListener('click',event=>{
