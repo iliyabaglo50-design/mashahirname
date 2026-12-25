@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://mashahirname.iliyabaglo50.workers.dev/sitemap.xml
