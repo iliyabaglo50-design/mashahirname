@@ -16,3 +16,7 @@
 .archive-page-btn{position:relative;z-index:21;pointer-events:auto!important;touch-action:manipulation}
 .person-photo img,.detail-image img,.cc-portrait img,.detail-portrait img{background:#d7d0c3;object-fit:cover}
 @media(max-width:720px){#introScreen.home-cover{background-position:center!important}}
+
+/* Keep archive navigation above the floating museum dock and full-width in the grid. */
+.people-grid>.archive-pagination{grid-column:1/-1;width:100%;z-index:10020;position:relative;padding:34px 0 110px;isolation:isolate}
+.people-grid>.archive-pagination .archive-page-btn{z-index:10021;position:relative;background:#f3f0e9;pointer-events:auto!important}
