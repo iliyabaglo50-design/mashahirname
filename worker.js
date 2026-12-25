@@ -49,10 +49,16 @@ export default {
           await env.DB.prepare("INSERT INTO quiz_attempts (id,display_name,score,total_questions,status,started_at) VALUES (?, ?, 0, 8, 'started', datetime('now')) ON CONFLICT(id) DO UPDATE SET display_name=excluded.display_name").bind(sessionId,displayName).run();
           return json({ ok: true }, 201, { "cache-control": "no-store" });
         }
+        if (action === "cancel") {
+          await env.DB.prepare("DELETE FROM quiz_attempts WHERE id=? AND status='started'").bind(sessionId).run();
+          return json({ ok: true, cancelled: true }, 200, { "cache-control": "no-store" });
+        }
         if (action === "complete") {
-          const score = Math.max(0,Math.min(24,Math.trunc(Number(body.score)||0)));
+          const score = Math.max(0,Math.min(27,Math.trunc(Number(body.score)||0)));
           const total = Math.max(1,Math.min(8,Math.trunc(Number(body.total_questions)||8)));
-          const result = await env.DB.prepare("UPDATE quiz_attempts SET display_name=?,score=?,total_questions=?,status='completed',completed_at=datetime('now') WHERE id=? AND status='started'").bind(displayName,score,total,sessionId).run();
+          const discipline = Math.max(0,Math.min(1,Number(body.discipline_bonus)||0));
+          const answered = Math.max(0,Math.min(total,Math.trunc(Number(body.answered)||0)));
+          const result = await env.DB.prepare("UPDATE quiz_attempts SET display_name=?,score=?,total_questions=?,answered_questions=?,discipline_bonus=?,status='completed',completed_at=datetime('now') WHERE id=? AND status='started'").bind(displayName,score,total,answered,discipline,sessionId).run();
           if (!result.meta?.changes) return json({ error: "Attempt not found or already completed" }, 409);
           return json({ ok: true }, 200, { "cache-control": "no-store" });
         }
