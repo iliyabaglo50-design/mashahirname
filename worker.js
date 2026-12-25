@@ -2,7 +2,7 @@ const json = (data, status = 200, extraHeaders = {}) => new Response(JSON.string
   status,
   headers: {
     "content-type": "application/json; charset=utf-8",
-    "cache-control": "public, max-age=60",
+    "cache-control": "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
     "access-control-allow-origin": "*",
     ...extraHeaders
   }
@@ -16,7 +16,7 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { headers: {
         "access-control-allow-origin": "*",
-        "access-control-allow-methods": "GET, OPTIONS",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
         "access-control-allow-headers": "content-type"
       }});
     }
