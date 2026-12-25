@@ -1099,3 +1099,37 @@ body[data-page="commanders"] .ch-image-credit:hover{opacity:1;text-decoration:un
   body[data-page="home"] .era-card:before{background-position:center!important}
   body[data-page="commanders"] .commanders-hero{background-position:58% center!important}
 }
+
+
+/* 2026-12-25 — enforce visible editorial photography and eliminate invalid image variables. */
+body[data-page="home"] .era-card.era-ancient:before{
+ background-image:linear-gradient(0deg,rgba(24,28,20,.78),rgba(24,28,20,.08)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Persepolis_Tachara_palace_relief.jpg")!important;
+ background-size:cover!important;background-position:center 48%!important;opacity:1!important;
+}
+body[data-page="home"] .era-card.era-medieval:before{
+ background-image:linear-gradient(0deg,rgba(24,28,20,.78),rgba(24,28,20,.08)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Jameh_mosque_Isfahan.jpg")!important;
+ background-size:cover!important;background-position:center 48%!important;opacity:1!important;
+}
+body[data-page="home"] .era-card.era-modern:before{
+ background-image:linear-gradient(0deg,rgba(24,28,20,.78),rgba(24,28,20,.08)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Golestan_Palace%2C_Tehran%2C_Iran_%2853757253682%29.jpg")!important;
+ background-size:cover!important;background-position:center 48%!important;opacity:1!important;
+}
+body[data-page="home"] .era-card.era-now:before{
+ background-image:linear-gradient(0deg,rgba(24,28,20,.78),rgba(24,28,20,.08)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Tehran_Azadi_Tower.jpg")!important;
+ background-size:cover!important;background-position:center 48%!important;opacity:1!important;
+}
+body[data-page="home"] .commanders-feature .cf-image{
+ background-image:linear-gradient(0deg,rgba(25,27,21,.14),rgba(25,27,21,.14)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Iran-Iraq_War_memorial_at_Behesht_Zahra_%282%29.jpg")!important;
+ background-size:cover!important;background-position:center 42%!important;min-height:360px!important;
+}
+body[data-page="commanders"] .commanders-hero{
+ background-image:linear-gradient(90deg,rgba(28,30,23,.18) 0%,rgba(28,30,23,.68) 68%,rgba(28,30,23,.88) 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Iran-Iraq_War_memorial_at_Behesht_Zahra_%282%29.jpg")!important;
+ background-size:cover!important;background-position:center 42%!important;
+}
+body[data-page="eras"] .period-tile:before{
+ background:var(--tile-image) center/cover no-repeat!important;
+ filter:saturate(.95) brightness(.9)!important;
+}
+body[data-page="eras"] .period-tile:after{
+ background:linear-gradient(0deg,rgba(25,27,21,.86),rgba(25,27,21,.08) 80%)!important;
+}
