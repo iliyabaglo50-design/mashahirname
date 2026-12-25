@@ -1,0 +1,18 @@
+/* Final visual overrides: loaded after legacy inline theme blocks. */
+#introScreen.home-cover{
+  background:#f4efdf!important;
+  background-image:radial-gradient(ellipse at 78% 42%,#fffaf0 0%,#f4efdf 58%,#e8dfcb 100%)!important;
+}
+#introScreen.home-cover:before,#introScreen.home-cover:after,
+#introScreen.home-cover .entry-leaf{display:none!important;content:none!important}
+#introScreen.home-cover .entry-art.statue-stage{background:transparent!important;background-image:none!important;filter:drop-shadow(0 22px 24px rgba(48,38,22,.18))!important}
+#introScreen.home-cover .entry-art.statue-stage:before{display:none!important;content:none!important}
+#introScreen.home-cover #greekMarbleModel{background:transparent!important;--poster-color:transparent!important}
+#introScreen.home-cover #greekStatueFallback{display:none!important}
+.period-tile:before,.era-card:before{background-color:#494638!important;background-repeat:no-repeat!important;background-position:center!important;background-size:cover!important;opacity:1!important}
+.period-tile{background-color:#494638!important}
+.period-tile:after{background:linear-gradient(0deg,rgba(16,17,15,.94),rgba(16,17,15,.08) 88%)!important}
+.archive-pagination{position:relative;z-index:20;isolation:isolate}
+.archive-page-btn{position:relative;z-index:21;pointer-events:auto!important;touch-action:manipulation}
+.person-photo img,.detail-image img,.cc-portrait img,.detail-portrait img{background:#d7d0c3;object-fit:cover}
+@media(max-width:720px){#introScreen.home-cover{background-position:center!important}}
