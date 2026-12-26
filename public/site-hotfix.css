@@ -21,3 +21,7 @@
 /* Keep archive navigation above the floating museum dock and full-width in the grid. */
 .people-grid>.archive-pagination{grid-column:1/-1;width:100%;z-index:10020;position:relative;padding:34px 0 110px;isolation:isolate}
 .people-grid>.archive-pagination .archive-page-btn{z-index:10021;position:relative;background:#f3f0e9;pointer-events:auto!important}
+
+/* Performance: skip layout and paint work for off-screen archive cards. */
+.person-card,.museum-slide,.period-tile,.era-card{content-visibility:auto;contain-intrinsic-size:320px 420px}
+.person-photo img,.museum-slide-image img,.cc-portrait img{content-visibility:auto}
