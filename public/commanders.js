@@ -6,20 +6,10 @@ const portraitCache=new Map();
 function portraitFor(name){
  if(portraitCache.has(name))return portraitCache.get(name);
  const task=(async()=>{
-  const searches=[name];
-  for(const search of searches){
-   try{
-    const r=await fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(search)+'&language=fa&uselang=fa&format=json&origin=*');
-    if(!r.ok)continue;const d=await r.json();const item=d.search?.find(x=>x.description||x.label);
-    if(!item?.id)continue;
-    const q=await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+item.id+'&props=claims&format=json&origin=*');
-    if(!q.ok)continue;const entity=(await q.json()).entities?.[item.id];
-    const file=entity?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
-    if(file)return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file);
-   }catch{}
-  }
-  try{const r=await fetch('https://fa.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name));if(r.ok){const d=await r.json();if(d?.thumbnail?.source)return d.thumbnail.source}}catch{}
-  return null;
+  try{
+   const r=await fetch('https://fa.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name),{headers:{Accept:'application/json'}});
+   if(!r.ok)return null;const d=await r.json();return d?.thumbnail?.source||null;
+  }catch{return null}
  })();
  portraitCache.set(name,task);return task;
 }
@@ -27,7 +17,7 @@ function hydratePortraits(root=document){
  root.querySelectorAll('[data-portrait-name]').forEach(async el=>{
   const name=el.dataset.portraitName,src=await portraitFor(name);
   if(src&&!el.querySelector('img')){
-   const img=document.createElement('img');img.src=src;img.alt='پرترهٔ '+name;img.loading='lazy';img.decoding='async';
+   const img=document.createElement('img');img.src=src;img.alt='پرترهٔ '+name;img.loading='lazy';img.decoding='async';img.fetchPriority='low';
    img.onerror=()=>{img.remove();el.classList.add('portrait-unavailable')};el.prepend(img);
   }
  });
