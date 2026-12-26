@@ -45,6 +45,7 @@ document.addEventListener('error',async event=>{
  const img=event.target;if(!(img instanceof HTMLImageElement))return;
  const host=img.closest('.person-photo,.museum-slide-image,.detail-image,.cc-portrait,.detail-portrait');
  if(!host||img.dataset.museumFallback==='1')return;
+ if(img.dataset.museumFallback==='2'){img.dataset.museumFallback='1';img.src='portrait-placeholder.svg';img.alt=(img.alt||'تصویر شخصیت')+' · تصویر جایگزین';host.classList.add('image-fallback');return}
  img.dataset.museumFallback='1';
  const id=host.closest('[data-person]')?.dataset.person;
  const p=people.find(x=>x.id===id)||people.find(x=>x.name===img.alt?.replace(/^پرترهٔ /,''));
