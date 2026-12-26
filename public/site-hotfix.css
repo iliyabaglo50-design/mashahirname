@@ -7,7 +7,8 @@
 #introScreen.home-cover .entry-leaf{display:none!important;content:none!important}
 #introScreen.home-cover .entry-art.statue-stage{background:transparent!important;background-image:none!important;filter:drop-shadow(0 22px 24px rgba(48,38,22,.18))!important}
 #introScreen.home-cover .entry-art.statue-stage:before{display:none!important;content:none!important}
-#introScreen.home-cover #greekMarbleModel{background:transparent!important;--poster-color:transparent!important}
+#introScreen.home-cover #greekMarbleModel{background:transparent!important;--poster-color:transparent!important;filter:sepia(.28) saturate(.76) hue-rotate(-7deg) brightness(.99) contrast(1.035)!important}
+#introScreen.home-cover #marbleBust3D model-viewer{filter:sepia(.28) saturate(.76) hue-rotate(-7deg) brightness(.99) contrast(1.035)!important}
 #introScreen.home-cover #greekStatueFallback{display:none!important}
 .period-tile:before,.era-card:before{background-color:#494638!important;background-repeat:no-repeat!important;background-position:center!important;background-size:cover!important;opacity:1!important}
 .period-tile{background-color:#494638!important}
