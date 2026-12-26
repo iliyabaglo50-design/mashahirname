@@ -3,7 +3,10 @@ const data=window.MSH_COMMANDERS||[],$=s=>document.querySelector(s),esc=s=>Strin
 const grid=$('#commanderGrid'),search=$('#commanderSearch'),branch=$('#branchFilter'),sort=$('#sortFilter'),count=$('#commanderCount'),detail=$('#commanderDetail');
 let active=null;
 const portraitCache=new Map();
+// تصاویر این دو پرونده به‌دلیل اشتباه بودن انتساب، عمداً نمایش داده نمی‌شوند.
+const portraitsDisabled=new Set(['علی هاشمی','عبدالله اسکندری']);
 function portraitFor(name){
+ if(portraitsDisabled.has(name))return Promise.resolve(null);
  if(portraitCache.has(name))return portraitCache.get(name);
  const task=(async()=>{
   try{
