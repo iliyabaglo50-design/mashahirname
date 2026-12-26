@@ -15,8 +15,43 @@ const events=[
 const imageFor=(p)=>p.image||'portrait-placeholder.svg';
 function personCard(p,i){const intro=String(p.bio||'').replace(/\\n/g,' ').replace(/\\s+/g,' ').trim();const expanded=[p.summary||'',intro].filter(Boolean).join(' ');const description=expanded.length>360?expanded.slice(0,357).replace(/\\s+\\S*$/,'')+'…':expanded;return '<article class="person-card" data-person="'+esc(p.id)+'" tabindex="0" role="button"><div class="person-photo"><img loading="lazy" src="'+esc(imageFor(p))+'" alt="'+esc(p.name)+'"></div><small>'+esc(p.area||p.topic||'تاریخ')+' · '+esc(p.period||'')+'</small><h3>'+esc(p.name)+'</h3><p>'+esc(description)+'</p><div class="years">'+esc(p.years||'')+'</div></article>'}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-/* Replace failed remote portraits with the local museum placeholder instead of showing an empty image box. */
-document.addEventListener('error',event=>{const img=event.target;if(!(img instanceof HTMLImageElement))return;const host=img.closest('.person-photo,.museum-slide-image,.detail-image,.cc-portrait,.detail-portrait');if(!host||img.dataset.museumFallback==='1')return;img.dataset.museumFallback='1';img.src='portrait-placeholder.svg';img.alt=(img.alt||'تصویر شخصیت')+' · تصویر جایگزین';host.classList.add('image-fallback');},true);
+/* Resolve broken portrait URLs against Wikipedia/Wikidata before using a neutral placeholder. */
+const portraitLookups=new Map();
+async function resolvePortrait(p){
+ if(!p)return '';
+ const key=p.id||p.name;
+ if(portraitLookups.has(key))return portraitLookups.get(key);
+ const task=(async()=>{
+  const titles=[String(p.en||'').split(/[·|]/)[0].trim(),String(p.name||'').trim()].filter(Boolean);
+  for(const lang of ['en','fa'])for(const title of titles){
+   try{const r=await fetch('https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title),{headers:{Accept:'application/json'}});if(r.ok){const d=await r.json();if(d?.thumbnail?.source)return d.thumbnail.source}}catch{}
+  }
+  for(const search of titles){
+   try{
+    const r=await fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(search)+'&language=fa&uselang=fa&format=json&origin=*');
+    if(!r.ok)continue;const d=await r.json();const item=d.search?.find(x=>x.description||x.label);
+    if(!item?.id)continue;
+    const q=await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+item.id+'&props=claims&format=json&origin=*');
+    if(!q.ok)continue;const entity=(await q.json()).entities?.[item.id];
+    const file=entity?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+    if(file)return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file);
+   }catch{}
+  }
+  return '';
+ })();
+ portraitLookups.set(key,task);return task;
+}
+document.addEventListener('error',async event=>{
+ const img=event.target;if(!(img instanceof HTMLImageElement))return;
+ const host=img.closest('.person-photo,.museum-slide-image,.detail-image,.cc-portrait,.detail-portrait');
+ if(!host||img.dataset.museumFallback==='1')return;
+ img.dataset.museumFallback='1';
+ const id=host.closest('[data-person]')?.dataset.person;
+ const p=people.find(x=>x.id===id)||people.find(x=>x.name===img.alt?.replace(/^پرترهٔ /,''));
+ const recovered=await resolvePortrait(p);
+ if(recovered){img.src=recovered;img.dataset.museumFallback='2';return}
+ img.src='portrait-placeholder.svg';img.alt=(img.alt||'تصویر شخصیت')+' · تصویر جایگزین';host.classList.add('image-fallback');
+},true);
 function footer(){return '<footer class="site-footer"><div class="footer-top"><div><div class="footer-brand">مشاهیرنامه</div><div class="eyebrow">THE LIVING HISTORY MUSEUM</div></div><p class="footer-description">موزه‌ای دیجیتال برای روایت زندگی شخصیت‌ها، رویدادها و میراث تمدنی ایران و جهان؛ با اتاق‌های تاریخی، آرشیو تصویری، گاه‌شمار و روایت‌های چندرسانه‌ای.</p></div><div class="footer-links"><a href="eras.html">دوره‌های تاریخی</a><a href="people.html">شخصیت‌ها</a><a href="quiz.html">آزمون و جوایز</a><a href="commanders.html">فرماندهان شهید</a><a href="timeline.html">گاه‌شمار</a><a href="atlas.html">اطلس تاریخی</a><a href="gallery.html">نگارخانه</a><a href="documentary.html">مستندها</a><a href="about.html">درباره موزه</a></div><div class="footer-bottom"><span>© MASHAHIRNAMEH</span><span>HISTORY · MEMORY · CIVILIZATION</span></div></footer>'}
 function setupShell(){const nav=$('#mainNav');const btn=$('#navMenu');btn?.addEventListener('click',()=>nav?.classList.toggle('open'));$$('.main-nav a').forEach(a=>a.addEventListener('click',()=>nav?.classList.remove('open')));const header=$('.masthead'),line=$('#readline');const tick=()=>{header?.classList.toggle('solid',scrollY>45);if(line){const max=document.documentElement.scrollHeight-innerHeight;line.style.width=(max>0?scrollY/max*100:0)+'%'}};addEventListener('scroll',tick,{passive:true});tick();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));}
 function shell(){const header='<div id="readline"></div><header class="masthead"><div class="mast-inner"><a class="brand" href="index.html"><span class="brand-seal"><span>م</span></span><span class="brand-text">مشاهیرنامه<small>THE LIVING MUSEUM</small></span></a><nav class="main-nav" id="mainNav"><a href="eras.html">سفر در زمان</a><a href="people.html">شخصیت‌ها</a><a href="timeline.html">گاه‌شمار</a><a href="atlas.html">اطلس</a><a href="gallery.html">نگارخانه</a><a href="quotes.html">جملات بزرگان</a><a href="documentary.html">مستند و روایت</a><a href="tips.html">راهنمای موزه</a><a href="about.html">درباره موزه</a></nav><div class="nav-actions"><a class="nav-search" href="search.html">جست‌وجو ↗</a><button class="nav-menu" id="navMenu" aria-label="منو">☰</button></div></div></header>';document.body.insertAdjacentHTML('afterbegin',header);document.body.insertAdjacentHTML('beforeend',footer());setupShell()}
