@@ -1167,7 +1167,21 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
     <div class="entry-links"><a href="people.html">شخصیت‌ها</a><a href="commanders.html">فرماندهان شهید</a><a href="timeline.html">دوره‌های تاریخی</a><a href="quotes.html">جملات بزرگان</a><a href="quiz.html">آزمون</a><a href="gallery.html">نگارخانه</a><a href="about.html">درباره ما</a></div>
     <a class="entry-search" href="search.html" aria-label="جست‌وجو">⌕</a>
   </nav>
-  <div class="entry-art statue-stage" aria-label="تندیس سه‌بعدی مرمرین مردانه در حال چرخش ۳۶۰ درجه"><div id="marbleBust3D" class="hero-statue" role="img" aria-label="تندیس مرمرین مردانه با ریش و موهای مجعد"><img id="greekStatueFallback" src="" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><model-viewer id="greekMarbleModel" data-model-src="https://cdn.mint.gg/owned-artifacts/4cd2e53549286fb502c72d0f327215a2abbc44b82d0bdcc2a65cb2b6e12c47df" alt="Classical Marble Bust of a bearded man" camera-controls camera-orbit="0deg 75deg 3.0m" camera-target="0m 0.4m 0m" field-of-view="30deg" exposure="1.2" shadow-intensity="1.2" environment-image="neutral" interaction-prompt="none" loading="eager" reveal="auto" style="position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent;--poster-color:transparent"></model-viewer></div></div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
+  <div class="entry-art statue-stage msh-rotunda-stage" aria-label="تالار کلاسیک با ستون‌های سنگی و کرهٔ فلزی چرخان">
+  <div class="msh-rotunda-halo" aria-hidden="true"></div>
+  <div class="msh-rotunda-column msh-column-left" aria-hidden="true"><i class="msh-col-cap"></i><i class="msh-col-shaft"></i><i class="msh-col-base"></i></div>
+  <div class="msh-rotunda-column msh-column-right" aria-hidden="true"><i class="msh-col-cap"></i><i class="msh-col-shaft"></i><i class="msh-col-base"></i></div>
+  <div class="msh-globe-pedestal" aria-hidden="true"><i></i><b></b></div>
+  <div class="msh-globe-wrap" role="img" aria-label="کرهٔ فلزی با خطوط طول و عرض جغرافیایی، در حال چرخش کامل ۳۶۰ درجه">
+    <div class="msh-globe">
+      <span class="msh-globe-lat msh-lat-one"></span><span class="msh-globe-lat msh-lat-two"></span>
+      <span class="msh-globe-lon msh-lon-one"></span><span class="msh-globe-lon msh-lon-two"></span>
+      <span class="msh-globe-meridian"></span><span class="msh-globe-continent msh-continent-one"></span><span class="msh-globe-continent msh-continent-two"></span>
+    </div>
+    <span class="msh-globe-orbit"></span>
+  </div>
+  <div class="msh-rotunda-floor" aria-hidden="true"></div>
+</div><div class="entry-leaf entry-leaf-left"></div><div class="entry-leaf entry-leaf-right"></div>
   <div class="entry-copy"><div class="entry-kicker"><span>▥</span><i></i> دانشنامه‌ای برای شناخت بزرگان، تاریخ و اندیشه <i></i></div>
     <h1>مشاهیر<span>نامه</span></h1>
     <p>مرجع جامع برای زندگی‌نامهٔ بزرگان، فرماندهان شهید، دوره‌های تاریخی<br>و جملات ماندگار اندیشمندان جهان</p>
@@ -1413,4 +1427,44 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
  #introScreen.home-cover .entry-art.statue-stage{left:-9%!important;top:46%!important;width:104%!important;height:57%!important}
  #introScreen.home-cover .entry-copy{top:17%!important;right:5%!important;width:90%!important}
 }
-</style><link rel="stylesheet" href="site-hotfix.css?v=20261226-1"><script src="site-hotfix.js"></script></body></html>
+</style><link rel="stylesheet" href="site-hotfix.css?v=20261226-1"><script src="site-hotfix.js"></script>
+<style id="msh-rotating-classical-rotunda">
+/* A bright classical museum rotunda; the central brass globe completes a 360° turn. */
+#introScreen.home-cover .entry-art.msh-rotunda-stage{
+ position:absolute!important;left:0!important;top:7%!important;right:auto!important;bottom:0!important;
+ width:55%!important;height:93%!important;min-height:0!important;overflow:hidden!important;
+ display:block!important;visibility:visible!important;opacity:1!important;z-index:3!important;
+ pointer-events:none!important;transform:none!important;filter:none!important;background:transparent!important;
+}
+.msh-rotunda-halo{position:absolute;left:13%;top:12%;width:74%;height:68%;border:1px solid rgba(183,139,65,.4);border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(255,251,237,.18),rgba(115,128,73,.10));box-shadow:inset 0 0 65px rgba(255,255,255,.2),0 0 70px rgba(174,132,55,.12)}
+.msh-rotunda-column{position:absolute;top:13%;height:70%;width:17%;z-index:2;filter:drop-shadow(0 17px 13px rgba(54,44,25,.22))}
+.msh-column-left{left:10%}.msh-column-right{right:10%}
+.msh-rotunda-column i{position:absolute;display:block}
+.msh-col-shaft{left:17%;right:17%;top:14%;height:76%;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#8b7959 0%,#e8dcc0 15%,#fff5dc 34%,#b5a17c 55%,#f4e7c9 78%,#85714f 100%);box-shadow:inset 5px 0 8px #fff8e4a8,inset -5px 0 8px #64533845}
+.msh-col-shaft:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9%,rgba(112,91,58,.23) 10%,transparent 12%,transparent 18%);opacity:.7}
+.msh-col-cap{left:4%;right:4%;top:7%;height:10%;background:linear-gradient(180deg,#fff4d8,#b59a68 45%,#f8ebca 70%,#92764a);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);border-radius:4px}
+.msh-col-cap:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 12%,#8d744c55 13% 15%,transparent 16% 25%)}
+.msh-col-base{left:0;right:0;bottom:5%;height:10%;background:linear-gradient(180deg,#f7e9c9,#a98e5d 48%,#f7e8c6);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
+.msh-globe-wrap{position:absolute;z-index:5;left:50%;top:28%;width:clamp(170px,22vw,310px);aspect-ratio:1;transform:translateX(-50%);perspective:900px;filter:drop-shadow(0 24px 23px rgba(53,42,21,.28))}
+.msh-globe{position:absolute;inset:5%;border-radius:50%;overflow:hidden;transform-style:preserve-3d;animation:mshGlobeTurn 24s linear infinite;background:radial-gradient(circle at 31% 25%,#fff0c5 0,#d9bd7d 13%,#9b773c 46%,#4c4029 82%,#2b291f 100%);border:2px solid #8e6d37;box-shadow:inset -22px -12px 30px #1e1b14a6,inset 13px 10px 24px #fff1c17d,0 0 0 5px #c5a15e44,0 0 28px #d2a95655}
+.msh-globe:before{content:"";position:absolute;inset:-4%;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 17%,#f7e5b7a0 17.5% 18%,transparent 18.5% 34%);transform:rotate(-8deg);opacity:.7}
+.msh-globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(105deg,transparent 35%,#fff1c12b 48%,transparent 64%),radial-gradient(ellipse at 70% 76%,#17170f55,transparent 55%)}
+.msh-globe-lat,.msh-globe-lon,.msh-globe-meridian,.msh-globe-continent{position:absolute;display:block;pointer-events:none}
+.msh-globe-lat{left:2%;width:96%;height:31%;border:1px solid #f4dfae9c;border-radius:50%}
+.msh-lat-one{top:34%}.msh-lat-two{top:18%;height:64%}
+.msh-globe-lon{top:-3%;left:25%;width:50%;height:106%;border:1px solid #f4dfae9c;border-radius:50%}
+.msh-lon-two{left:7%;width:86%}
+.msh-globe-meridian{inset:-7% 15%;border:2px solid #f5d58bba;border-radius:50%;transform:rotate(24deg)}
+.msh-globe-continent{z-index:2;background:linear-gradient(135deg,#7f8a56,#3e593c 65%,#263d2d);opacity:.92;filter:drop-shadow(1px 2px 1px #211b13a8)}
+.msh-continent-one{left:22%;top:25%;width:27%;height:35%;border-radius:54% 37% 48% 28%;clip-path:polygon(38% 0,80% 8%,100% 36%,77% 51%,83% 75%,53% 100%,35% 77%,20% 62%,0 37%,19% 23%)}
+.msh-continent-two{right:15%;top:48%;width:28%;height:32%;border-radius:45% 60% 40% 55%;clip-path:polygon(20% 0,76% 10%,100% 38%,78% 58%,88% 83%,45% 100%,28% 73%,0 49%)}
+.msh-globe-orbit{position:absolute;inset:-3% -9%;border:2px solid #bd9654b8;border-radius:50%;transform:rotate(-24deg) scaleY(.38);box-shadow:0 0 9px #fff0c055}
+.msh-globe-pedestal{position:absolute;z-index:4;left:50%;top:70%;width:24%;height:19%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 15px 10px #493b2455)}
+.msh-globe-pedestal i{width:75%;height:35%;border-radius:50%;background:linear-gradient(90deg,#71512b,#e5c27d 28%,#8d6936 55%,#f0d18b 80%,#654a28);border:1px solid #9a773e}
+.msh-globe-pedestal b{width:100%;height:65%;background:linear-gradient(90deg,#76552e,#e4c27e 24%,#a27a3e 55%,#f4d99b 82%,#76552e);clip-path:polygon(17% 0,83% 0,100% 100%,0 100%);border-bottom:5px solid #73532c}
+.msh-rotunda-floor{position:absolute;left:4%;right:4%;bottom:7%;height:9%;border-radius:50%;background:radial-gradient(ellipse,#66533748 0%,#9c7d4630 40%,transparent 72%);border-top:2px solid #b8965b77}
+@keyframes mshGlobeTurn{from{transform:rotateY(0deg) rotateZ(-4deg)}to{transform:rotateY(360deg) rotateZ(-4deg)}}
+@media(max-width:900px){#introScreen.home-cover .entry-art.msh-rotunda-stage{left:-3%!important;top:23%!important;width:62%!important;height:77%!important}.msh-globe-wrap{top:31%;width:clamp(160px,28vw,250px)}}
+@media(max-width:600px){#introScreen.home-cover .entry-art.msh-rotunda-stage{left:-3%!important;top:48%!important;width:106%!important;height:51%!important}.msh-rotunda-column{top:8%;height:77%;width:18%}.msh-column-left{left:5%}.msh-column-right{right:5%}.msh-globe-wrap{top:19%;width:min(48vw,205px)}.msh-globe-pedestal{top:65%}.msh-rotunda-halo{top:3%;height:85%}.msh-rotunda-floor{bottom:4%}}
+@media(prefers-reduced-motion:reduce){.msh-globe{animation:none}}
+</style></body></html>
