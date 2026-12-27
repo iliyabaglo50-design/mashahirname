@@ -53,3 +53,51 @@ body{background:#fbf2e4!important;color:var(--ref-ink)!important}
 .reference-quote-card a{background:#e9ad35;color:#34230d;padding:10px 15px;border-radius:24px;font-size:11px;font-weight:800;align-self:flex-start}
 @media(max-width:900px){#introScreen.home-cover{height:650px!important;min-height:650px!important}#introScreen.home-cover .entry-copy{right:12%!important;width:57%!important;top:27%!important}#introScreen.home-cover .entry-art{width:45%!important;height:65%!important}.reference-military-grid{grid-template-columns:1fr 1.3fr}.reference-quote-card{grid-column:1/-1;min-height:180px}.reference-card-stack{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,160px)}}
 @media(max-width:620px){#introScreen.home-cover{height:700px!important;min-height:700px!important}#introScreen.home-cover .entry-nav{height:auto!important;min-height:60px!important;padding:8px 12px!important;flex-wrap:wrap!important;gap:8px!important}#introScreen.home-cover .entry-brand{order:3}#introScreen.home-cover .entry-brand b{font-size:18px!important}#introScreen.home-cover .entry-links{order:4;flex-basis:100%;overflow-x:auto;justify-content:flex-start;padding:4px 0}#introScreen.home-cover .entry-links a{font-size:10px!important}#introScreen.home-cover .entry-search{order:1;width:36px;height:36px}#introScreen.home-cover .entry-copy{top:25%!important;right:6%!important;width:88%!important}#introScreen.home-cover .entry-copy h1{font-size:clamp(52px,13vw,74px)!important}#introScreen.home-cover .entry-copy>p{font-size:12px!important;max-width:90%}#introScreen.home-cover .entry-art{width:68%!important;height:42%!important;left:-9%!important;opacity:.92!important;background-position:center 32%!important}#introScreen.home-cover .entry-actions{margin-top:16px!important;gap:8px!important}#introScreen.home-cover .entry-actions a{height:44px!important;padding:0 15px!important;font-size:11px!important}.reference-section-heading{display:block;text-align:center}.reference-more{display:inline-block;margin-top:12px}.reference-military-grid{grid-template-columns:1fr}.reference-card-feature{min-height:280px}.reference-card-stack{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,150px)}.reference-quote-card{grid-column:auto;min-height:180px}}
+
+/* Homepage rebuilt to follow the supplied museum layout */
+#introScreen.home-cover{height:clamp(690px,49vw,850px)!important;min-height:690px!important;max-height:850px!important;position:relative!important;overflow:hidden!important;background-position:center!important}
+#introScreen.home-cover:before{background:linear-gradient(90deg,rgba(37,25,11,.05) 0%,rgba(45,31,15,.18) 30%,rgba(38,27,15,.73) 62%,rgba(36,25,14,.91) 100%)!important}
+#introScreen.home-cover .entry-nav{z-index:8!important}
+#introScreen.home-cover .entry-art{left:1%!important;bottom:0!important;width:34%!important;height:78%!important;background-position:center 25%!important;mask-image:linear-gradient(90deg,#000 76%,transparent 100%)!important}
+#introScreen.home-cover .entry-copy{z-index:3!important;top:31%!important;right:36%!important;width:34%!important;max-width:560px!important;text-align:right!important}
+#introScreen.home-cover .entry-copy h1{font-size:clamp(54px,6.1vw,94px)!important;white-space:nowrap!important}
+#introScreen.home-cover .entry-copy>p{max-width:520px!important;line-height:2.4!important}
+#introScreen.home-cover .entry-stats{display:flex!important;gap:15px!important;flex-wrap:wrap!important;margin-top:24px!important}
+#introScreen.home-cover .entry-stats>div{border-top:1px solid #f3d9a77a;padding:8px 12px 0 0!important}
+#introScreen.home-cover .entry-stats b{display:block;color:#f4c85f!important;font-size:19px!important}
+#introScreen.home-cover .entry-stats small{color:#fff0d6!important;font-size:10px!important}
+.reference-hero-rail{position:absolute;z-index:4;right:3.2%;top:23%;bottom:8%;width:15.5%;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:11px}
+.reference-hero-rail a{position:relative;overflow:hidden;border:1px solid #f4d8a777;border-radius:10px;background:#302417;box-shadow:0 10px 24px #120b0755;min-height:0}
+.reference-hero-rail img{width:100%;height:100%;object-fit:cover;transition:transform .65s}
+.reference-hero-rail a:hover img{transform:scale(1.07)}
+.reference-hero-rail a:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#140d08d9,transparent 70%)}
+.reference-hero-rail span{position:absolute;z-index:1;right:12px;bottom:10px;color:#fff4df;font-weight:800;font-size:12px;text-shadow:0 2px 6px #000}
+.reference-military{padding:42px clamp(18px,4vw,60px)!important}
+.reference-military-grid{grid-template-columns:1.05fr 1.65fr .7fr!important;gap:16px!important}
+.reference-card-stack{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(145px,1fr))!important}
+.reference-card-stack .reference-card:first-child{grid-column:span 2!important;grid-row:span 1!important}
+.reference-card-stack .reference-card:nth-child(2){grid-column:span 1!important}
+.reference-card-stack .reference-card:nth-child(3){grid-column:span 1!important}
+.reference-card-stack .reference-card:nth-child(4){grid-column:span 2!important}
+.reference-card,.reference-quote-card{border-radius:8px!important}
+.reference-image-credits{max-width:1600px;margin:15px auto 0;color:#7a6a50;font-size:10px;line-height:2}
+.reference-image-credits a{text-decoration:underline}
+@media(max-width:1050px){
+ #introScreen.home-cover .entry-copy{right:29%!important;width:43%!important}
+ #introScreen.home-cover .entry-art{width:29%!important}
+ .reference-hero-rail{right:2%;width:19%}
+ .reference-military-grid{grid-template-columns:1fr 1.35fr!important}
+}
+@media(max-width:720px){
+ #introScreen.home-cover{height:auto!important;min-height:900px!important;max-height:none!important}
+ #introScreen.home-cover .entry-nav{position:absolute!important}
+ #introScreen.home-cover .entry-copy{top:18%!important;right:6%!important;width:88%!important}
+ #introScreen.home-cover .entry-art{width:70%!important;height:39%!important;left:-9%!important;bottom:0!important}
+ #introScreen.home-cover .entry-stats{display:none!important}
+ .reference-hero-rail{top:auto;bottom:20px;left:16px;right:16px;width:auto;height:145px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr;gap:7px}
+ .reference-hero-rail span{right:5px;left:5px;bottom:7px;font-size:9px;text-align:center}
+ .reference-hero-rail img{object-position:center}
+ .reference-military-grid{grid-template-columns:1fr!important}
+ .reference-card-stack{grid-template-columns:1fr 1fr!important;grid-template-rows:repeat(2,150px)!important}
+ .reference-card-stack .reference-card:first-child,.reference-card-stack .reference-card:nth-child(2),.reference-card-stack .reference-card:nth-child(3),.reference-card-stack .reference-card:nth-child(4){grid-column:auto!important;grid-row:auto!important}
+}
