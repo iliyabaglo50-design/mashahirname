@@ -1467,4 +1467,36 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
 @media(max-width:900px){#introScreen.home-cover .entry-art.msh-rotunda-stage{left:-3%!important;top:23%!important;width:62%!important;height:77%!important}.msh-globe-wrap{top:31%;width:clamp(160px,28vw,250px)}}
 @media(max-width:600px){#introScreen.home-cover .entry-art.msh-rotunda-stage{left:-3%!important;top:48%!important;width:106%!important;height:51%!important}.msh-rotunda-column{top:8%;height:77%;width:18%}.msh-column-left{left:5%}.msh-column-right{right:5%}.msh-globe-wrap{top:19%;width:min(48vw,205px)}.msh-globe-pedestal{top:65%}.msh-rotunda-halo{top:3%;height:85%}.msh-rotunda-floor{bottom:4%}}
 @media(prefers-reduced-motion:reduce){.msh-globe{animation:none}}
-</style></body></html>
+</style>
+<style id="msh-globe-volume-upgrade">
+/* Rounded, volumetric metallic globe with visible depth and soft studio lighting. */
+.msh-globe-wrap{perspective:1100px!important;transform-style:preserve-3d!important;filter:drop-shadow(0 30px 24px rgba(40,31,16,.34))!important}
+.msh-globe{
+ overflow:hidden!important;backface-visibility:visible!important;transform-origin:50% 50%!important;
+ background:
+  radial-gradient(ellipse at 29% 23%,rgba(255,255,235,.98) 0%,rgba(255,232,177,.72) 7%,rgba(229,194,122,.24) 23%,transparent 42%),
+  radial-gradient(ellipse at 72% 78%,rgba(19,22,17,.88) 0%,rgba(48,42,27,.56) 28%,transparent 57%),
+  radial-gradient(circle at 38% 34%,#f2d99c 0%,#c9a45f 34%,#9b773c 62%,#51432b 86%,#211f18 100%)!important;
+ border:3px solid #92703b!important;
+ box-shadow:inset 15px 11px 22px rgba(255,250,220,.72),inset -25px -19px 34px rgba(20,19,14,.82),inset 0 0 0 2px rgba(255,225,164,.28),0 0 0 5px rgba(183,139,65,.24),0 0 32px rgba(210,169,86,.48)!important;
+}
+.msh-globe:before{
+ inset:0!important;
+ background:repeating-linear-gradient(0deg,transparent 0 15.8%,rgba(255,239,198,.65) 16.1%,rgba(105,78,38,.22) 16.5%,transparent 17% 32%),repeating-linear-gradient(90deg,transparent 0 15.8%,rgba(255,239,198,.58) 16.1%,rgba(105,78,38,.2) 16.5%,transparent 17% 32%)!important;
+ border-radius:50%;opacity:.65!important;transform:rotate(-8deg) scale(1.02)!important;
+}
+.msh-globe:after{
+ background:radial-gradient(ellipse at 27% 20%,rgba(255,255,242,.62) 0%,rgba(255,246,214,.22) 13%,transparent 34%),linear-gradient(110deg,transparent 28%,rgba(255,248,219,.2) 43%,transparent 57%),radial-gradient(ellipse at 76% 79%,rgba(9,12,10,.64) 0%,transparent 54%)!important;
+ box-shadow:inset -12px -8px 18px rgba(0,0,0,.3)!important;
+}
+.msh-globe-continent{
+ background:linear-gradient(145deg,#b2b77b 0%,#718451 36%,#3e5a39 72%,#243b2b 100%)!important;
+ box-shadow:inset 3px 2px 5px rgba(255,242,193,.52),inset -4px -4px 7px rgba(13,25,15,.65),0 3px 5px rgba(22,24,14,.45)!important;
+ filter:drop-shadow(1px 3px 2px rgba(18,18,12,.7))!important;
+}
+.msh-globe-lat,.msh-globe-lon{border-color:rgba(255,239,196,.72)!important;box-shadow:0 0 3px rgba(255,224,157,.28)}
+.msh-globe-meridian{border-color:rgba(255,222,157,.88)!important;box-shadow:0 0 8px rgba(255,218,139,.32)}
+@keyframes mshGlobeTurn{from{transform:rotateY(0deg) rotateZ(-4deg)}to{transform:rotateY(360deg) rotateZ(-4deg)}}
+@media(prefers-reduced-motion:reduce){.msh-globe{animation:none!important}}
+</style>
+</body></html>
