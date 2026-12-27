@@ -1160,7 +1160,7 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
   --poster-color: #e7dcc6 !important;
 }
 </style>
-</head><body data-page="home">
+<style id="warm-marble-statue-finish">#introScreen.home-cover #greekMarbleModel{filter:sepia(.08) saturate(.92) contrast(1.07) brightness(.98)!important}#introScreen.home-cover .statue-stage:before{background:radial-gradient(ellipse at 48% 48%,#b58a5140 0%,#8d6a3020 46%,transparent 73%)!important;filter:blur(16px)!important}#introScreen.home-cover .statue-stage{filter:drop-shadow(0 26px 26px #6c4a2438)!important}</style></head><body data-page="home">
 <div id="introScreen" class="home-cover">
   <nav class="entry-nav" aria-label="ناوبری اصلی">
     <a class="entry-brand" href="index.html"><span class="entry-brand-icon">▥</span><span><b>مشاهیرنامه</b><small>دانشنامه مشاهیر و تاریخ</small></span></a>
@@ -1194,7 +1194,20 @@ body[data-page="home"]{background:#f5efdf!important;color:#243719!important}
   let loaded=false,angle=0,lastFrame=0;
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   model.addEventListener('load',function(){
-    loaded=true;
+     loaded=true;
+     /* Warm the marble so the bust reads as carved stone, not a flat white ghost. */
+     try{
+       const materials=model.model?.materials||[];
+       for(const material of materials){
+         const pbr=material.pbrMetallicRoughness;
+         pbr?.setBaseColorFactor([0.91,0.82,0.68,1]);
+         pbr?.setRoughnessFactor(0.88);
+         pbr?.setMetallicFactor(0.015);
+       }
+       model.exposure=1.08;
+       model.shadowIntensity=1.35;
+     }catch(error){console.warn('Marble material tuning unavailable',error)}
+
     stage.dataset.modelLoaded='true';
     delete stage.dataset.modelFailed;
     model.style.opacity='1';
