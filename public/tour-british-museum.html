@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff8e9"><title>تور مجازی تالار مطالعهٔ موزهٔ بریتانیا | مشاهیرنامه</title>
+<meta name="description" content="تور پانورامای تالار مطالعه موزه بریتانیا در لندن.">
+<link rel="preconnect" href="https://commons.wikimedia.org"><link rel="preconnect" href="https://thumb.wikimedia.org"><link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<style>
+:root{--ink:#302414;--gold:#bd8d43;--cream:#f8f1e5;--green:#354322}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.tour-nav{height:72px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;background:#fffaf0;border-bottom:1px solid #e6dac4}
+.brand{font-size:21px;font-weight:800;color:#34451f}.brand small{display:block;font-size:10px;font-weight:400;color:#817966;margin-top:4px}
+.back{font-size:12px;color:#6b604d;border:1px solid #d9c9a9;border-radius:28px;padding:10px 17px}
+main{max-width:1480px;margin:auto;padding:35px clamp(16px,4vw,56px) 55px}
+.intro{text-align:center;margin:10px auto 26px}.eyebrow{font-size:10px;letter-spacing:2px;color:#98713a}.intro h1{font-size:clamp(30px,5vw,58px);font-weight:600;margin:12px 0;color:var(--green)}.intro p{font-size:14px;line-height:2;color:#746d60;max-width:760px;margin:auto}
+.viewer-shell{position:relative;background:#211b14;border:1px solid #c8a66e;padding:8px;box-shadow:0 24px 70px #44341d26;border-radius:10px}
+#viewer{height:min(68vh,680px);min-height:340px;width:100%;border-radius:5px;overflow:hidden;background:#292117}
+.hud{position:absolute;z-index:10;top:20px;right:20px;left:20px;display:flex;justify-content:space-between;pointer-events:none;color:#fff8e9;text-shadow:0 2px 6px #000}.hud span{font-size:11px;background:#1a160fc9;padding:9px 13px;border:1px solid #d9bd8055;border-radius:30px}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:16px 8px}.controls button{font:inherit;cursor:pointer;border:1px solid #d6c39f;border-radius:30px;background:#fffaf0;color:#4b442f;padding:11px 18px}.controls button:hover{background:#b88a45;color:white}
+.note{margin:15px 0;padding:17px 20px;background:#fffaf0;border:1px solid #e5d8c0;border-radius:8px;color:#6d6659;font-size:12px;line-height:2.1}
+.credit{font-size:10px;color:#807866;line-height:2;margin-top:15px}.credit a{color:#80602d;text-decoration:underline}
+.error{display:none;position:absolute;inset:auto 18px 18px;background:#fffaf0;color:#513d27;border-radius:6px;padding:12px;font-size:12px;z-index:20}
+@media(max-width:700px){.tour-nav{height:62px}main{padding-top:22px}#viewer{height:55vh;min-height:310px}.hud{top:14px;right:13px;left:13px}.hud span{font-size:9px;padding:7px 10px}}
+</style></head><body>
+<header class="tour-nav"><a class="brand" href="index.html">مشاهیرنامه<small>دانشنامهٔ مشاهیر و تاریخ</small></a><a class="back" href="index.html">بازگشت به صفحهٔ اصلی ←</a></header>
+<main><section class="intro"><div class="eyebrow">WORLD HERITAGE · VIRTUAL PANORAMA</div><h1>تور مجازی تالار مطالعهٔ موزهٔ بریتانیا</h1><p>در نمای پانورامای تالار تاریخی مطالعه حرکت کنید و گنبد و فضای مدور این کتابخانهٔ شناخته‌شده را از زوایای مختلف ببینید.</p></section>
+<section class="viewer-shell" aria-label="تور پانورامای تالار مطالعهٔ موزهٔ بریتانیا · لندن"><div id="viewer"></div><div class="hud"><span>تالار مطالعهٔ موزهٔ بریتانیا · لندن</span><span>نمای پانوراما · حرکت با ماوس و لمس</span></div><div id="error" class="error">تصویر پانوراما بارگذاری نشد. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کنید.</div></section>
+<div class="controls"><button id="reset">بازنشانی زاویه</button><button id="rotate" aria-pressed="false">حرکت آرام خودکار: خاموش</button><button id="plus">＋ بزرگ‌نمایی</button><button id="minus">－ کوچک‌نمایی</button></div>
+<div class="note">راهنما: در رایانه تصویر را کلیک کنید و بکشید؛ در موبایل با انگشت حرکت دهید. برای نزدیک‌شدن از چرخ ماوس یا دکمه‌های بزرگ‌نمایی استفاده کنید.</div>
+<div class="credit">اعتبار تصویر: <a href="https://commons.wikimedia.org/wiki/File:British_Museum_Reading_Room_Panorama_Feb_2006.jpg" target="_blank" rel="noopener">تالار مطالعهٔ موزهٔ بریتانیا · لندن — Diliff و Fir0002، CC BY-SA</a>. تصویر پانوراما از ویکی‌مدیا کامنز دریافت می‌شود.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script>
+(()=>{const error=document.getElementById('error');if(!window.pannellum){error.style.display='block';return;}
+const viewer=pannellum.viewer('viewer',{type:'equirectangular',panorama:'https://commons.wikimedia.org/wiki/Special:FilePath/British_Museum_Reading_Room_Panorama_Feb_2006.jpg?width=3840',autoLoad:true,showControls:true,showFullscreenCtrl:true,showZoomCtrl:false,mouseZoom:true,keyboardZoom:true,hfov:100,minHfov:45,maxHfov:120,haov:180,vaov:61.7,pitch:0,yaw:0});
+document.getElementById('reset').addEventListener('click',()=>viewer.lookAt(0,0,100,600));
+document.getElementById('plus').addEventListener('click',()=>viewer.setHfov(Math.max(45,viewer.getHfov()-12),400));
+document.getElementById('minus').addEventListener('click',()=>viewer.setHfov(Math.min(120,viewer.getHfov()+12),400));
+let auto=false;document.getElementById('rotate').addEventListener('click',function(){auto=!auto;viewer.stopAutoRotate();if(auto)viewer.startAutoRotate(-1.3);this.textContent='حرکت آرام خودکار: '+(auto?'روشن':'خاموش');this.setAttribute('aria-pressed',String(auto));});
+viewer.on('error',()=>error.style.display='block');
+})();
+</script></body></html>
