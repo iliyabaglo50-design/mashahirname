@@ -45,16 +45,15 @@ a{color:inherit}.tour-nav{height:76px;padding:0 clamp(18px,5vw,72px);display:fle
 <button id="resetView" type="button">بازنشانی زاویه</button><button id="autoRotate" type="button" aria-pressed="false">حرکت آرام خودکار: خاموش</button><button id="zoomIn" type="button" aria-label="بزرگ‌نمایی">＋ بزرگ‌نمایی</button><button id="zoomOut" type="button" aria-label="کوچک‌نمایی">－ کوچک‌نمایی</button>
 </div>
 <section class="scene-panel"><div class="scene-copy"><small id="sceneKicker">فضاهای اختصاصی ملکه</small><h2 id="sceneTitle">کتابخانهٔ ملکه</h2><p id="sceneDesc">نمای ۳۶۰ درجهٔ کتابخانهٔ تاریخی؛ با کشیدن تصویر، اطراف فضا را تماشا کنید.</p></div>
-<div class="scene-tabs" role="group" aria-label="انتخاب نمای کاخ"><button type="button" class="active" data-scene="library" aria-pressed="true">کتابخانه</button><button type="button" data-scene="grand" aria-pressed="false">تالار دوفین</button><button type="button" data-scene="courtyard" aria-pressed="false">حیاط افتخار</button></div></section>
+<div class="scene-tabs" role="group" aria-label="انتخاب نمای کاخ"><button type="button" class="active" data-scene="library" aria-pressed="true">کتابخانه</button><button type="button" data-scene="courtyard" aria-pressed="false">حیاط افتخار</button></div></section>
 <div class="tips">راهنما: در رایانه کلیک کنید و بکشید؛ در موبایل انگشت خود را روی تصویر حرکت دهید. برای نزدیک‌شدن از چرخ ماوس یا دکمه‌های بزرگ‌نمایی استفاده کنید. در هر بخش، دکمه‌های پایین شما را به فضای دیگری از کاخ منتقل می‌کنند.</div>
-<div class="credits">منابع عکس‌ها: <a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Versailles,_petit_appartement_de_la_reine,_1er_%C3%A9tage,_biblioth%C3%A8que,_pano_equirectangular.jpg" target="_blank" rel="noopener">کتابخانهٔ ملکه — Coyau، CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Versailles,_appartements_de_la_Dauphine,_grand_cabinet,_vue_g%C3%A9n%C3%A9rale.jpg" target="_blank" rel="noopener">تالار دوفین — Coyau، CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Versailles_-_Cour_d%27honneur_-_vue_panoramique.jpg" target="_blank" rel="noopener">حیاط افتخار — François de Dijon، CC BY-SA 4.0</a>. اندازهٔ اصلی این پانوراماها بسیار بزرگ است؛ نسخهٔ ۳۸۴۰ پیکسلی برای بارگذاری سبک‌تر استفاده می‌شود.</div>
+<div class="credits">منابع عکس‌ها: <a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Versailles,_petit_appartement_de_la_reine,_1er_%C3%A9tage,_biblioth%C3%A8que,_pano_equirectangular.jpg" target="_blank" rel="noopener">کتابخانهٔ ملکه — Coyau، CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Versailles_-_Cour_d%27honneur_-_vue_panoramique.jpg" target="_blank" rel="noopener">حیاط افتخار — François de Dijon، CC BY-SA 4.0</a>. اندازهٔ اصلی این پانوراماها بسیار بزرگ است؛ نسخهٔ ۳۸۴۰ پیکسلی برای بارگذاری سبک‌تر استفاده می‌شود.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 <script>
 (function(){
 const scenes={
  library:{title:'کتابخانهٔ ملکه',kicker:'فضاهای اختصاصی ملکه',desc:'نمای ۳۶۰ درجهٔ کتابخانهٔ تاریخی؛ با کشیدن تصویر، اطراف فضا را تماشا کنید.',image:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ch%C3%A2teau_de_Versailles%2C_petit_appartement_de_la_reine%2C_1er_%C3%A9tage%2C_biblioth%C3%A8que%2C_pano_equirectangular.jpg/3840px-Ch%C3%A2teau_de_Versailles%2C_petit_appartement_de_la_reine%2C_1er_%C3%A9tage%2C_biblioth%C3%A8que%2C_pano_equirectangular.jpg',haov:360,vaov:131.22,yaw:0},
- grand:{title:'تالار بزرگ دوفین',kicker:'آپارتمان‌های سلطنتی',desc:'پانورامای تالار دوفین را با حرکت افقی و بزرگ‌نمایی بررسی کنید.',image:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ch%C3%A2teau_de_Versailles%2C_appartements_de_la_Dauphine%2C_grand_cabinet%2C_vue_g%C3%A9n%C3%A9rale.jpg/3840px-Ch%C3%A2teau_de_Versailles%2C_appartements_de_la_Dauphine%2C_grand_cabinet%2C_vue_g%C3%A9n%C3%A9rale.jpg',haov:360,vaov:129.4,yaw:0},
  courtyard:{title:'حیاط افتخار',kicker:'ورودی تشریفاتی کاخ',desc:'نمای پانورامای بیرونی کاخ؛ زاویهٔ دید را در محدودهٔ ثبت‌شدهٔ عکس جابه‌جا کنید.',image:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Ch%C3%A2teau_de_Versailles_-_Cour_d%27honneur_-_vue_panoramique.jpg/3840px-Ch%C3%A2teau_de_Versailles_-_Cour_d%27honneur_-_vue_panoramique.jpg',haov:124.91,vaov:34.17,yaw:0}
 };
 const error=document.getElementById('tourError');
@@ -62,7 +61,6 @@ if(!window.pannellum){error.style.display='block';error.textContent='کتابخ�
 let current='library',auto=false;
 const viewer=pannellum.viewer('palaceViewer',{default:{firstScene:'library',sceneFadeDuration:650,autoLoad:true,showControls:true,showFullscreenCtrl:true,showZoomCtrl:false,mouseZoom:true,keyboardZoom:true,hfov:100,minHfov:45,maxHfov:120,autoRotate:false,orientationOnByDefault:false},scenes:{
  library:{type:'equirectangular',panorama:scenes.library.image,haov:scenes.library.haov,vaov:scenes.library.vaov,vOffset:0,yaw:0,pitch:0,hfov:100},
- grand:{type:'equirectangular',panorama:scenes.grand.image,haov:scenes.grand.haov,vaov:scenes.grand.vaov,vOffset:0,yaw:0,pitch:0,hfov:100},
  courtyard:{type:'equirectangular',panorama:scenes.courtyard.image,haov:scenes.courtyard.haov,vaov:scenes.courtyard.vaov,vOffset:0,yaw:0,pitch:0,hfov:90}
 }});
 function activate(id){
