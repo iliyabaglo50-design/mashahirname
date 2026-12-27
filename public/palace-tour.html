@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تور مجازی کاخ ورسای | مشاهیرنامه</title>
+<meta name="description" content="تور تصویری تعاملی کاخ ورسای با نماهای پانورامای واقعی و امکان حرکت با ماوس و لمس.">
+<link rel="preconnect" href="https://thumb.wikimedia.org"><link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<style>
+:root{--ink:#25251d;--gold:#bd8d43;--cream:#f6f0e5;--olive:#52613a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+a{color:inherit}.tour-nav{height:76px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;background:#fffaf0;border-bottom:1px solid #e6dac4}
+.brand{font-size:21px;font-weight:800;text-decoration:none;color:#34451f}.brand small{display:block;font-size:10px;font-weight:400;color:#817966;margin-top:4px}
+.back{font-size:12px;text-decoration:none;color:#6b604d;border:1px solid #d9c9a9;border-radius:28px;padding:11px 18px}
+.tour-wrap{max-width:1480px;margin:auto;padding:36px clamp(16px,4vw,56px) 60px}
+.intro{text-align:center;margin:10px auto 28px}.eyebrow{font-size:11px;letter-spacing:2px;color:#98713a}.intro h1{font-size:clamp(32px,5vw,62px);font-weight:600;margin:12px 0;color:#354322}.intro p{font-size:14px;line-height:2;color:#746d60;max-width:700px;margin:0 auto}
+.viewer-shell{position:relative;background:#211b14;border:1px solid #c8a66e;padding:8px;box-shadow:0 24px 70px #44341d26;border-radius:10px}
+#palaceViewer{height:min(68vh,680px);min-height:360px;width:100%;border-radius:5px;overflow:hidden;background:#292117}
+.viewer-hud{position:absolute;z-index:10;top:20px;right:20px;left:20px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;color:#fff8e9;text-shadow:0 2px 6px #000}
+.viewer-hud span{font-size:11px;background:#1a160fc9;padding:9px 13px;border:1px solid #d9bd8055;border-radius:30px}
+.viewer-hud .live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#a9c783;margin-left:8px;box-shadow:0 0 8px #b4df8b}
+.viewer-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:16px 8px 8px}
+.viewer-controls button,.scene-tabs button{font:inherit;cursor:pointer;border:1px solid #d6c39f;border-radius:30px;background:#fffaf0;color:#4b442f;padding:11px 18px;transition:.2s}
+.viewer-controls button:hover,.scene-tabs button:hover,.scene-tabs button.active{background:#b88a45;color:white;border-color:#b88a45}
+.scene-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:24px 8px 0}
+.scene-copy small{color:#98713a;font-size:11px}.scene-copy h2{margin:7px 0;font-size:25px;color:#354322}.scene-copy p{margin:0;color:#766e60;font-size:12px;line-height:2}
+.scene-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.scene-tabs button{border-radius:5px;font-size:12px}
+.tips{margin:28px 0 0;padding:18px 22px;background:#fffaf0;border:1px solid #e5d8c0;border-radius:8px;color:#6d6659;font-size:12px;line-height:2.1}
+.credits{font-size:10px;color:#807866;line-height:2;margin-top:18px}.credits a{color:#80602d}
+.error{display:none;position:absolute;inset:auto 18px 18px;background:#fffaf0;color:#513d27;border-radius:6px;padding:12px;font-size:12px;z-index:20}
+@media(max-width:700px){.tour-nav{height:64px}.tour-wrap{padding-top:22px}#palaceViewer{height:56vh;min-height:330px}.viewer-hud{top:15px;right:14px;left:14px}.viewer-hud span{font-size:9px;padding:7px 10px}.scene-panel{grid-template-columns:1fr;gap:14px}.scene-copy h2{font-size:21px}.scene-tabs{justify-content:flex-start}.viewer-controls button,.scene-tabs button{font-size:11px;padding:10px 13px}}
+</style>
+</head>
+<body>
+<header class="tour-nav"><a class="brand" href="index.html">مشاهیرنامه<small>دانشنامهٔ مشاهیر و تاریخ</small></a><a class="back" href="index.html">بازگشت به صفحهٔ اصلی ←</a></header>
+<main class="tour-wrap">
+<section class="intro"><div class="eyebrow">VIRTUAL HERITAGE TOUR · FRANCE</div><h1>تور مجازی کاخ ورسای</h1><p>در تالارها و فضاهای تاریخی کاخ حرکت کنید. تصویر را با ماوس یا انگشت بکشید، بزرگ‌نمایی کنید و از نوار پایین به نمای دیگری بروید.</p></section>
+<section class="viewer-shell" aria-label="تور پانورامای تعاملی کاخ">
+<div id="palaceViewer" aria-label="نمای پانورامای قابل حرکت کاخ ورسای"></div>
+<div class="viewer-hud"><span id="viewLabel">کتابخانهٔ آپارتمان ملکه</span><span class="live">پانورامای واقعی · حرکت با لمس و ماوس</span></div>
+<div id="tourError" class="error">بارگذاری تصویر انجام نشد. اتصال اینترنت را بررسی کنید یا نمای دیگری را انتخاب کنید.</div>
+</section>
+<div class="viewer-controls">
+<button id="resetView" type="button">بازنشانی زاویه</button><button id="autoRotate" type="button" aria-pressed="false">حرکت آرام خودکار: خاموش</button><button id="zoomIn" type="button" aria-label="بزرگ‌نمایی">＋ بزرگ‌نمایی</button><button id="zoomOut" type="button" aria-label="کوچک‌نمایی">－ کوچک‌نمایی</button>
+</div>
+<section class="scene-panel"><div class="scene-copy"><small id="sceneKicker">فضاهای اختصاصی ملکه</small><h2 id="sceneTitle">کتابخانهٔ ملکه</h2><p id="sceneDesc">نمای ۳۶۰ درجهٔ کتابخانهٔ تاریخی؛ با کشیدن تصویر، اطراف فضا را تماشا کنید.</p></div>
+<div class="scene-tabs" role="group" aria-label="انتخاب نمای کاخ"><button type="button" class="active" data-scene="library" aria-pressed="true">کتابخانه</button><button type="button" data-scene="grand" aria-pressed="false">تالار دوفین</button><button type="button" data-scene="courtyard" aria-pressed="false">حیاط افتخار</button></div></section>
+<div class="tips">راهنما: در رایانه کلیک کنید و بکشید؛ در موبایل انگشت خود را روی تصویر حرکت دهید. برای نزدیک‌شدن از چرخ ماوس یا دکمه‌های بزرگ‌نمایی استفاده کنید. در هر بخش، دکمه‌های پایین شما را به فضای دیگری از کاخ منتقل می‌کنند.</div>
+<div class="credits">منابع عکس‌ها: <a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Versailles,_petit_appartement_de_la_reine,_1er_%C3%A9tage,_biblioth%C3%A8que,_pano_equirectangular.jpg" target="_blank" rel="noopener">کتابخانهٔ ملکه — Coyau، CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Versailles,_appartements_de_la_Dauphine,_grand_cabinet,_vue_g%C3%A9n%C3%A9rale.jpg" target="_blank" rel="noopener">تالار دوفین — Coyau، CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Versailles_-_Cour_d%27honneur_-_vue_panoramique.jpg" target="_blank" rel="noopener">حیاط افتخار — François de Dijon، CC BY-SA 4.0</a>. اندازهٔ اصلی این پانوراماها بسیار بزرگ است؛ نسخهٔ ۳۸۴۰ پیکسلی برای بارگذاری سبک‌تر استفاده می‌شود.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script>
+(function(){
+const scenes={
+ library:{title:'کتابخانهٔ ملکه',kicker:'فضاهای اختصاصی ملکه',desc:'نمای ۳۶۰ درجهٔ کتابخانهٔ تاریخی؛ با کشیدن تصویر، اطراف فضا را تماشا کنید.',image:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ch%C3%A2teau_de_Versailles%2C_petit_appartement_de_la_reine%2C_1er_%C3%A9tage%2C_biblioth%C3%A8que%2C_pano_equirectangular.jpg/3840px-Ch%C3%A2teau_de_Versailles%2C_petit_appartement_de_la_reine%2C_1er_%C3%A9tage%2C_biblioth%C3%A8que%2C_pano_equirectangular.jpg',haov:360,vaov:131.22,yaw:0},
+ grand:{title:'تالار بزرگ دوفین',kicker:'آپارتمان‌های سلطنتی',desc:'پانورامای تالار دوفین را با حرکت افقی و بزرگ‌نمایی بررسی کنید.',image:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ch%C3%A2teau_de_Versailles%2C_appartements_de_la_Dauphine%2C_grand_cabinet%2C_vue_g%C3%A9n%C3%A9rale.jpg/3840px-Ch%C3%A2teau_de_Versailles%2C_appartements_de_la_Dauphine%2C_grand_cabinet%2C_vue_g%C3%A9n%C3%A9rale.jpg',haov:360,vaov:129.4,yaw:0},
+ courtyard:{title:'حیاط افتخار',kicker:'ورودی تشریفاتی کاخ',desc:'نمای پانورامای بیرونی کاخ؛ زاویهٔ دید را در محدودهٔ ثبت‌شدهٔ عکس جابه‌جا کنید.',image:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Ch%C3%A2teau_de_Versailles_-_Cour_d%27honneur_-_vue_panoramique.jpg/3840px-Ch%C3%A2teau_de_Versailles_-_Cour_d%27honneur_-_vue_panoramique.jpg',haov:124.91,vaov:34.17,yaw:0}
+};
+const error=document.getElementById('tourError');
+if(!window.pannellum){error.style.display='block';error.textContent='کتابخانهٔ نمایش پانوراما بارگذاری نشد. صفحه را دوباره بارگذاری کنید.';return;}
+let current='library',auto=false;
+const viewer=pannellum.viewer('palaceViewer',{default:{firstScene:'library',sceneFadeDuration:650,autoLoad:true,showControls:true,showFullscreenCtrl:true,showZoomCtrl:false,mouseZoom:true,keyboardZoom:true,hfov:100,minHfov:45,maxHfov:120,autoRotate:false,orientationOnByDefault:false},scenes:{
+ library:{type:'equirectangular',panorama:scenes.library.image,haov:scenes.library.haov,vaov:scenes.library.vaov,vOffset:0,yaw:0,pitch:0,hfov:100},
+ grand:{type:'equirectangular',panorama:scenes.grand.image,haov:scenes.grand.haov,vaov:scenes.grand.vaov,vOffset:0,yaw:0,pitch:0,hfov:100},
+ courtyard:{type:'equirectangular',panorama:scenes.courtyard.image,haov:scenes.courtyard.haov,vaov:scenes.courtyard.vaov,vOffset:0,yaw:0,pitch:0,hfov:90}
+}});
+function activate(id){
+ const data=scenes[id];if(!data)return;
+ current=id;error.style.display='none';
+ document.getElementById('sceneTitle').textContent=data.title;
+ document.getElementById('sceneKicker').textContent=data.kicker;
+ document.getElementById('sceneDesc').textContent=data.desc;
+ document.getElementById('viewLabel').textContent=data.title;
+ document.querySelectorAll('[data-scene]').forEach(b=>{const on=b.dataset.scene===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+ if(viewer.getScene()!==id)viewer.loadScene(id,0,0,id==='courtyard'?90:100);
+}
+document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.scene)));
+document.getElementById('resetView').addEventListener('click',()=>viewer.lookAt(0,0,current==='courtyard'?90:100,650));
+document.getElementById('zoomIn').addEventListener('click',()=>viewer.setHfov(Math.max(45,viewer.getHfov()-12),450));
+document.getElementById('zoomOut').addEventListener('click',()=>viewer.setHfov(Math.min(120,viewer.getHfov()+12),450));
+document.getElementById('autoRotate').addEventListener('click',function(){auto=!auto;viewer.stopAutoRotate();if(auto)viewer.startAutoRotate(-1.5);this.textContent='حرکت آرام خودکار: '+(auto?'روشن':'خاموش');this.setAttribute('aria-pressed',String(auto));});
+viewer.on('error',function(){error.style.display='block';});
+viewer.on('scenechange',function(id){if(id!==current)activate(id);});
+activate('library');
+})();
+</script>
+</body></html>
