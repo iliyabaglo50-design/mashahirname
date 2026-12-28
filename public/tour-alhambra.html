@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff8e9"><title>تور مجازی تالار سفیران الحمرا | مشاهیرنامه</title>
-<meta name="description" content="تور پانورامای تالار سفیران کاخ الحمرا در گرانادا.">
-<link rel="preconnect" href="https://commons.wikimedia.org"><link rel="preconnect" href="https://thumb.wikimedia.org"><link rel="preconnect" href="https://cdn.jsdelivr.net">
+<meta name="description" content="تور پانورامای تالار سفیران کاخ الحمرا در گرانادا همراه با نگارخانه تصاویر تاریخی.">
+<link rel="preconnect" href="https://upload.wikimedia.org"><link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
 <style>
 :root{--ink:#302414;--gold:#bd8d43;--cream:#f8f1e5;--green:#354322}
@@ -20,20 +20,28 @@ main{max-width:1480px;margin:auto;padding:35px clamp(16px,4vw,56px) 55px}
 .note{margin:15px 0;padding:17px 20px;background:#fffaf0;border:1px solid #e5d8c0;border-radius:8px;color:#6d6659;font-size:12px;line-height:2.1}
 .credit{font-size:10px;color:#807866;line-height:2;margin-top:15px}.credit a{color:#80602d;text-decoration:underline}
 .error{display:none;position:absolute;inset:auto 18px 18px;background:#fffaf0;color:#513d27;border-radius:6px;padding:12px;font-size:12px;z-index:20}
-@media(max-width:700px){.tour-nav{height:62px}main{padding-top:22px}#viewer{height:55vh;min-height:310px}.hud{top:14px;right:13px;left:13px}.hud span{font-size:9px;padding:7px 10px}}
+.gallery{margin-top:42px}.gallery-head{text-align:center;margin-bottom:20px}.gallery-head h2{color:var(--green);font-size:clamp(22px,3vw,32px);margin:0 0 8px}.gallery-head p{font-size:12px;color:#77705f;line-height:2;margin:0}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.photo-card{overflow:hidden;background:#fffaf0;border:1px solid #e3d5bb;border-radius:10px;box-shadow:0 12px 30px #44341d12}.photo-card img{display:block;width:100%;height:clamp(220px,32vw,390px);object-fit:cover;background:#e8dfd0}.photo-card figcaption{padding:14px 16px;font-size:12px;line-height:2;color:#5e5749}.photo-card figcaption small{display:block;color:#8a806e;font-size:10px}
+@media(max-width:700px){.tour-nav{height:62px}main{padding-top:22px}#viewer{height:55vh;min-height:310px}.hud{top:14px;right:13px;left:13px}.hud span{font-size:9px;padding:7px 10px}.gallery-grid{grid-template-columns:1fr}.photo-card img{height:260px}}
 </style></head><body>
 <header class="tour-nav"><a class="brand" href="index.html">مشاهیرنامه<small>دانشنامهٔ مشاهیر و تاریخ</small></a><a class="back" href="index.html">بازگشت به صفحهٔ اصلی ←</a></header>
-<main><section class="intro"><div class="eyebrow">WORLD HERITAGE · VIRTUAL PANORAMA</div><h1>تور مجازی تالار سفیران الحمرا</h1><p>پانورامای ۳۶۰ درجه از بخش بالایی تالار سفیران را تماشا کنید؛ نقش‌پردازی‌های دیوار و سقف چوبی این فضای تاریخی در تصویر ثبت شده‌اند.</p></section>
-<section class="viewer-shell" aria-label="تور پانورامای تالار سفیران · کاخ الحمرا، گرانادا"><div id="viewer"></div><div class="hud"><span>تالار سفیران · کاخ الحمرا، گرانادا</span><span>نمای پانوراما · حرکت با ماوس و لمس</span></div><div id="error" class="error">تصویر پانوراما بارگذاری نشد. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کنید.</div></section>
+<main><section class="intro"><div class="eyebrow">WORLD HERITAGE · VIRTUAL PANORAMA</div><h1>تور مجازی تالار سفیران الحمرا</h1><p>پانورامای ۳۶۰ درجه از تالار سفیران را تماشا کنید؛ سپس در نگارخانه، جزئیات گچ‌بری‌ها، پنجره‌ها و فضای تاریخی این تالار را از نزدیک ببینید.</p></section>
+<section class="viewer-shell" aria-label="تور پانورامای تالار سفیران · کاخ الحمرا، گرانادا"><div id="viewer"></div><div class="hud"><span>تالار سفیران · کاخ الحمرا، گرانادا</span><span>نمای پانوراما · حرکت با ماوس و لمس</span></div><div id="error" class="error">پانوراما بارگذاری نشد؛ تصاویر نگارخانه در پایین صفحه همچنان در دسترس‌اند. صفحه را دوباره بارگذاری کنید.</div></section>
 <div class="controls"><button id="reset">بازنشانی زاویه</button><button id="rotate" aria-pressed="false">حرکت آرام خودکار: خاموش</button><button id="plus">＋ بزرگ‌نمایی</button><button id="minus">－ کوچک‌نمایی</button></div>
 <div class="note">راهنما: در رایانه تصویر را کلیک کنید و بکشید؛ در موبایل با انگشت حرکت دهید. برای نزدیک‌شدن از چرخ ماوس یا دکمه‌های بزرگ‌نمایی استفاده کنید.</div>
-<div class="credit">اعتبار تصویر: <a href="https://commons.wikimedia.org/wiki/File:Hall_of_Ambassadors_Ceiling_Panorama.jpg" target="_blank" rel="noopener">تالار سفیران · کاخ الحمرا، گرانادا — Ericreads، CC0</a>. تصویر پانوراما از ویکی‌مدیا کامنز دریافت می‌شود.</div>
+<section class="gallery" aria-label="نگارخانه تصاویر تالار سفیران">
+<div class="gallery-head"><h2>نگارخانه تالار سفیران</h2><p>چند نمای تصویری با وضوح بالا از معماری و تزئینات تالار؛ برای دیدن تصویر در اندازه بزرگ روی آن کلیک کنید.</p></div>
+<div class="gallery-grid">
+<figure class="photo-card"><a href="https://upload.wikimedia.org/wikipedia/commons/c/ce/Hall_of_Ambassadors_-_Alhambra.JPG" target="_blank" rel="noopener"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Hall_of_Ambassadors_-_Alhambra.JPG" alt="پنجره‌ها و تزئینات گچ‌بری تالار سفیران الحمرا"></a><figcaption>پنجره‌ها و گچ‌بری‌های تالار سفیران<small>عکاس: José Luiz Bernardes Ribeiro · مجوز CC BY-SA 3.0</small></figcaption></figure>
+<figure class="photo-card"><a href="https://upload.wikimedia.org/wikipedia/commons/8/88/Hall_of_Ambassadors_Ceiling_Panorama.jpg" target="_blank" rel="noopener"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/88/Hall_of_Ambassadors_Ceiling_Panorama.jpg" alt="نمای گسترده دیوارهای بالایی و سقف چوبی تالار سفیران"></a><figcaption>نمای گسترده سقف چوبی و دیوارهای بالایی<small>عکاس: Ericreads · مجوز CC0</small></figcaption></figure>
+</div></section>
+<div class="credit">اعتبار پانوراما: <a href="https://commons.wikimedia.org/wiki/File:Hall_of_Ambassadors_Ceiling_Panorama.jpg" target="_blank" rel="noopener">Ericreads، ویکی‌مدیا کامنز، CC0</a>. اعتبار عکس نگارخانه در زیر هر تصویر درج شده است.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 <script>
 (()=>{const error=document.getElementById('error');if(!window.pannellum){error.style.display='block';return;}
-const viewer=pannellum.viewer('viewer',{type:'equirectangular',panorama:'https://commons.wikimedia.org/wiki/Special:FilePath/Hall_of_Ambassadors_Ceiling_Panorama.jpg?width=3840',autoLoad:true,showControls:true,showFullscreenCtrl:true,showZoomCtrl:false,mouseZoom:true,keyboardZoom:true,hfov:100,minHfov:45,maxHfov:120,haov:360,vaov:67,pitch:0,yaw:0});
-document.getElementById('reset').addEventListener('click',()=>viewer.lookAt(0,0,100,600));
+const viewer=pannellum.viewer('viewer',{type:'equirectangular',panorama:'https://upload.wikimedia.org/wikipedia/commons/8/88/Hall_of_Ambassadors_Ceiling_Panorama.jpg',autoLoad:true,showControls:true,showFullscreenCtrl:true,showZoomCtrl:false,mouseZoom:true,keyboardZoom:true,hfov:100,minHfov:45,maxHfov:120,haov:360,vaov:67,pitch:0,yaw:180});
+document.getElementById('reset').addEventListener('click',()=>viewer.lookAt(0,180,100,600));
 document.getElementById('plus').addEventListener('click',()=>viewer.setHfov(Math.max(45,viewer.getHfov()-12),400));
 document.getElementById('minus').addEventListener('click',()=>viewer.setHfov(Math.min(120,viewer.getHfov()+12),400));
 let auto=false;document.getElementById('rotate').addEventListener('click',function(){auto=!auto;viewer.stopAutoRotate();if(auto)viewer.startAutoRotate(-1.3);this.textContent='حرکت آرام خودکار: '+(auto?'روشن':'خاموش');this.setAttribute('aria-pressed',String(auto));});
