@@ -27,12 +27,12 @@ main{max-width:1480px;margin:auto;padding:35px clamp(16px,4vw,56px) 55px}
 <section class="viewer-shell" aria-label="تور پانورامای تالار مطالعهٔ موزهٔ بریتانیا · لندن"><div id="viewer"></div><div class="hud"><span>تالار مطالعهٔ موزهٔ بریتانیا · لندن</span><span>نمای پانوراما · حرکت با ماوس و لمس</span></div><div id="error" class="error">تصویر پانوراما بارگذاری نشد. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کنید.</div></section>
 <div class="controls"><button id="reset">بازنشانی زاویه</button><button id="rotate" aria-pressed="false">حرکت آرام خودکار: خاموش</button><button id="plus">＋ بزرگ‌نمایی</button><button id="minus">－ کوچک‌نمایی</button></div>
 <div class="note">راهنما: در رایانه تصویر را کلیک کنید و بکشید؛ در موبایل با انگشت حرکت دهید. برای نزدیک‌شدن از چرخ ماوس یا دکمه‌های بزرگ‌نمایی استفاده کنید.</div>
-<div class="credit">اعتبار تصویر: <a href="https://commons.wikimedia.org/wiki/File:British_Museum_Reading_Room_Panorama_Feb_2006.jpg" target="_blank" rel="noopener">تالار مطالعهٔ موزهٔ بریتانیا · لندن — Diliff و Fir0002، CC BY-SA</a>. تصویر پانوراما از ویکی‌مدیا کامنز دریافت می‌شود.</div>
+<div class="credit">اعتبار تصویر: <a href="https://commons.wikimedia.org/wiki/File:British_Museum_Reading_Room_Panorama_Feb_2006.jpg" target="_blank" rel="noopener">تالار مطالعهٔ موزهٔ بریتانیا · لندن — Diliff، CC BY 2.5 / GFDL</a>. تصویر پانوراما از ویکی‌مدیا کامنز دریافت می‌شود.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 <script>
 (()=>{const error=document.getElementById('error');if(!window.pannellum){error.style.display='block';return;}
-const viewer=pannellum.viewer('viewer',{type:'equirectangular',panorama:'https://commons.wikimedia.org/wiki/Special:FilePath/British_Museum_Reading_Room_Panorama_Feb_2006.jpg?width=3840',autoLoad:true,showControls:true,showFullscreenCtrl:true,showZoomCtrl:false,mouseZoom:true,keyboardZoom:true,hfov:100,minHfov:45,maxHfov:120,haov:180,vaov:61.7,pitch:0,yaw:0});
+const viewer=pannellum.viewer('viewer',{type:'equirectangular',panorama:'https://upload.wikimedia.org/wikipedia/commons/c/c5/British_Museum_Reading_Room_Panorama_Feb_2006.jpg',autoLoad:true,showControls:true,showFullscreenCtrl:true,showZoomCtrl:false,mouseZoom:true,keyboardZoom:true,hfov:100,minHfov:45,maxHfov:120,haov:180,vaov:61.7,pitch:0,yaw:0});
 document.getElementById('reset').addEventListener('click',()=>viewer.lookAt(0,0,100,600));
 document.getElementById('plus').addEventListener('click',()=>viewer.setHfov(Math.max(45,viewer.getHfov()-12),400));
 document.getElementById('minus').addEventListener('click',()=>viewer.setHfov(Math.min(120,viewer.getHfov()+12),400));
