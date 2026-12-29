@@ -47,3 +47,15 @@ $('cityMoveBtn').addEventListener('click',()=>{moveMode=!moveMode;$('cityMoveBtn
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&active)interaction('guide');if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault()},{passive:false});
 addEventListener('keyup',e=>keys[e.code]=false);
 })();
+
+document.addEventListener('DOMContentLoaded',()=>{
+ const launch=document.getElementById('openCityGame');
+ if(launch&&!launch.dataset.cityBound){
+  launch.dataset.cityBound='1';
+  launch.addEventListener('click',()=>{
+   if(typeof window.openHistoricalCity==='function') window.openHistoricalCity(window.selectedHistoryCity||'همدان');
+   else { const hint=document.getElementById('mapInfo'); if(hint) hint.textContent='محیط سه‌بعدی هنوز بارگذاری نشده است؛ صفحه را تازه‌سازی کنید.'; }
+  });
+ }
+});
+
