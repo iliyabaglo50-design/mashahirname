@@ -84,6 +84,7 @@ window.openHistoricalCity=(name)=>{
  if(ready){window.openHistoricalCityReal(name);return}
  if(loading)return;
  const box=document.getElementById('cityGame'),msg=document.getElementById('cityLoading');
+ const launch=document.getElementById('openCityGame');if(launch)launch.dataset.cityBound='1';
  box.classList.add('open');msg.classList.remove('hide');msg.textContent='در حال بارگذاری محیط سه‌بعدی…';
  loading=load('https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js')
  .then(()=>load('city-experience.js?v=20261229c'))
