@@ -48,7 +48,7 @@ addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&active)inte
 addEventListener('keyup',e=>keys[e.code]=false);
 })();
 
-document.addEventListener('DOMContentLoaded',()=>{
+const bindCityLaunch=()=>{
  const launch=document.getElementById('openCityGame');
  if(launch&&!launch.dataset.cityBound){
   launch.dataset.cityBound='1';
@@ -57,5 +57,6 @@ document.addEventListener('DOMContentLoaded',()=>{
    else { const hint=document.getElementById('mapInfo'); if(hint) hint.textContent='محیط سه‌بعدی هنوز بارگذاری نشده است؛ صفحه را تازه‌سازی کنید.'; }
   });
  }
-});
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindCityLaunch);else bindCityLaunch();
 
