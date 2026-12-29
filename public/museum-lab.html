@@ -78,18 +78,47 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="city-bottom"><div class="city-hint" id="cityHint">برای حرکت از کلیدهای W A S D یا کلیدهای جهت‌نما استفاده کنید. برای تعامل با راهنما یا بازار، نزدیک شوید و E بزنید.</div><div class="city-actions"><button id="cityMarket">بازار</button><button id="cityGuideBtn">راهنمای محلی</button><button id="cityMoveBtn" class="active">حرکت آزاد</button></div></div>
  </div>
 </div><script>
-(()=>{let loading=null,ready=false;
-const load=(src)=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('بارگذاری ناموفق: '+src));document.head.appendChild(s)});
-window.openHistoricalCity=(name)=>{
- if(ready){window.openHistoricalCityReal(name);return}
- if(loading)return;
- const box=document.getElementById('cityGame'),msg=document.getElementById('cityLoading');
- const launch=document.getElementById('openCityGame');if(launch)launch.dataset.cityBound='1';
- box.classList.add('open');msg.classList.remove('hide');msg.textContent='در حال بارگذاری محیط سه‌بعدی…';
- loading=load('https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js')
- .then(()=>load('city-experience.js?v=20261229c'))
- .then(()=>{ready=typeof window.openHistoricalCity==='function';window.openHistoricalCityReal=window.openHistoricalCity;if(!ready)throw new Error('راه‌انداز شهر آماده نشد');window.openHistoricalCityReal(name)})
- .catch(err=>{console.error(err);msg.textContent='بارگذاری محیط سه‌بعدی انجام نشد. اتصال اینترنت یا مسدودبودن سرویس سه‌بعدی را بررسی کنید.';loading=null});
+(()=>{'use strict';
+let loading=null,realOpen=null;
+const box=document.getElementById('cityGame'),msg=document.getElementById('cityLoading');
+const button=document.getElementById('openCityGame');
+const showError=(error)=>{
+ console.error('City experience failed to load:',error);
+ if(box)box.classList.add('open');
+ if(msg){msg.classList.remove('hide');msg.textContent='بارگذاری شهر کامل نشد. دکمه را دوباره بزنید یا اتصال اینترنت را بررسی کنید.';}
+ loading=null;
 };
+const loadScript=(urls,check)=>new Promise((resolve,reject)=>{
+ let index=0;
+ const attempt=()=>{
+  if(check&&check())return resolve();
+  if(index>=urls.length)return reject(new Error('تمام مسیرهای بارگذاری ناموفق بودند.'));
+  const script=document.createElement('script');let settled=false;
+  const timer=setTimeout(()=>{if(settled)return;settled=true;script.remove();attempt();},12000);
+  script.src=urls[index++];script.async=true;
+  script.onload=()=>{if(settled)return;settled=true;clearTimeout(timer);if(check&&!check()){attempt();return;}resolve();};
+  script.onerror=()=>{if(settled)return;settled=true;clearTimeout(timer);script.remove();attempt();};
+  document.head.appendChild(script);
+ };
+ attempt();
+});
+const launch=async(name)=>{
+ if(realOpen){realOpen(name||window.selectedHistoryCity||'همدان');return;}
+ if(loading)return loading;
+ if(box)box.classList.add('open');
+ if(msg){msg.classList.remove('hide');msg.textContent='در حال آماده‌سازی محیط سه‌بعدی…';}
+ loading=(async()=>{
+  await loadScript(['https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js','https://unpkg.com/three@0.150.1/build/three.min.js'],()=>!!window.THREE);
+  await loadScript(['/city-experience.js?v=20261229-fix1'],()=>typeof window.openHistoricalCity==='function');
+  const candidate=window.openHistoricalCity;
+  if(typeof candidate!=='function')throw new Error('راه‌انداز شهر در دسترس نیست.');
+  realOpen=candidate;window.openHistoricalCity=launch;
+  if(msg)msg.classList.add('hide');
+  realOpen(name||window.selectedHistoryCity||'همدان');
+ })().catch(showError);
+ return loading;
+};
+window.openHistoricalCity=launch;
+if(button&&!button.dataset.cityLaunchBound){button.dataset.cityLaunchBound='1';button.addEventListener('click',()=>launch(window.selectedHistoryCity||'همدان'));}
 })();
 </script></body></html>
