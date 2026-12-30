@@ -15,9 +15,9 @@
 
 .city-launch{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}.city-launch .btn{font-size:11px}
 .city-game{display:none;position:fixed;inset:0;z-index:1000;background:#171914;color:#fff;direction:rtl}.city-game.open{display:block}
-.city-stage{position:absolute;inset:0;overflow:hidden}.city-stage canvas{display:block;width:100%;height:100%}
+.city-stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#a58b65 0%,#42372a 70%,#171914 100%)}.city-stage canvas{display:block;width:100%;height:100%}.city-stage:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(13,15,13,.55),transparent 22%,transparent 70%,rgba(13,15,13,.62)),radial-gradient(ellipse at center,transparent 42%,rgba(8,9,8,.36) 100%);box-shadow:inset 0 0 110px rgba(0,0,0,.35)}
 .city-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
-.city-topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.city-title{background:#171914bd;border:1px solid #ffffff30;border-radius:14px;padding:12px 16px;backdrop-filter:blur(8px)}.city-title b{display:block;font-size:17px}.city-title small{display:block;color:#e8d2b7;margin-top:5px;font-size:11px}.city-close{pointer-events:auto;border:1px solid #ffffff55;background:#171914d9;color:white;border-radius:30px;padding:11px 16px}
+.city-topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.city-title{background:linear-gradient(135deg,#171914df,#493b2cbd);border:1px solid #d9b77b70;border-radius:14px;padding:12px 16px;backdrop-filter:blur(12px);box-shadow:0 12px 38px #0005}.city-title b{display:block;font-size:17px}.city-title small{display:block;color:#e8d2b7;margin-top:5px;font-size:11px}.city-close{pointer-events:auto;border:1px solid #ffffff55;background:#171914d9;color:white;border-radius:30px;padding:11px 16px}
 .city-dialog{align-self:center;max-width:680px;width:min(92vw,680px);background:#fffaf0f2;color:#29251f;border:1px solid #e8d8c2;border-radius:18px;padding:18px 20px;box-shadow:0 20px 70px #0007;pointer-events:auto;display:none}.city-dialog.show{display:block}.city-dialog .local{font-size:19px;font-weight:800;color:#99552e}.city-dialog .translation{font-size:13px;line-height:2;color:#575146;margin-top:8px}.city-dialog .guide-name{font-size:11px;color:#77865d;margin-top:9px}
 .city-bottom{display:flex;justify-content:space-between;align-items:end;gap:12px}.city-hint{background:#171914bd;border:1px solid #ffffff30;border-radius:12px;padding:10px 13px;font-size:11px;line-height:1.9;max-width:480px}.city-actions{display:flex;gap:7px;pointer-events:auto;flex-wrap:wrap}.city-actions button{background:#fffaf0e8;color:#29251f;border:0;border-radius:10px;padding:10px 13px;font-size:11px}.city-actions button.active{background:#d9824c;color:white}
 .city-crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);opacity:.85}.city-crosshair:before,.city-crosshair:after{content:"";position:absolute;background:#fff}.city-crosshair:before{width:18px;height:2px;top:8px}.city-crosshair:after{height:18px;width:2px;left:8px}
@@ -109,7 +109,7 @@ const launch=async(name)=>{
  if(msg){msg.classList.remove('hide');msg.textContent='در حال آماده‌سازی محیط سه‌بعدی…';}
  loading=(async()=>{
   await loadScript(['https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js','https://unpkg.com/three@0.150.1/build/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/0.150.1/three.min.js'],()=>!!(window.THREE&&window.THREE.WebGLRenderer));
-  await loadScript(['/city-experience.js?v=20261230-city-fix6'],()=>window.openHistoricalCity!==launch);
+  await loadScript(['/city-experience.js?v=20261230-cinematic-v1'],()=>window.openHistoricalCity!==launch);
   const candidate=window.openHistoricalCity;
   if(typeof candidate!=='function')throw new Error('راه‌انداز شهر در دسترس نیست.');
   realOpen=candidate;window.openHistoricalCity=launch;
