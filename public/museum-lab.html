@@ -109,7 +109,7 @@ const launch=async(name)=>{
  if(msg){msg.classList.remove('hide');msg.textContent='در حال آماده‌سازی محیط سه‌بعدی…';}
  loading=(async()=>{
   await loadScript(['https://raw.githubusercontent.com/mrdoob/three.js/r150/build/three.min.js','https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/0.150.1/three.min.js','https://unpkg.com/three@0.150.1/build/three.min.js'],()=>!!window.THREE);
-  await loadScript(['/city-experience.js?v=20261230-fix4'],()=>window.openHistoricalCity!==launch);
+  await loadScript(['/city-experience.js?v=20261230-fix5'],()=>window.openHistoricalCity!==launch);
   const candidate=window.openHistoricalCity;
   if(typeof candidate!=='function')throw new Error('راه‌انداز شهر در دسترس نیست.');
   realOpen=candidate;window.openHistoricalCity=launch;
