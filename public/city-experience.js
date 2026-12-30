@@ -36,7 +36,7 @@ renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX
 }
 function showGreeting(){const d=cities[active];$('cityGreeting').textContent=d.greeting;$('cityTranslation').textContent=d.translation;$('cityGuide').textContent=d.guide;$('cityDialog').classList.add('show')}
 function interaction(type){const d=cities[active];$('cityDialog').classList.add('show');if(type==='market'){$('cityGreeting').textContent='بازار تاریخی '+active;$('cityTranslation').textContent=d.market;$('cityGuide').textContent='در این بخش، غرفه‌ها و رفت‌وآمد مردم را در بازسازی تعاملی ببینید.'}else showGreeting()}
-function stop(){if(raf)cancelAnimationFrame(raf);raf=null;if(renderer){renderer.dispose();renderer.domElement.remove()}if(resizeFn)removeEventListener('resize',resizeFn);scene=null;camera=null;renderer=null;people=[]}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=null;if(renderer){renderer.dispose();renderer.domElement.remove()}keys={};if(resizeFn)removeEventListener('resize',resizeFn);scene=null;camera=null;renderer=null;people=[]}
 function open(name){if(!cities[name])name='همدان';active=name;window.selectedHistoryCity=name;$('cityGameTitle').textContent=name;$('cityGameEra').textContent=cities[name].era+' · بازسازی تفسیری';$('cityDialog').classList.remove('show');$('cityGame').classList.add('open');$('cityLoading').classList.remove('hide');stop();try{if(!window.THREE)throw new Error('three unavailable');buildCity(name);$('cityLoading').classList.add('hide')}catch(e){$('cityLoading').textContent='برای نمایش شهر، اتصال به کتابخانهٔ سه‌بعدی لازم است. صفحه را دوباره بارگذاری کنید.';console.error(e)}}
 window.openHistoricalCity=open;
 $('closeCityGame').addEventListener('click',()=>{$('cityGame').classList.remove('open');stop()});
@@ -48,15 +48,4 @@ addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&active)inte
 addEventListener('keyup',e=>keys[e.code]=false);
 })();
 
-const bindCityLaunch=()=>{
- const launch=document.getElementById('openCityGame');
- if(launch&&!launch.dataset.cityBound){
-  launch.dataset.cityBound='1';
-  launch.addEventListener('click',()=>{
-   if(typeof window.openHistoricalCity==='function') window.openHistoricalCity(window.selectedHistoryCity||'همدان');
-   else { const hint=document.getElementById('mapInfo'); if(hint) hint.textContent='محیط سه‌بعدی هنوز بارگذاری نشده است؛ صفحه را تازه‌سازی کنید.'; }
-  });
- }
-};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindCityLaunch);else bindCityLaunch();
 
