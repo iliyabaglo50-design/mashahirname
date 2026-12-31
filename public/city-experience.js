@@ -35,11 +35,43 @@ function person(parent,x,z,cloth,skin=0xb9825e,isGuide=false){
  g.userData={phase:Math.random()*6,originX:x,originZ:z,armL,armR,legL,legR};return g
 }
 function trimColor(style){return mat(({median:0x806047,bukhara:0x3e716d,alexandria:0x9d7650,granada:0x8b4934,rome:0x80533e})[style]||0x806047)}
+function surfaceTexture(base,seed=1,scale=1){
+ const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;
+ const ctx=canvas.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,512,512);
+ let s=seed>>>0;const rand=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+ for(let i=0;i<19000;i++){const v=Math.floor(rand()*46)-23;ctx.fillStyle='rgba('+[v>0?255:0,v>0?255:0,v>0?255:0,Math.abs(v)/300].join(',')+')';ctx.fillRect(rand()*512,rand()*512,1+rand()*3,1+rand()*3)}
+ ctx.strokeStyle='rgba(55,39,25,.16)';ctx.lineWidth=2;
+ for(let y=0;y<512;y+=64){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(512,y);ctx.stroke()}
+ const tex=new THREE.CanvasTexture(canvas);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(scale,scale);tex.colorSpace=THREE.SRGBColorSpace;return tex;
+}
+function addLantern(parent,x,y,z,glow){
+ const frame=mat(0x493421,.55),glass=new THREE.MeshStandardMaterial({color:glow,emissive:glow,emissiveIntensity:.75,roughness:.25});
+ const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(.28,.42,.28),glass);g.add(body);
+ for(const yy of [-.25,.25]){const rim=new THREE.Mesh(new THREE.BoxGeometry(.38,.055,.38),frame);rim.position.y=yy;g.add(rim)}
+ const cap=new THREE.Mesh(new THREE.ConeGeometry(.22,.2,4),frame);cap.position.y=.34;g.add(cap);
+ const light=new THREE.PointLight(glow,1.1,8,2);light.position.y=0;g.add(light);return g;
+}
+function addTree(parent,x,z){
+ const trunk=mat(0x62432b),leaf=mat(0x526b3e);
+ const t=new THREE.Group();t.position.set(x,0,z);parent.add(t);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,2.4,8),trunk);stem.position.y=1.2;t.add(stem);
+ for(let i=0;i<5;i++){const crown=new THREE.Mesh(new THREE.SphereGeometry(.8,12,10),leaf);crown.position.set(Math.sin(i*1.25)*.55,2.35+Math.cos(i*1.7)*.35,Math.cos(i*1.25)*.5);crown.scale.set(1,.8,1);t.add(crown)}
+ return t;
+}
 function buildCity(name){
 const d=cities[name];scene=new THREE.Scene();const sky={median:0xb8c9ca,bukhara:0xc9c0a3,alexandria:0xa8cbd3,granada:0xc3b9a4,rome:0xbec9cb}[d.style];scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,35,105);
 scene.add(new THREE.HemisphereLight(0xffefd7,0x59604a,1.55));const fill=new THREE.DirectionalLight(0xffc88b,.55);fill.position.set(20,12,-25);scene.add(fill);const sun=new THREE.DirectionalLight(0xffe1b5,2.3);sun.position.set(-18,30,15);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.camera.left=-45;sun.shadow.camera.right=45;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-45;scene.add(sun);
-const ground=mat(({median:0xb9a98b,bukhara:0xc6ad83,alexandria:0xd5c4a0,granada:0xb9a27e,rome:0x9c988b})[d.style]);box(scene,0,-.35,0,100,.5,100,ground);
+const ground=mat(({median:0xb9a98b,bukhara:0xc6ad83,alexandria:0xd5c4a0,granada:0xb9a27e,rome:0x9c988b})[d.style]);
+ground.map=surfaceTexture('#b8a98e',17,7);ground.color.set(0xffffff);ground.roughness=.96;
+box(scene,0,-.35,0,100,.5,100,ground);
+// A hand-laid stone street with varied paving, worn edges and a raised central path.
+const paving=mat(0xc8b89b);paving.map=surfaceTexture('#bcae94',31,5);paving.color.set(0xffffff);
+for(let z=-39;z<40;z+=2.1)for(let x=-3.1;x<=3.1;x+=1.55){const tile=box(scene,x,-.055,z,1.48,.07,1.98,paving);tile.position.x+=((Math.floor(z)+Math.floor(x))%2)*.12;}
+const curb=mat(0x806f59);box(scene,-3.75,.08,0,.22,.22,80,curb);box(scene,3.75,.08,0,.22,.22,80,curb);
 const stone=mat(({median:0x9e8062,bukhara:0xc17f4b,alexandria:0xd7c49c,granada:0xc18a52,rome:0xb7aa94})[d.style]),light=mat(0xe4cda9),roofM=mat(({median:0x80634c,bukhara:0x4b8c83,alexandria:0x9b8064,granada:0x9d543a,rome:0x8e5140})[d.style]),wood=mat(0x67452f),cloth=mat(0x9a4930),green=mat(0x7c9360);
+stone.map=surfaceTexture('#a88a6a',43,2.2);stone.color.set(0xffffff);stone.roughness=.94;
+wood.map=surfaceTexture('#684a34',71,1.5);wood.color.set(0xffffff);
 box(scene,0,.02,0,7,.08,80,mat(0xb7a58a));
 for(let side of [-1,1])for(let i=0;i<8;i++){let z=-34+i*9,x=side*(8+(i%3)*1.5),w=5+(i%2),h=4+(i%3)*1.1;const facade=box(scene,x,h/2,z,w,h,5,i%2?stone:light);facade.castShadow=true;for(let wy=1.35;wy<h-.45;wy+=1.55){for(let wx=-1;wx<=1;wx++){const win=box(scene,x+wx*w*.27,wy,z+2.56,.62,.9,.07,wood);const lintel=box(scene,x+wx*w*.27,wy+.52,z+2.6,.78,.12,.12,light);box(scene,x+wx*w*.27,wy,z+2.66,.07,.88,.05,trimColor(d.style));}}if(d.style==='rome'){roof(scene,x,h,z,w,1.8,5,roofM);for(let c=-1;c<=1;c++)box(scene,x+c*1.25,1.45,z+2.55,.28,2.9,.35,light)}else{roof(scene,x,h+.5,z,w,1.5,5,roofM);for(let c=-1;c<=1;c++)box(scene,x+c*1.45,1.2,z+2.55,.22,2.4,.28,wood)}}
 if(d.style==='median'){for(let i=0;i<4;i++){const y=1+i*1.7;box(scene,-23,y,-14,10,1.4,9,stone);box(scene,23,y,-14,10,1.4,9,stone)}}
@@ -50,8 +82,41 @@ if(d.style==='rome'){const col=new THREE.Mesh(new THREE.CylinderGeometry(8,8,2,3
 marketGroup=new THREE.Group();scene.add(marketGroup);for(let i=0;i<6;i++){const x=(i%2?1:-1)*(4.5+(i%3)*1.2),z=5+Math.floor(i/2)*7;box(marketGroup,x,1.2,z,2.5,2.4,2,wood);const canopy=box(marketGroup,x,2.55,z,3.2,.22,2.6,i%2?cloth:green);canopy.castShadow=true;for(let k=0;k<5;k++){const stripe=box(marketGroup,x-1.25+k*.62,2.69,z, .035,.035,2.55,mat(0xe6c99a));stripe.position.y=2.69;}canopy.rotation.z=(i%2?.04:-.04);for(let j=0;j<3;j++){const goods=new THREE.Mesh(new THREE.SphereGeometry(.24,14,10),mat([0xb87943,0x829b65,0xd2a64e][j]));goods.castShadow=true;goods.position.set(x-0.7+j*.65,1.55,z-1.08);marketGroup.add(goods)}}
 people=[];for(let i=0;i<20;i++){let p=person(scene,-4+(i%5)*2, -19+Math.floor(i/5)*8,[0x8e5337,0x667b56,0xb18a5c,0x6f647e,0x9a6242][i%5]);p.userData={phase:i*.8,originX:p.position.x,originZ:p.position.z};people.push(p)}
 guide=person(scene,1.8,3,({median:0x8b5134,bukhara:0x527b76,alexandria:0xb48b62,granada:0x76513b,rome:0x9a805d})[d.style],0xb9825e,true);
+// Architectural detail pass: masonry bands, carved portals, timber balconies and warm street lighting.
+const trim=mat(0x6e5037),darkStone=mat(0x594638),metal=mat(0x382b20,.48);
+for(let side of [-1,1]){
+ for(let i=0;i<8;i++){
+  const z=-34+i*9,x=side*(8+(i%3)*1.5),w=5+(i%2),h=4+(i%3)*1.1;
+  // Deep-set window reveals and lintels give façades real depth.
+  for(let wy=1.35;wy<h-.45;wy+=1.55)for(let wx=-1;wx<=1;wx++){
+   box(scene,x+wx*w*.27,wy,z+2.68,.78,1.05,.12,darkStone);
+   box(scene,x+wx*w*.27,wy+.55,z+2.75,.9,.13,.16,light);
+   box(scene,x+wx*w*.27-.37,wy,z+2.76,.08,1.02,.12,trim);
+   box(scene,x+wx*w*.27+.37,wy,z+2.76,.08,1.02,.12,trim);
+  }
+  box(scene,x,h-.25,z+2.72,w+.15,.22,.18,trim);
+  // Small projecting balcony and carved brackets.
+  if(i%2===0){
+   box(scene,x,h*.62,z+2.95,2.1,.12,.75,wood);
+   for(let q=-2;q<=2;q++)box(scene,x+q*.42,h*.62-.28,z+3.28,.055,.5,.055,metal);
+   for(let q=-1;q<=1;q++)box(scene,x+q*.65,h*.62-.12,z+2.9,.14,.24,.14,trim);
+  }
+ }
+}
+for(let z=-29;z<31;z+=12){addLantern(scene,-4.1,3.1,z,0xffb65b);addLantern(scene,4.1,3.1,z,0xffc879)}
+if(d.style==='bukhara'||d.style==='granada'){addTree(scene,-12,10);addTree(scene,13,17)}
+// A monumental city gate anchors the vanishing point and makes the street read as a place.
+const gate=new THREE.Group();gate.position.set(0,0,-38);scene.add(gate);
+box(gate,0,3.7,0,15,7.4,2.2,stone);
+box(gate,0,7.55,.05,16,.38,2.5,trim);
+for(let side of [-1,1]){box(gate,side*5.2,4.2,1.2,1.2,8.4,1.1,light);for(let k=0;k<5;k++)box(gate,side*5.2,1.2+k*1.35,1.82,1.35,.09,.08,trim)}
+const portal=new THREE.Mesh(new THREE.BoxGeometry(5.2,5.8,.5),darkStone);portal.position.set(0,2.9,1.15);gate.add(portal);
+const archTop=new THREE.Mesh(new THREE.TorusGeometry(2.55,.22,10,32,Math.PI),trim);archTop.rotation.z=Math.PI;archTop.position.set(0,5.6,1.45);gate.add(archTop);
+for(let k=0;k<7;k++){const rosette=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),mat(k%2?0xb88a50:0x806044));rosette.position.set(-2.2+k*.73,6.65,1.4);gate.add(rosette)}
+// Market awnings gain stitched edges, hanging textiles and clustered produce.
+for(let i=0;i<6;i++){const x=(i%2?1:-1)*(4.5+(i%3)*1.2),z=5+Math.floor(i/2)*7;for(let k=0;k<7;k++){const val=box(marketGroup,x-1.45+k*.48,2.72,z, .025,.05,2.65,k%2?mat(0xe4c99d):mat(0x744b36));}for(let j=0;j<4;j++){const sack=new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),mat([0xb47a3e,0x71824d,0xc7a45c,0x8e5940][j]));sack.scale.set(1,.75,1);sack.position.set(x-.8+j*.5,1.25,z-1.22);marketGroup.add(sack)}}
 camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,180);camera.position.set(0,16,27);yaw=Math.PI;pitch=-.25;
-renderer=new THREE.WebGLRenderer({antialias:innerWidth>720,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<=720?1.15:1.45));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;if('SRGBColorSpace' in THREE)renderer.outputColorSpace=THREE.SRGBColorSpace;let stage=$('cityStage');if(!stage){const game=$('cityGame');if(!game)throw new Error('بخش نمایش شهر در صفحه پیدا نشد.');stage=document.createElement('div');stage.id='cityStage';stage.className='city-stage';game.prepend(stage)}stage.querySelectorAll('canvas').forEach(c=>c.remove());stage.prepend(renderer.domElement);
+renderer=new THREE.WebGLRenderer({antialias:innerWidth>720,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<=720?1.15:1.45));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(sky,1);if('SRGBColorSpace' in THREE)renderer.outputColorSpace=THREE.SRGBColorSpace;let stage=$('cityStage');if(!stage){const game=$('cityGame');if(!game)throw new Error('بخش نمایش شهر در صفحه پیدا نشد.');stage=document.createElement('div');stage.id='cityStage';stage.className='city-stage';game.prepend(stage)}stage.querySelectorAll('canvas').forEach(c=>c.remove());stage.prepend(renderer.domElement);
 clock=new THREE.Clock();started=false;const start=performance.now();function animate(){raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(!started){const t=Math.min(1,(performance.now()-start)/2600);camera.position.set(0,16-13*(t*t*(3-2*t)),27-17*t);camera.lookAt(0,1,0);if(t===1){started=true;showGreeting()}}else{let forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);if(moveMode&&(forward||side)){const v=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));const right=new THREE.Vector3(v.z,0,-v.x);camera.position.addScaledVector(v,forward*dt*7);camera.position.addScaledVector(right,side*dt*7);camera.position.x=THREE.MathUtils.clamp(camera.position.x,-29,29);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-36,35)}camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;people.forEach(p=>{const u=p.userData;u.phase+=dt*1.25;p.position.x=u.originX+Math.sin(u.phase*.45)*1.8;p.position.z=u.originZ+Math.cos(u.phase*.32)*1.25;const gait=Math.sin(u.phase*3.2)*.42;u.legL.rotation.x=gait;u.legR.rotation.x=-gait;u.armL.rotation.x=-gait*.55;u.armR.rotation.x=gait*.55})}renderer.render(scene,camera)}animate();
 resizeFn=()=>{if(!camera||!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)};addEventListener('resize',resizeFn);
 renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointerup',()=>drag=false);renderer.domElement.addEventListener('pointermove',e=>{if(!drag||!started)return;yaw-=(e.clientX-lastX)*.004;pitch=THREE.MathUtils.clamp(pitch-(e.clientY-lastY)*.003,-1.1,.8);lastX=e.clientX;lastY=e.clientY});
