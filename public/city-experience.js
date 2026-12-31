@@ -79,6 +79,52 @@ if(d.style==='bukhara'){for(let x of [-18,18]){const tower=new THREE.Mesh(new TH
 if(d.style==='alexandria'){const tower=box(scene,-22,8,-20,7,16,7,light);roof(scene,-22,16,-20,7,3,7,roofM);for(let i=0;i<6;i++)box(scene,22,2,-28+i*5,1,4,1,light)}
 if(d.style==='granada'){for(let z of [-18,-8]){const dome=new THREE.Mesh(new THREE.SphereGeometry(4,18,12,0,Math.PI*2,0,Math.PI/2),roofM);dome.position.set(-19,5,z);scene.add(dome)}for(let x=-3;x<=3;x+=3)arch(scene,x,-22,stone)}
 if(d.style==='rome'){const col=new THREE.Mesh(new THREE.CylinderGeometry(8,8,2,32),stone);col.position.set(22,1,-20);scene.add(col);for(let i=0;i<12;i++){let a=i*Math.PI/6;box(scene,22+8*Math.cos(a),3,-20+8*Math.sin(a),.8,4,.8,light)}}
+// City-specific landmark pass: each destination receives a distinct, recognizable architectural silhouette.
+function addCityLandmark(name){
+ const d=cities[name], stone=mat(({median:0xb18c66,bukhara:0xc79a62,alexandria:0xd8c6a3,granada:0xc69b69,rome:0xb8aa91})[d.style]), edge=mat(({median:0x76543b,bukhara:0x397a73,alexandria:0x9c7952,granada:0x8c4932,rome:0x8e5942})[d.style]), shadow=mat(0x49382b);
+ const g=new THREE.Group();g.position.set(0,0,-25);scene.add(g);
+ const cylinder=(x,y,z,r1,r2,h,m,segments=24)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
+ const dome=(x,y,z,r,m)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,24,16,0,Math.PI*2,0,Math.PI/2),m);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o};
+ const wall=(x,y,z,w,h,dep,m)=>{const o=box(g,x,y,z,w,h,dep,m);o.castShadow=true;o.receiveShadow=true;return o};
+ if(name==='همدان'){
+  // Interpretive reconstruction: a fortified Median-period mud-brick citadel, not a claim of an excavated intact monument.
+  wall(0,2.5,0,17,5,2,stone);wall(0,5.1,0,18,.35,2.3,edge);
+  for(let x=-7;x<=7;x+=3.5){wall(x,6.2,0,1.2,2.4,1.5,stone);roof(g,x,7.4,0,1.3,1.2,1.5,edge)}
+  wall(0,2.4,1.1,5,4.8,.35,shadow);for(let x=-5;x<=5;x+=2.5){wall(x,1.2,1.3,.18,2.4,.2,edge)}
+  for(let x=-8;x<=8;x+=2)wall(x,.35,1.25,.1,.7,.16,edge);
+ }else if(name==='بخارا'){
+  // Kalyan-style minaret: tapered brick shaft with ornamental horizontal bands.
+  const tower=new THREE.Group();tower.position.set(-7,0,0);g.add(tower);
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(1.25,2.05,13,32),stone);shaft.position.y=6.5;shaft.castShadow=true;tower.add(shaft);
+  for(let y=1.2;y<12.5;y+=1.35){const band=new THREE.Mesh(new THREE.CylinderGeometry(2.05-y*.061,2.05-y*.061,.16,32),edge);band.position.y=y;tower.add(band)}
+  cylinder(-7,13.25,0,1.15,1.3,1.1,edge,24);cylinder(-7,14.05,0,1.42,1.42,.28,shadow,24);
+  for(let a=0;a<12;a++){const ang=a*Math.PI/6;const slit=wall(-7+1.18*Math.cos(ang),9,1.18*Math.sin(ang),.13,.85,.13,shadow);slit.rotation.y=-ang}
+  // Ark-like fortified gate and courtyard walls.
+  wall(6,3,0,12,6,1.4,stone);wall(6,6.15,0,12,.3,1.7,edge);wall(6,2.1,.85,3.2,4.2,.25,shadow);
+  dome(6,6.1,-1,2.2,edge);
+ }else if(name==='اسکندریه'){
+  // Pharos lighthouse-inspired stepped harbor tower, a documented historical landmark reconstruction.
+  wall(-2,2.5,0,13,5,11,stone);wall(-2,7.1,0,9,4.2,8,light);wall(-2,11,0,5.5,3.6,5.5,stone);
+  cylinder(-2,13.2,0,2.4,2.4,.5,edge,8);cylinder(-2,14.3,0,1.2,1.2,2,stone,12);
+  const flame=new THREE.PointLight(0xffc36a,2.2,26);flame.position.set(-2,15.5,0);g.add(flame);
+  const glow=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),new THREE.MeshStandardMaterial({color:0xffd17b,emissive:0xffa32a,emissiveIntensity:2}));glow.position.copy(flame.position);g.add(glow);
+  for(let x=-7;x<=3;x+=2)wall(x,1.5,5.65,.22,3,.3,edge);
+ }else if(name==='گرانادا'){
+  // Alhambra-inspired Nasrid palace court with horseshoe arches, patterned arcade and reflecting pool.
+  wall(0,3.3,0,19,6.6,1.1,stone);wall(0,6.7,0,20,.28,1.3,edge);
+  for(let x=-7.5;x<=7.5;x+=3){wall(x,2.2,.65,.35,4.4,.45,edge);const archRing=new THREE.Mesh(new THREE.TorusGeometry(1.45,.18,10,24,Math.PI),edge);archRing.position.set(x+1.45,4.4,.9);archRing.rotation.z=Math.PI;g.add(archRing)}
+  wall(0,.16,4,12,.24,5,mat(0x6b9a9a,.2));
+  for(let x=-4;x<=4;x+=2)for(let z=2;z<=6;z+=2){const tile=wall(x,.31,z,.85,.05,.85,(x+z)%2?edge:light);tile.rotation.y=Math.PI/4}
+  dome(0,7.2,-1,3,edge);
+ }else if(name==='رم'){
+  // Colosseum-inspired elliptical amphitheatre with repeated arcades and engaged columns.
+  const oval=new THREE.Mesh(new THREE.CylinderGeometry(9,10,7,48,1,true),stone);oval.position.set(0,3.5,0);oval.scale.z=.72;oval.castShadow=true;g.add(oval);
+  for(let level=0;level<2;level++)for(let i=0;i<24;i++){const a=i*Math.PI/12,x=9.2*Math.cos(a),z=6.7*Math.sin(a);const p=wall(x,1.8+level*3.35,z,1.1,2.5,.35,shadow);p.rotation.y=-a;const lintel=wall(x,3.08+level*3.35,z,1.35,.18,.4,edge);lintel.rotation.y=-a}
+  const crown=new THREE.Mesh(new THREE.TorusGeometry(9.4,.3,10,48),edge);crown.position.y=7; crown.scale.z=.72;g.add(crown);
+  const arena=new THREE.Mesh(new THREE.CircleGeometry(6.2,48),mat(0xb49a75));arena.rotation.x=-Math.PI/2;arena.position.y=.08;arena.scale.y=.72;g.add(arena);
+ }
+}
+addCityLandmark(name);
 marketGroup=new THREE.Group();scene.add(marketGroup);for(let i=0;i<6;i++){const x=(i%2?1:-1)*(4.5+(i%3)*1.2),z=5+Math.floor(i/2)*7;box(marketGroup,x,1.2,z,2.5,2.4,2,wood);const canopy=box(marketGroup,x,2.55,z,3.2,.22,2.6,i%2?cloth:green);canopy.castShadow=true;for(let k=0;k<5;k++){const stripe=box(marketGroup,x-1.25+k*.62,2.69,z, .035,.035,2.55,mat(0xe6c99a));stripe.position.y=2.69;}canopy.rotation.z=(i%2?.04:-.04);for(let j=0;j<3;j++){const goods=new THREE.Mesh(new THREE.SphereGeometry(.24,14,10),mat([0xb87943,0x829b65,0xd2a64e][j]));goods.castShadow=true;goods.position.set(x-0.7+j*.65,1.55,z-1.08);marketGroup.add(goods)}}
 people=[];for(let i=0;i<20;i++){let p=person(scene,-4+(i%5)*2, -19+Math.floor(i/5)*8,[0x8e5337,0x667b56,0xb18a5c,0x6f647e,0x9a6242][i%5]);p.userData={phase:i*.8,originX:p.position.x,originZ:p.position.z};people.push(p)}
 guide=person(scene,1.8,3,({median:0x8b5134,bukhara:0x527b76,alexandria:0xb48b62,granada:0x76513b,rome:0x9a805d})[d.style],0xb9825e,true);
