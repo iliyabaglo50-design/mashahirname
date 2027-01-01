@@ -7,7 +7,7 @@ const cities={
 'گرانادا':{era:'دوران نصریان · بازسازی آموزشی شهر اندلس',style:'granada',greeting:'مرحباً بكم في غرناطة!',translation:'به گرانادا خوش آمدید! (زبان: عربی؛ برگردان فارسی: به گرانادا خوش آمدید.)',guide:'راهنمای محلی · پوشش الهام‌گرفته از جامه‌های دورهٔ نصریان در اندلس',market:'در بازار اندلسی، گذرگاه‌های باریک، دکان‌های کوچک، سفال، منسوجات و دادوستد روزانه را می‌بینید. این صحنه بازسازی تفسیری است، نه تصویر مستند یک خیابان مشخص.'},
 'رم':{era:'دوران امپراتوری روم · بازسازی آموزشی شهر باستانی',style:'rome',greeting:'Salve! Salvē, ad urbem Rōmam!',translation:'درود! به شهر رم خوش آمدید. (زبان: لاتین؛ برگردان فارسی: سلام، به شهر رم خوش آمدید.)',guide:'راهنمای محلی · پوشش الهام‌گرفته از تونیک و ردای رومی',market:'به بازار و میدان عمومی رم قدم بگذارید؛ جایی برای خریدوفروش، گفت‌وگو و شنیدن خبرهای شهر. معماری از الگوهای عمومی شهرسازی رومی الهام گرفته است.'}
 };
-let scene,camera,renderer,raf,clock,active=null,keys={},people=[],guide=null,marketGroup=null,started=false,drag=false,lastX=0,lastY=0,yaw=0,pitch=0,moveMode=true,resizeFn=null,lanternLights=[],dust=null,walkVelocity=null,cityTime=0,jumpVelocity=0,onGround=true;
+let scene,camera,renderer,raf,clock,active=null,keys={},people=[],guide=null,marketGroup=null,started=false,drag=false,lastX=0,lastY=0,yaw=0,pitch=0,moveMode=true,resizeFn=null,lanternLights=[],dust=null,walkVelocity=null,cityTime=0,jumpVelocity=0,onGround=true,landmarkFallback=null,modelLoader=null;
 function mat(color,rough=.85){return new THREE.MeshStandardMaterial({color,roughness:rough})}
 function box(parent,x,y,z,w,h,d,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o}
 function roof(parent,x,y,z,w,h,d,m,rot=0){const o=new THREE.Mesh(new THREE.ConeGeometry(w*.72,h,4),m);o.position.set(x,y,z);o.scale.set(1,1,d/w);o.rotation.y=Math.PI/4+rot;parent.add(o);return o}
@@ -82,7 +82,7 @@ if(d.style==='rome'){const col=new THREE.Mesh(new THREE.CylinderGeometry(8,8,2,3
 // City-specific landmark pass: each destination receives a distinct, recognizable architectural silhouette.
 function addCityLandmark(name){
  const d=cities[name], stone=mat(({median:0xb18c66,bukhara:0xc79a62,alexandria:0xd8c6a3,granada:0xc69b69,rome:0xb8aa91})[d.style]), edge=mat(({median:0x76543b,bukhara:0x397a73,alexandria:0x9c7952,granada:0x8c4932,rome:0x8e5942})[d.style]), shadow=mat(0x49382b);
- const g=new THREE.Group();g.position.set(0,0,-25);scene.add(g);
+ const g=new THREE.Group();g.position.set(0,0,-25);scene.add(g);landmarkFallback=g;
  const cylinder=(x,y,z,r1,r2,h,m,segments=24)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
  const dome=(x,y,z,r,m)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,24,16,0,Math.PI*2,0,Math.PI/2),m);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o};
  const wall=(x,y,z,w,h,dep,m)=>{const o=box(g,x,y,z,w,h,dep,m);o.castShadow=true;o.receiveShadow=true;return o};
@@ -125,6 +125,22 @@ function addCityLandmark(name){
  }
 }
 addCityLandmark(name);
+async function loadCityLandmark(city){
+ const assets={
+  'اسکندریه':{url:'https://mint.gg/free-3d-models/download/lighthouse-of-alexandria.glb',scale:8.5,position:[-22,0,-20]},
+  'گرانادا':{url:'https://mint.gg/free-3d-models/download/alhambra-palace.glb',scale:9,position:[0,0,-25]},
+  'رم':{url:'https://mint.gg/free-3d-models/download/roman-colosseum.glb',scale:10,position:[0,0,-25]}
+ };
+ const asset=assets[city];if(!asset)return;
+ try{
+  if(!modelLoader){
+   if(!document.querySelector('script[type="importmap"]')){const map=document.createElement('script');map.type='importmap';map.textContent=JSON.stringify({imports:{three:'https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.module.js'}});document.head.appendChild(map)}
+   const mod=await import('https://cdn.jsdelivr.net/npm/three@0.150.1/examples/jsm/loaders/GLTFLoader.js');modelLoader=new mod.GLTFLoader();modelLoader.setCrossOrigin('anonymous');
+  }
+  modelLoader.load(asset.url,gltf=>{if(active!==city||!scene)return;const model=gltf.scene;model.scale.setScalar(asset.scale);model.position.set(...asset.position);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.envMapIntensity=1.05;o.material.needsUpdate=true}}});scene.add(model);if(landmarkFallback){scene.remove(landmarkFallback);landmarkFallback=null}},undefined,error=>console.warn('CC0 landmark model unavailable; keeping local reconstruction:',city,error));
+ }catch(error){console.warn('GLB loader unavailable; keeping local reconstruction:',city,error)}
+}
+loadCityLandmark(name);
 // Atmospheric pass: warm volumetric-style ambience, subtle drifting dust and a readable skyline.
 const skyDome=new THREE.Mesh(new THREE.SphereGeometry(150,24,16),new THREE.MeshBasicMaterial({color:sky,side:THREE.BackSide,fog:false}));scene.add(skyDome);
 const sunDisc=new THREE.Mesh(new THREE.SphereGeometry(2.8,20,16),new THREE.MeshBasicMaterial({color:0xffd59a}));sunDisc.position.set(-42,42,-76);scene.add(sunDisc);
