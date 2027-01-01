@@ -55,8 +55,8 @@ function archOutline(x,y,z,w,h,rot=0,material=tileCobalt){
 }
 function facadeBay(x,z,w,h,rot=0){
  pointedArchPanel(w,h,.9,plaster,x,0,z,rot);
- const frontZ=z-(rot?-.52:.52);
- archOutline(x,0,frontZ,w,h,rot,tileCobalt);
+ const frontX=x-(rot?.52:0),frontZ=z-(rot?0:.52);
+ archOutline(frontX,0,frontZ,w,h,rot,tileCobalt);
  // carved imposts and two-storey spandrel ornament
  for(const side of [-1,1]){
   const p=new THREE.Vector3(x+side*w*.36,0,z);if(rot)p.z=z+side*w*.36;
@@ -76,17 +76,17 @@ arcadeX(-190,120,20);arcadeX(190,120,20);arcadeZ(-60,380,62);arcadeZ(60,380,62);
 // Richly tiled monumental iwans, with deep pointed portals rather than flat boxes.
 function iwan(x,z,w,h,rot=0,depth=3){
  const base=pointedArchPanel(w,h,depth,brickRed,x,0,z,rot);
- const face=pointedArchPanel(w*.84,h*.91,.45,tileTurq,x,.18,z-(rot?-.2:1.72),rot);
- const inset=pointedArchPanel(w*.65,h*.79,.38,tileCobalt,x,.25,z-(rot?-.48:2.05),rot);
- const inner=pointedArchPanel(w*.47,h*.64,.22,woodDark,x,.32,z-(rot?-.7:2.3),rot);
+ const fx=x-(rot?1.72:0),fz=z-(rot?0:1.72);
+ const face=pointedArchPanel(w*.84,h*.91,.45,tileTurq,fx,.18,fz,rot);
+ const inset=pointedArchPanel(w*.65,h*.79,.38,tileCobalt,x-(rot?2.05:0),.25,z-(rot?0:2.05),rot);
+ const inner=pointedArchPanel(w*.47,h*.64,.22,woodDark,x-(rot?2.3:0),.32,z-(rot?0:2.3),rot);
  for(let level=0;level<7;level++){
   const y=1.2+level*(h*.105);const span=w*(.77-level*.035);
-  box(span,.12,.14,level%2?tileIvory:tileCobalt,x,y,z-(rot?-.95:2.42));
+  const band=box(rot?.14:span,.12,rot?span:.14,level%2?tileIvory:tileCobalt,x-(rot?2.42:0),y,z-(rot?0:2.42));
  }
- // layered tile border and small star medallions
  for(let side of [-1,1])for(let j=0;j<9;j++){
   const yy=1+j*h*.085;const xx=x+side*w*.39;
-  const tile=box(.18,.18,.12,tileIvory,xx,yy,z-(rot?-.98:2.5));tile.rotation.z=Math.PI/4;
+  const tile=box(.18,.18,.12,tileIvory,xx-(rot?2.5:0),yy,z-(rot?0:2.5));tile.rotation.z=Math.PI/4;
  }
  return {base,face,inset,inner};
 }
