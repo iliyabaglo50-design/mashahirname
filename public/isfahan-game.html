@@ -42,15 +42,16 @@ function pointedArchPanel(w,h,depth,material,x,y,z,rot=0){
  const hole=new THREE.Path(),hw=w*.31,cx=w/2,sp=h*.52,ap=h*.91;
  hole.moveTo(cx-hw,0);hole.lineTo(cx-hw,sp);hole.quadraticCurveTo(cx-hw*.72,h*.78,cx,ap);hole.quadraticCurveTo(cx+hw*.72,h*.78,cx+hw,sp);hole.lineTo(cx+hw,0);hole.closePath();s.holes.push(hole);
  const g=new THREE.ExtrudeGeometry(s,{depth:depth,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.035,bevelThickness:.035});
- const o=mesh(g,material,x-w/2,y,z-depth/2);o.rotation.y=rot;return o;
+ g.translate(-w/2,0,-depth/2);
+ const o=mesh(g,material,x,y,z);o.rotation.y=rot;return o;
 }
 function archOutline(x,y,z,w,h,rot=0,material=tileCobalt){
- const pts=[],cx=x,hw=w*.31,sp=h*.52,ap=h*.91;
- pts.push(new THREE.Vector3(cx-hw,y,z),new THREE.Vector3(cx-hw,y+sp,z));
- const a=new THREE.QuadraticBezierCurve3(new THREE.Vector3(cx-hw,y+sp,z),new THREE.Vector3(cx-hw*.72,y+h*.78,z),new THREE.Vector3(cx,y+ap,z));
- const b=new THREE.QuadraticBezierCurve3(new THREE.Vector3(cx,y+ap,z),new THREE.Vector3(cx+hw*.72,y+h*.78,z),new THREE.Vector3(cx+hw,y+sp,z));
- pts.push(...a.getPoints(12).slice(1),...b.getPoints(12).slice(1),new THREE.Vector3(cx+hw,y,z));
- const curve=new THREE.CatmullRomCurve3(pts);const o=mesh(new THREE.TubeGeometry(curve,40,.12,8,false),material,0,0,0,false);if(rot)o.rotation.y=rot;return o;
+ const pts=[],hw=w*.31,sp=h*.52,ap=h*.91;
+ pts.push(new THREE.Vector3(-hw,0,0),new THREE.Vector3(-hw,sp,0));
+ const a=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-hw,sp,0),new THREE.Vector3(-hw*.72,h*.78,0),new THREE.Vector3(0,ap,0));
+ const b=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,ap,0),new THREE.Vector3(hw*.72,h*.78,0),new THREE.Vector3(hw,sp,0));
+ pts.push(...a.getPoints(12).slice(1),...b.getPoints(12).slice(1),new THREE.Vector3(hw,0,0));
+ const curve=new THREE.CatmullRomCurve3(pts);const o=mesh(new THREE.TubeGeometry(curve,40,.12,8,false),material,x,y,z,false);o.rotation.y=rot;return o;
 }
 function facadeBay(x,z,w,h,rot=0){
  pointedArchPanel(w,h,.9,plaster,x,0,z,rot);
@@ -58,9 +59,8 @@ function facadeBay(x,z,w,h,rot=0){
  archOutline(x,0,frontZ,w,h,rot,tileCobalt);
  // carved imposts and two-storey spandrel ornament
  for(const side of [-1,1]){
-  const p=new THREE.Vector3(x+side*w*.36,0,z);if(rot)p.x=x;
+  const p=new THREE.Vector3(x+side*w*.36,0,z);if(rot)p.z=z+side*w*.36;
   const col=cylinder(.23,.32,h*.54,stoneTrim,p.x,h*.27,p.z,20);
-  if(rot)col.rotation.z=Math.PI/2;
  }
  box(w*.94,.32,1.05,brickRed,x,h+.18,z);
  box(w*.92,.22,1.08,tileTurq,x,h+.43,z);
@@ -159,7 +159,7 @@ const gltfLoader=new GLTFLoader();gltfLoader.load('https://www.innerscene.com/ap
  }
  $('count').textContent='مردم سه‌بعدی متحرک: '+people.length+' نفر';
 },undefined,err=>{const e=$('error');e.style.display='block';e.textContent='مدل انسان واقعی بارگذاری نشد؛ منبع GLB پاسخ نداد. لطفاً اتصال را بررسی کنید.'});
-const targets=[{x:-50,z:-61,title:'پارچه‌فروش بازار',text:'پارچه‌های ابریشمی و زربفت از کالاهای نفیس اصفهان‌اند. بازرگانان از شهرهای دور برای خرید و فروش به این راسته می‌آیند.'},{x:12,z:-61,title:'کاسب بازار',text:'حجره‌ها در امتداد راستهٔ بازار قرار گرفته‌اند؛ اینجا محل دادوستد، دیدار و شنیدن خبرهای شهر است.'},{x:-59,z:-13,title:'خدمتکار عالی‌قاپو',text:'کاخ عالی‌قاپو محل تشریفات دربار صفوی و پذیرایی از مهمانان بوده است. ایوان بلند آن رو به میدان گشوده می‌شود.'},{x:58,z:-13,title:'راهنمای مسجد',text:'کاشی‌کاری‌های فیروزه‌ای و لاجوردی از ویژگی‌های شاخص معماری مساجد اصفهان در عصر صفوی است.'}];
+const targets=[{x:-50,z:-202,title:'پارچه‌فروش بازار',text:'پارچه‌های ابریشمی و زربفت از کالاهای نفیس اصفهان‌اند. بازرگانان از شهرهای دور برای خرید و فروش به این راسته می‌آیند.'},{x:12,z:-202,title:'کاسب بازار',text:'حجره‌ها در امتداد راستهٔ بازار قرار گرفته‌اند؛ اینجا محل دادوستد، دیدار و شنیدن خبرهای شهر است.'},{x:-42,z:-18,title:'خدمتکار عالی‌قاپو',text:'کاخ عالی‌قاپو محل تشریفات دربار صفوی و پذیرایی از مهمانان بوده است. ایوان بلند آن رو به میدان گشوده می‌شود.'},{x:60,z:18,title:'راهنمای مسجد',text:'کاشی‌کاری‌های فیروزه‌ای و لاجوردی از ویژگی‌های شاخص معماری مساجد اصفهان در عصر صفوی است.'}];
 const keys={},mkeys={};addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')interact()});addEventListener('keyup',e=>keys[e.code]=false);document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();mkeys[k]=true});for(const ev of ['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>mkeys[k]=false)});
 let look=null;if(touch){renderer.domElement.addEventListener('pointerdown',e=>{if(playing){look={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)}});renderer.domElement.addEventListener('pointermove',e=>{if(!look)return;const dx=e.clientX-look.x,dy=e.clientY-look.y;look={x:e.clientX,y:e.clientY};camera.rotation.order='YXZ';camera.rotation.y-=dx*.004;camera.rotation.x=THREE.MathUtils.clamp(camera.rotation.x-dy*.004,-1.2,1.2)});renderer.domElement.addEventListener('pointerup',()=>look=null)}
 let nearby=null;function interact(){if(!nearby)return;$('mt').textContent=nearby.title;$('mp').textContent=nearby.text;$('modal').classList.add('show');if(!touch)controls.unlock()}
