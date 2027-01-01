@@ -170,7 +170,7 @@ function buildInterior(cx,cz,type,title){
  box(24,.35,18,floor,cx,-.2,cz);box(24,6,.45,wall,cx,3,cz-9);box(.45,6,18,wall,cx-12,3,cz);box(.45,6,18,wall,cx+12,3,cz);box(8,6,.45,wall,cx-8,3,cz+9);box(8,6,.45,wall,cx+8,3,cz+9);box(8,1,.5,wall,cx,5.5,cz+9);box(24,.25,18,dark,cx,6.15,cz);
  for(let i=0;i<5;i++){const x=cx-8+i*4;box(3.4,.12,1.5,trim,x,1.05,cz-6.7);box(3.1,1.6,.22,dark,x,1.9,cz-7.2);for(let j=0;j<3;j++){const vessel=mesh(new THREE.SphereGeometry(.28,16,12),i%2?glass:trim,x-1+j,1.55,cz-6.45,false);vessel.scale.set(.8,1.2,.8)}}
  for(let i=0;i<3;i++){const rug=box(4,.045,2.5,cloth[(i+1)%cloth.length],cx-6+i*6,.02,cz+2);rug.rotation.y=.04*i}
- const door=new THREE.Group();door.position.set(cx,0,cz+8.75);scene.add(door);box(7.4,5,.22,dark,0,2.5,0).parent.remove(box(0,0,0,dark,0,0,0));
+ const door=new THREE.Group();door.position.set(cx,0,cz+8.75);scene.add(door);
  const leaf=new THREE.Mesh(new THREE.BoxGeometry(7.4,5,.22),woodDark);leaf.position.set(0,2.5,0);door.add(leaf);for(let y=1;y<5;y+=1.2)box(7.25,.09,.27,trim,cx,y,cz+8.6);
  const room={cx,cz,type,title,door,inside:{x:cx,z:cz+5.7},outside:{x:cx,z:cz+13},isOpen:false};rooms.push(room);return room;
 }
