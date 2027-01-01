@@ -13,7 +13,7 @@ import {PointerLockControls} from 'three/addons/controls/PointerLockControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
 const $=id=>document.getElementById(id);const scene=new THREE.Scene();scene.background=new THREE.Color(0xd1c4ae);scene.fog=new THREE.FogExp2(0xcbbda6,.0028);
-const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,600);camera.position.set(0,2.1,48);
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,600);camera.position.set(0,2.1,145);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xfff3df,0x80634a,2.15));const sun=new THREE.DirectionalLight(0xffe2b4,3.0);sun.position.set(-55,85,42);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
 const controls=new PointerLockControls(camera,renderer.domElement);let playing=false;const touch=matchMedia('(pointer:coarse)').matches;$('enter').onclick=()=>{playing=true;$('intro').style.display='none';if(!touch)controls.lock()};controls.addEventListener('lock',()=>{$('intro').style.display='none';playing=true});controls.addEventListener('unlock',()=>{if(playing&&!$('modal').classList.contains('show'))$('intro').style.display='flex'});
@@ -30,28 +30,113 @@ function box(w,h,d,m,x,y,z){return mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z)}
 function cylinder(rt,rb,h,m,x,y,z,seg=16){return mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m,x,y,z)}
 function arch(x,y,z,w,h,depth,m){box(w,h*.55,depth,m,x,y+h*.275,z);const r=w*.5;const dome=mesh(new THREE.SphereGeometry(r,24,12,0,Math.PI,0,Math.PI),m,x,y+h*.55,z);dome.scale.set(1,.9,1);box(w*.12,h*.45,depth+.03,shadow,x-w*.38,y+h*.23,z);box(w*.12,h*.45,depth+.03,shadow,x+w*.38,y+h*.23,z);box(w*.8,.3,depth+.05,brick,x,y+h*.02,z)}
 function arcade(cx,cz,w,count,front=true){const step=w/count;for(let i=0;i<count;i++){const x=cx-w/2+step*(i+.5),z=cz;box(step*.98,13,1.3,plaster,x,6.5,z);arch(x,2.5,z-(front?-.72:.72),step*.72,7.8,.25,shadow);box(step*.92,.45,1.7,brick,x,13,z);box(step*.92,.35,1.8,turq,x,9.7,z-.02);box(step*.92,.25,1.8,deepBlue,x,3.1,z-.02)}box(w+1,.7,2,brick,cx,13.7,cz);box(w+1,.35,2,turq,cx,14.2,cz)}
-// huge stone square and ornamental paving
-box(190,.8,150,paving,0,-.45,0);for(let i=-18;i<=18;i++){box(.055,.018,145,mat(0x8e806c),i*5,.01,0);box(185,.018,.055,mat(0x8e806c),0,.02,i*4)}
-// four enclosing monumental façades
-arcade(0,-69,132,19,true);arcade(0,69,132,19,false);arcade(-88,0,38,6,true);arcade(88,0,38,6,false);
-// monumental portals with tiled iwan faces
-function portal(x,z,w,h){box(w,h,2,plaster,x,h/2,z);box(w*.7,h*.82,.3,turq,x,h*.48,z-1.12);box(w*.5,h*.62,.25,deepBlue,x,h*.46,z-1.3);box(w*.13,h*.52,.28,shadow,x,h*.32,z-1.48);box(w*.84,.45,.4,brick,x,h*.88,z-1.35);box(w*.84,.32,.45,turq,x,h*.93,z-1.35);for(let s of [-1,1]){box(.5,h*.8,.4,brick,x+s*w*.39,h*.42,z-1.4);for(let j=0;j<4;j++)box(.8,.16,.5,deepBlue,x+s*w*.39,h*.18+j*h*.17,z-1.6)}}
-portal(0,-66,23,16);portal(0,66,26,17);portal(58,0,23,17);portal(-58,0,22,17);
-// domes with ribbed silhouette, drum and finial
-function dome(x,z,rise=7,rad=7){cylinder(rad*.82,rad*.92,2,plaster,x,10,z,32);const d=mesh(new THREE.SphereGeometry(rad,40,24,0,Math.PI*2,0,Math.PI/2),turq,x,11,z);d.scale.y=rise/rad;for(let i=0;i<24;i++){const a=i*Math.PI/12;const rib=mesh(new THREE.CylinderGeometry(.045,.07,rise*.92,5),deepBlue,x+Math.cos(a)*rad*.69,11+rise*.39,z+Math.sin(a)*rad*.69,false);rib.rotation.z=Math.cos(a)*-.45;rib.rotation.x=Math.sin(a)*.45}cylinder(.22,.3,1.4,brick,x,11+rise,z,12);const fin=mesh(new THREE.SphereGeometry(.35,12,8),mat(0xc59b58,.35,.65),x,12+rise,z,false)}
-dome(0,59,8,8);dome(58,0,7,7);dome(-58,0,6,6);
-// palace balcony and colonnade
-box(21,12,13,plaster,-59,6,0);box(24,1.3,14,brick,-59,12.2,0);box(22,.6,14,turq,-59,13,0);for(let i=0;i<8;i++){const x=-69+i*2.8;cylinder(.32,.4,8,mat(0x9a7959),x,5.2,-7,16);cylinder(.48,.48,.35,brick,x,9.4,-7,16)}box(23,.6,2,wood,-59,9.2,-7.2);
-// covered bazaars, stalls, textiles, pottery and baskets
-for(let side of [-1,1])for(let i=0;i<15;i++){const x=-59+i*8.4,z=side*65;box(5.5,2.6,.45,wood,x,2.7,z-side*1.6);const canopy=box(6.2,.18,3.6,cloth[i%cloth.length],x,6.2,z-side*2.5);canopy.rotation.x=side*.08;for(let j=0;j<5;j++){const pot=mesh(new THREE.SphereGeometry(.42,12,9),mat([0xb46e40,0x8e9a6a,0x9c4c3e][j%3]),x-1.8+j*.9,1.1,z-side*2.2);pot.scale.set(.75,1,.75)}}
-// fountain pools and water
-const water=mat(0x438d91,.22,.18);for(let [x,z,w,d] of [[0,0,95,5],[0,0,5,82]]){box(w,.24,d,water,x,.1,z);box(w+1,.35,.6,brick,x,.2,z-d/2);box(w+1,.35,.6,brick,x,.2,z+d/2);box(.6,.35,d,brick,x-w/2,.2,z);box(.6,.35,d,brick,x+w/2,.2,z)}
-for(let i=-5;i<=5;i++){const x=i*8;const f=mesh(new THREE.CylinderGeometry(.06,.18,2.8,10),turq,x,1.4,0);const jet=mesh(new THREE.ConeGeometry(.15,1.2,10),water,x,3.2,0,false)}
-// gardens and trees with natural branching
-const grass=mat(0x53613d),bark=mat(0x55402d),foliage=[mat(0x52633e),mat(0x687447),mat(0x465c3a)];for(let sx of [-1,1])for(let sz of [-1,1]){box(28,.25,21,grass,sx*38,.05,sz*30);for(let i=0;i<7;i++){const x=sx*(27+i*3.5),z=sz*(22+(i%3)*5);cylinder(.22,.34,3,bark,x,1.5,z,10);const crown=mesh(new THREE.SphereGeometry(2.1,14,10),foliage[i%3],x,3.8,z);crown.scale.set(1,1.25,1)}}
-// lanterns, rugs and benches
-for(let i=0;i<12;i++){const x=-48+i*8;box(1.3,.4,1.3,brick,x,.25,-17);cylinder(.12,.16,2.5,wood,x,1.6,-17,10);box(.8,.7,.8,mat(0xc59c5b,.4),x,3,-17)}
-for(let i=0;i<8;i++){const rug=box(4,.08,2.4,cloth[i%cloth.length],-37+i*10, .15,20);rug.rotation.y=(i%2)*.08}
+// HISTORICAL REBUILD: Naqsh-e Jahan, Shah Abbas I era. Long axis N-S; 160:508 proportion.
+const groundMat=mat(0xb9a98e,.96),stoneTrim=mat(0x9d8061,.88),tileCobalt=mat(0x174b72,.48),tileTurq=mat(0x247c83,.42),tileIvory=mat(0xd9c9a4,.72),brickRed=mat(0x8b4e31,.9),woodDark=mat(0x493326,.9),waterMat=mat(0x4a9c9a,.18,.18);
+box(120,.9,380,groundMat,0,-.5,0);
+// Square paving: large limestone slabs with restrained joints and central watercourse.
+for(let x=-58;x<=58;x+=5)box(.045,.012,378,mat(0x8e806c),x,.012,0);
+for(let z=-185;z<=185;z+=5)box(119,.012,.045,mat(0x8e806c),0,.014,z);
+for(let z=-150;z<=150;z+=30){for(let x=-45;x<=45;x+=30){const med=box(23,.018,23,mat((Math.round((x+z)/30)%2)?0xb5a184:0xc3b292),x,.025,z);}}
+function pointedArchPanel(w,h,depth,material,x,y,z,rot=0){
+ const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(w,0);s.lineTo(w,h);s.lineTo(0,h);s.closePath();
+ const hole=new THREE.Path(),hw=w*.31,cx=w/2,sp=h*.52,ap=h*.91;
+ hole.moveTo(cx-hw,0);hole.lineTo(cx-hw,sp);hole.quadraticCurveTo(cx-hw*.72,h*.78,cx,ap);hole.quadraticCurveTo(cx+hw*.72,h*.78,cx+hw,sp);hole.lineTo(cx+hw,0);hole.closePath();s.holes.push(hole);
+ const g=new THREE.ExtrudeGeometry(s,{depth:depth,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.035,bevelThickness:.035});
+ const o=mesh(g,material,x-w/2,y,z-depth/2);o.rotation.y=rot;return o;
+}
+function archOutline(x,y,z,w,h,rot=0,material=tileCobalt){
+ const pts=[],cx=x,hw=w*.31,sp=h*.52,ap=h*.91;
+ pts.push(new THREE.Vector3(cx-hw,y,z),new THREE.Vector3(cx-hw,y+sp,z));
+ const a=new THREE.QuadraticBezierCurve3(new THREE.Vector3(cx-hw,y+sp,z),new THREE.Vector3(cx-hw*.72,y+h*.78,z),new THREE.Vector3(cx,y+ap,z));
+ const b=new THREE.QuadraticBezierCurve3(new THREE.Vector3(cx,y+ap,z),new THREE.Vector3(cx+hw*.72,y+h*.78,z),new THREE.Vector3(cx+hw,y+sp,z));
+ pts.push(...a.getPoints(12).slice(1),...b.getPoints(12).slice(1),new THREE.Vector3(cx+hw,y,z));
+ const curve=new THREE.CatmullRomCurve3(pts);const o=mesh(new THREE.TubeGeometry(curve,40,.12,8,false),material,0,0,0,false);if(rot)o.rotation.y=rot;return o;
+}
+function facadeBay(x,z,w,h,rot=0){
+ pointedArchPanel(w,h,.9,plaster,x,0,z,rot);
+ const frontZ=z-(rot?-.52:.52);
+ archOutline(x,0,frontZ,w,h,rot,tileCobalt);
+ // carved imposts and two-storey spandrel ornament
+ for(const side of [-1,1]){
+  const p=new THREE.Vector3(x+side*w*.36,0,z);if(rot)p.x=x;
+  const col=cylinder(.23,.32,h*.54,stoneTrim,p.x,h*.27,p.z,20);
+  if(rot)col.rotation.z=Math.PI/2;
+ }
+ box(w*.94,.32,1.05,brickRed,x,h+.18,z);
+ box(w*.92,.22,1.08,tileTurq,x,h+.43,z);
+ const upperY=h+.72;
+ pointedArchPanel(w*.92,h*.62,.72,plaster,x,upperY,z,rot);
+ archOutline(x,upperY,frontZ,w*.92,h*.62,rot,tileTurq);
+ box(w*.94,.24,1.05,brickRed,x,upperY+h*.62+.2,z);
+ box(w*.92,.18,1.08,tileCobalt,x,upperY+h*.62+.42,z);
+}
+function arcadeX(z,length,bays){const step=length/bays;for(let i=0;i<bays;i++)facadeBay(-length/2+step*(i+.5),z,step*.9,7.3,0);box(length,.7,1.8,brickRed,0,15,z);box(length,.24,1.9,tileTurq,0,15.45,z);}
+function arcadeZ(x,length,bays){const step=length/bays;for(let i=0;i<bays;i++)facadeBay(x,-length/2+step*(i+.5),step*.9,7.3,Math.PI/2);box(1.8,.7,length,brickRed,x,15,0);box(1.9,.24,length,tileTurq,x,15.45,0);}
+arcadeX(-190,120,20);arcadeX(190,120,20);arcadeZ(-60,380,62);arcadeZ(60,380,62);
+// Richly tiled monumental iwans, with deep pointed portals rather than flat boxes.
+function iwan(x,z,w,h,rot=0,depth=3){
+ const base=pointedArchPanel(w,h,depth,brickRed,x,0,z,rot);
+ const face=pointedArchPanel(w*.84,h*.91,.45,tileTurq,x,.18,z-(rot?-.2:1.72),rot);
+ const inset=pointedArchPanel(w*.65,h*.79,.38,tileCobalt,x,.25,z-(rot?-.48:2.05),rot);
+ const inner=pointedArchPanel(w*.47,h*.64,.22,woodDark,x,.32,z-(rot?-.7:2.3),rot);
+ for(let level=0;level<7;level++){
+  const y=1.2+level*(h*.105);const span=w*(.77-level*.035);
+  box(span,.12,.14,level%2?tileIvory:tileCobalt,x,y,z-(rot?-.95:2.42));
+ }
+ // layered tile border and small star medallions
+ for(let side of [-1,1])for(let j=0;j<9;j++){
+  const yy=1+j*h*.085;const xx=x+side*w*.39;
+  const tile=box(.18,.18,.12,tileIvory,xx,yy,z-(rot?-.98:2.5));tile.rotation.z=Math.PI/4;
+ }
+ return {base,face,inset,inner};
+}
+// Four correct landmarks around the rectangular square.
+iwan(0,190,29,28,0,4); // Shah Mosque, south
+iwan(0,-190,21,21,0,3); // Qeysarieh Bazaar gate, north
+iwan(-60,0,25,24,Math.PI/2,4); // Ali Qapu, west
+iwan(60,0,19,20,Math.PI/2,3); // Sheikh Lotfollah, east
+// Onion domes made from lathed profiles, with glazed ribs and finials.
+function onionDome(x,z,r,h,baseY=19,material=tileTurq){
+ const profile=[new THREE.Vector2(0,0),new THREE.Vector2(r*.78,h*.08),new THREE.Vector2(r*1.02,h*.3),new THREE.Vector2(r*.94,h*.52),new THREE.Vector2(r*.66,h*.75),new THREE.Vector2(r*.3,h*.92),new THREE.Vector2(.08,h),new THREE.Vector2(0,h)];
+ const dome=mesh(new THREE.LatheGeometry(profile,48),material,x,baseY,z);
+ const drum=cylinder(r*.88,r*.95,2.6,plaster,x,baseY-1.2,z,40);
+ for(let k=0;k<32;k++){const a=k*Math.PI/16;const pts=[];for(let j=0;j<=12;j++){const t=j/12,rr=r*(.98-.9*t*t),yy=baseY+h*t;pts.push(new THREE.Vector3(x+Math.cos(a)*rr,yy,z+Math.sin(a)*rr));}const curve=new THREE.CatmullRomCurve3(pts);mesh(new THREE.TubeGeometry(curve,24,.045,5,false),tileIvory,0,0,0,false);}
+ cylinder(.18,.25,1.4,brickRed,x,baseY+h+.55,z,16);cylinder(.08,.14,.65,mat(0xd2b16e,.35,.7),x,baseY+h+1.55,z,12);
+ return dome;
+}
+function minaret(x,z,height=38){
+ cylinder(1.05,1.65,height*.72,plaster,x,height*.36,z,32);
+ cylinder(1.45,1.05,.8,brickRed,x,height*.72,z,32);
+ cylinder(1.8,1.55,.42,tileTurq,x,height*.74,z,32);
+ cylinder(1.15,.8,height*.17,plaster,x,height*.83,z,32);
+ const cap=mesh(new THREE.ConeGeometry(1.1,3.2,32),tileTurq,x,height*.93+1,z);cap.rotation.y=.2;
+}
+onionDome(0,162,12,16,24,tileTurq); // Shah Mosque principal dome
+onionDome(0,-160,7,10,18,tileCobalt); // bazaar gate cupola
+onionDome(60,0,9,13,19,tileIvory); // Sheikh Lotfollah dome
+// Shah Mosque minarets at the iwan and courtyard corners.
+for(const p of [[-18,177],[18,177],[-17,145],[17,145]])minaret(p[0],p[1],p[1]>170?43:35);
+// Ali Qapu: multi-storey palace mass and projecting royal terrace.
+box(31,27,25,plaster,-42,13.5,0);box(33,1.2,27,brickRed,-42,27.4,0);
+for(let floor=0;floor<5;floor++){const yy=4+floor*4.5;for(let j=0;j<7;j++){const xx=-55+j*4.3;box(1.15,2.5,.28,woodDark,xx,yy,-12.65);box(1.45,.24,.38,tileIvory,xx,yy+1.4,-12.9);}}
+box(38,1.2,10,woodDark,-42,19,-16);box(40,.65,11,tileTurq,-42,19.8,-16);
+for(let j=0;j<13;j++){const xx=-60+j*3;const col=cylinder(.34,.43,8.5,mat(0x9b795b),xx,15,-20,20);cylinder(.53,.53,.3,tileIvory,xx,19.4,-20,20);}
+box(40,.55,12,brickRed,-42,20,-20);
+// Sheikh Lotfollah: no minarets; a single dominant cream-blue dome and deep entrance.
+onionDome(60,0,10,15,21,tileIvory);
+for(let k=0;k<24;k++){const a=k*Math.PI/12;const star=mesh(new THREE.SphereGeometry(.16,8,6),tileTurq,60+Math.cos(a)*8,24+Math.sin(a)*4,Math.sin(a)*8,false);}
+ // Bazaar Qeysarieh: gate and continuous covered commercial lanes beyond north arcade.
+for(let side of [-1,1])for(let row=0;row<8;row++){const z=-205-row*8;for(let j=0;j<12;j++){const x=-48+j*8.7;box(7.6,8,6.5,plaster,x,4,z);box(7.8,.35,6.7,brickRed,x,8.2,z);const aw=mesh(new THREE.SphereGeometry(3.1,20,12,0,Math.PI*2,0,Math.PI/2),tileTurq,x,8.2,z);aw.scale.y=.7;box(5.4,3.5,.25,woodDark,x,2.1,z+3.3);}}
+ // Bazaar stalls, awnings, patterned textiles, copperware and pottery.
+for(let side of [-1,1])for(let i=0;i<18;i++){const x=-51+i*5.9,z=side*173;box(4.6,2.5,.5,woodDark,x,2.3,z-side*3);const canopy=box(5.2,.18,4.3,cloth[i%cloth.length],x,5.6,z-side*4);canopy.rotation.x=side*.06;for(let j=0;j<4;j++){const pot=mesh(new THREE.SphereGeometry(.32,18,12),mat([0xa75c37,0x9b8c64,0x7c3d32][j%3]),x-1.5+j*.95,1,z-side*3.7);pot.scale.set(.8,1,.8);}}
+ // Long central water channel and garden beds, not a modern cross-shaped fountain.
+box(5,.28,260,waterMat,0,.12,0);for(let side of [-1,1]){box(.45,.55,260,stoneTrim,side*2.7,.25,0);for(let i=0;i<13;i++){const z=-150+i*25;const basin=mesh(new THREE.CylinderGeometry(.7,.95,.35,32),tileIvory,side*7,.25,z);cylinder(.16,.25,1.8,tileTurq,side*7,1.2,z,16);}}
+ // Four chaharbagh-style planted beds and mature plane trees.
+const grass=mat(0x536b48),bark=mat(0x58402d),foliage=[mat(0x405d3b),mat(0x587044),mat(0x6a7847)];
+for(let sx of [-1,1])for(let sz of [-1,1]){box(18,.24,30,grass,sx*39,.08,sz*105);for(let i=0;i<8;i++){const x=sx*(32+(i%4)*4.5),z=sz*(85+Math.floor(i/4)*28);cylinder(.38,.58,5,bark,x,2.5,z,16);const crown=mesh(new THREE.IcosahedronGeometry(3.4,2),foliage[i%3],x,6.3,z);crown.scale.set(1.05,1.25,.95);}}
+ // Historic lanterns, carpets, benches and merchant goods.
+for(let i=0;i<24;i++){const x=-53+i*4.6;box(.9,.3,.9,brickRed,x,.2,0);cylinder(.09,.14,2.8,woodDark,x,1.65,0,12);box(.65,.55,.65,mat(0xc39b5d,.38,.55),x,3.1,0);}
+for(let i=0;i<16;i++){const rug=box(4,.07,2.5,cloth[i%cloth.length],-50+i*6.6, .16,18);rug.rotation.y=(i%2)*.04;}
 // people with layered garments, headwear, arms and animated gait
 const people=[];const crowdPositions=[];for(let i=0;i<24;i++){let x=((i*19)%96)-48,z=((i*31)%86)-43;if(Math.abs(x)<8&&Math.abs(z)<8)x+=15;crowdPositions.push({x,z,i})}
 const gltfLoader=new GLTFLoader();gltfLoader.load('https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb',gltf=>{const source=gltf.scene;const bounds=new THREE.Box3().setFromObject(source);const size=bounds.getSize(new THREE.Vector3());const factor=1.8/Math.max(size.x,size.y,size.z);source.scale.setScalar(factor);const centered=new THREE.Box3().setFromObject(source);source.position.y-=centered.min.y;for(const p of crowdPositions){const g=cloneSkinned(source);g.position.set(p.x,0,p.z);g.rotation.y=(p.i%8)*Math.PI/4;g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material)o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone()}});scene.add(g);let mixer=null;if(gltf.animations&&gltf.animations.length){mixer=new THREE.AnimationMixer(g);mixer.clipAction(gltf.animations[0]).play()}people.push({g,mixer,phase:p.i*.7,speed:.25+(p.i%5)*.08,ox:p.x,oz:p.z,walk:p.i%3})}$('count').textContent='شهروندان سه‌بعدی متحرک: '+people.length+' نفر'},undefined,err=>{const e=$('error');e.style.display='block';e.textContent='بارگذاری مدل انسان از منبع جایگزین ناموفق شد؛ خطای شبکه یا دسترسی به فایل GLB.'});
@@ -60,7 +145,7 @@ const keys={},mkeys={};addEventListener('keydown',e=>{keys[e.code]=true;if(e.cod
 let look=null;if(touch){renderer.domElement.addEventListener('pointerdown',e=>{if(playing){look={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)}});renderer.domElement.addEventListener('pointermove',e=>{if(!look)return;const dx=e.clientX-look.x,dy=e.clientY-look.y;look={x:e.clientX,y:e.clientY};camera.rotation.order='YXZ';camera.rotation.y-=dx*.004;camera.rotation.x=THREE.MathUtils.clamp(camera.rotation.x-dy*.004,-1.2,1.2)});renderer.domElement.addEventListener('pointerup',()=>look=null)}
 let nearby=null;function interact(){if(!nearby)return;$('mt').textContent=nearby.title;$('mp').textContent=nearby.text;$('modal').classList.add('show');if(!touch)controls.unlock()}
 $('resume').onclick=()=>{$('modal').classList.remove('show');if(!touch)controls.lock()};
-const clock=new THREE.Clock();let elapsed=0;function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;if(playing){const f=Number(keys.KeyW||mkeys.KeyW)-Number(keys.KeyS||mkeys.KeyS),s=Number(keys.KeyD||mkeys.KeyD)-Number(keys.KeyA||mkeys.KeyA);if(controls.isLocked||touch){const forward=new THREE.Vector3();camera.getWorldDirection(forward);forward.y=0;forward.normalize();const right=new THREE.Vector3().crossVectors(forward,new THREE.Vector3(0,1,0)).normalize();const v=forward.multiplyScalar(f).add(right.multiplyScalar(s));if(v.lengthSq()){v.normalize().multiplyScalar((keys.ShiftLeft?9:5.2)*dt);const nx=THREE.MathUtils.clamp(camera.position.x+v.x,-90,90),nz=THREE.MathUtils.clamp(camera.position.z+v.z,-72,72);if(!(Math.abs(nx)<8&&Math.abs(nz)<8)){camera.position.x=nx;camera.position.z=nz}}camera.position.y=2.1}}
+const clock=new THREE.Clock();let elapsed=0;function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;if(playing){const f=Number(keys.KeyW||mkeys.KeyW)-Number(keys.KeyS||mkeys.KeyS),s=Number(keys.KeyD||mkeys.KeyD)-Number(keys.KeyA||mkeys.KeyA);if(controls.isLocked||touch){const forward=new THREE.Vector3();camera.getWorldDirection(forward);forward.y=0;forward.normalize();const right=new THREE.Vector3().crossVectors(forward,new THREE.Vector3(0,1,0)).normalize();const v=forward.multiplyScalar(f).add(right.multiplyScalar(s));if(v.lengthSq()){v.normalize().multiplyScalar((keys.ShiftLeft?9:5.2)*dt);const nx=THREE.MathUtils.clamp(camera.position.x+v.x,-90,90),nz=THREE.MathUtils.clamp(camera.position.z+v.z,-72,72);if(!(Math.abs(nx)<5&&Math.abs(nz)<5)){camera.position.x=nx;camera.position.z=nz}}camera.position.y=2.1}}
 people.forEach((p,i)=>{p.phase+=dt*p.speed;if(p.mixer)p.mixer.update(dt);const t=elapsed*.12+i*.83;p.g.position.x=p.ox+Math.sin(t)*.75;p.g.position.z=p.oz+Math.cos(t*.7)*.55;p.g.rotation.y=Math.atan2(Math.cos(t*.7),Math.cos(t));});
 nearby=null;let best=5;for(const p of people){const d=Math.hypot(p.g.position.x-camera.position.x,p.g.position.z-camera.position.z);if(d<best){best=d;nearby={title:'رهگذر اصفهانی',text:'درود بر تو. میدان نقش جهان جای دیدار مردم، بازرگانان و پیشه‌وران است. از بازار و بناهای اطراف دیدن کن.'}}}for(const t of targets){const d=Math.hypot(t.x-camera.position.x,t.z-camera.position.z);if(d<best){best=d;nearby=t}}$('hint').textContent=nearby?'E · گفت‌وگو / تعامل':'W A S D · حرکت · ماوس · نگاه · Shift · دویدن';$('time').textContent='صبح · '+String(8+Math.floor(elapsed/120)).padStart(2,'0')+':'+String(Math.floor(elapsed*2)%60).padStart(2,'0');renderer.render(scene,camera)}
 camera.rotation.order='YXZ';camera.position.set(0,2.1,35);camera.lookAt(0,5,-24);frame();
