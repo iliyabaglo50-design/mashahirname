@@ -11,4 +11,5 @@ class MASHAHIRNAMEUE5_API AMashahirnameGameMode : public AGameModeBase
 
 public:
     AMashahirnameGameMode();
+    virtual void BeginPlay() override;
 };
